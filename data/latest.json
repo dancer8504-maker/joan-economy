@@ -1,42 +1,42 @@
 {
-  "updatedAt": "2026-12-11 20:54 KST",
+  "updatedAt": "2026-12-12 00:56 KST",
   "summary": "최근 24시간 경제 관련 RSS 수집 결과입니다. 중요도 평가 및 AI 교차검증 전 단계입니다.",
   "markets": [],
   "news": [
+    {
+      "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+      "description": "BBC 경제 | 12-11 22:53 KST | 자동 수집 · 분석 미완료",
+      "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-11T22:53:36+09:00"
+    },
+    {
+      "title": "Drivers charged up to 12p more per litre for petrol in 'blackspots'",
+      "description": "BBC 경제 | 12-11 22:47 KST | 자동 수집 · 분석 미완료",
+      "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-11T22:47:05+09:00"
+    },
+    {
+      "title": "NHS contract with Palantir to cost three times original estimate",
+      "description": "BBC 경제 | 12-11 22:44 KST | 자동 수집 · 분석 미완료",
+      "url": "https://www.bbc.co.uk/news/articles/c8vg2eyxppw9o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-11T22:44:53+09:00"
+    },
+    {
+      "title": "We are championing 'overlooked' independent businesses",
+      "description": "BBC 경제 | 12-11 21:29 KST | 자동 수집 · 분석 미완료",
+      "url": "https://www.bbc.co.uk/news/videos/ck24ey0rz4l0o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-11T21:29:12+09:00"
+    },
     {
       "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
       "description": "BBC 경제 | 12-11 20:15 KST | 자동 수집 · 분석 미완료",
       "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
       "source": "BBC 경제",
       "publishedAt": "2026-12-11T20:15:53+09:00"
-    },
-    {
-      "title": "UK economy stalls in October but overall growth robust",
-      "description": "BBC 경제 | 12-11 19:07 KST | 자동 수집 · 분석 미완료",
-      "url": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-11T19:07:51+09:00"
-    },
-    {
-      "title": "Drivers charged up to 12p more per litre for petrol in 'blackspots'",
-      "description": "BBC 경제 | 12-11 17:45 KST | 자동 수집 · 분석 미완료",
-      "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-11T17:45:53+09:00"
-    },
-    {
-      "title": "What GWR renationalisation means for passengers",
-      "description": "BBC 경제 | 12-11 15:20 KST | 자동 수집 · 분석 미완료",
-      "url": "https://www.bbc.co.uk/news/articles/cm62pr935z04o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-11T15:20:05+09:00"
-    },
-    {
-      "title": "Mice destroy £10k of donated toys before Christmas",
-      "description": "BBC 경제 | 12-11 15:19 KST | 자동 수집 · 분석 미완료",
-      "url": "https://www.bbc.co.uk/news/articles/cvkg50y01w5ko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-11T15:19:42+09:00"
     }
   ],
   "stocks": [],
