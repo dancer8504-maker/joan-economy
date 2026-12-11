@@ -1,8 +1,15 @@
 {
-  "updatedAt": "2026-12-12 00:56 KST",
+  "updatedAt": "2026-12-12 04:54 KST",
   "summary": "최근 24시간 경제 관련 RSS 수집 결과입니다. 중요도 평가 및 AI 교차검증 전 단계입니다.",
   "markets": [],
   "news": [
+    {
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "description": "미국 연방준비제도 | 12-12 01:00 KST | 자동 수집 · 분석 미완료",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "source": "미국 연방준비제도",
+      "publishedAt": "2026-12-12T01:00:00+09:00"
+    },
     {
       "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
       "description": "BBC 경제 | 12-11 22:53 KST | 자동 수집 · 분석 미완료",
@@ -30,13 +37,6 @@
       "url": "https://www.bbc.co.uk/news/videos/ck24ey0rz4l0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC 경제",
       "publishedAt": "2026-12-11T21:29:12+09:00"
-    },
-    {
-      "title": "Huang testimony angers US lawmakers despite vow to overhaul Nvidia's chip sales",
-      "description": "BBC 경제 | 12-11 20:15 KST | 자동 수집 · 분석 미완료",
-      "url": "https://www.bbc.co.uk/news/articles/cmglr31p7w87o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-11T20:15:53+09:00"
     }
   ],
   "stocks": [],
