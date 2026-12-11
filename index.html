@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243c">
+<title>JOAN ECONOMY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#17263b;font-family:Arial,sans-serif}
+header{background:#10243c;color:white;padding:24px 18px}
+header h1{font-size:23px;margin:0 0 8px}
+header p{font-size:13px;color:#b8c9dc;margin:0}
+main{max-width:850px;margin:auto;padding:16px 16px 100px}
+section{background:white;border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{background:#f5f7fa;padding:14px;border-radius:10px}
+.metric small{color:#64748b}
+.metric strong{display:block;font-size:22px;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:white;border-top:1px solid #ddd;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:16px 4px;border:0;background:white;color:#64748b;font-weight:bold}
+nav button.active{color:#1763c6;background:#eff6ff}
+.status{font-size:12px;color:#64748b}
+.news{padding:14px 0;border-bottom:1px solid #eee}
+a{color:#1763c6}
+.refresh{border:0;background:#1763c6;color:white;border-radius:8px;padding:10px 16px}
+</style>
+</head>
+<body>
+<header>
+<h1>JOAN ECONOMY</h1>
+<p>세계 경제 · 국내주식 · 경제 인사이트</p>
+</header>
+<main>
+<section>
+<p id="status" class="status">데이터 연결 확인 중</p>
+<button class="refresh" onclick="loadData()">새로고침</button>
+</section>
+<div id="content"></div>
+</main>
+<nav id="nav"></nav>
+<script>
+const markets=[
+'코스피','코스닥','S&P 500','나스닥 종합',
+'니케이 225','상하이종합','원/달러','달러/엔',
+'미국 10년 국채금리','WTI','브렌트유','금'
+];
+const tabs=['홈','뉴스','국내주식','일정','보관함'];
+let current='홈', data=null;
+const esc=v=>String(v??'미확인').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+function render(){
+ document.getElementById('nav').innerHTML=tabs.map(t=>
+ `<button class="${t===current?'active':''}"
+ onclick="changeTab('${t}')">${t}</button>`).join('');
+ let html='';
+ if(current==='홈'){
+ html=`<section><h2>오늘의 세계 경제</h2>
+ <p>${esc(data?.summary??'검증된 브리핑 수신 대기')}</p></section>
+ <section><h2>세계 시장지표</h2><div class="grid">`;
+ html+=markets.map(n=>{
+ const m=data?.markets?.find(x=>x.name===n);
+ return `<div class="metric"><small>${esc(n)}</small>
+ <strong>${esc(m?.value??'—')}</strong>
+ <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small></div>`;
+ }).join('')+'</div></section>';
+ }else{
+ const config={
+ '뉴스':['세계 경제뉴스 TOP 5','news'],
+ '국내주식':['국내 관련주 및 관심종목','stocks'],
+ '일정':['주요 경제 일정','events'],
+ '보관함':['과거 경제 브리핑','archive']
+ };
+ const [title,key]=config[current];
+ const items=Array.isArray(data?.[key])?data[key]:[];
+ html=`<section><h2>${title}</h2>`;
+ html+=items.length?items.map(x=>
+ `<article class="news"><b>${esc(x.title)}</b>
+ <p>${esc(x.description)}</p></article>`
+ ).join(''):'<p>검증된 데이터 수신 대기</p>';
+ html+='</section>';
+ }
+ document.getElementById('content').innerHTML=html;
+}
+function changeTab(t){current=t;render()}
+async function loadData(){
+ const status=document.getElementById('status');
+ try{
+ const r=await fetch('./data/latest.json?t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw Error('HTTP '+r.status);
+ const next=await r.json();
+ if(!next.updatedAt||!Array.isArray(next.markets))
+ throw Error('데이터 형식 오류');
+ data=next;
+ try{localStorage.setItem('joan-last',JSON.stringify(data))}catch(e){}
+ status.textContent='최근 자료 갱신: '+data.updatedAt;
+ }catch(e){
+ try{
+ if(!data)data=JSON.parse(localStorage.getItem('joan-last')||'null');
+ }catch(e){}
+ status.textContent=data
+ ?'갱신 실패 · 이전 자료 표시: '+data.updatedAt
+ :'아직 검증된 데이터가 연결되지 않았습니다.';
+ }
+ render();
+}
+render();
+loadData();
+setInterval(loadData,300000);
+</script>
+</body>
+</html>
