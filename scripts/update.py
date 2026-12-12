@@ -2,9 +2,11 @@
 import csv
 if __package__:
     from .briefing import select, glossary
+    from .stories import story_engine, story_map, canonical, topic_watch
     from .trends import points, merge_history, trend_stats, same_series
 else:
     from briefing import select, glossary
+    from stories import story_engine, story_map, canonical, topic_watch
     from trends import points, merge_history, trend_stats, same_series
 import io
 from html.parser import HTMLParser
@@ -395,8 +397,22 @@ def combine(previous, market_results, news_results, now):
     # Fresh news always outranks cached news; Korean is preferred within freshness.
     unique.sort(key=lambda n:(n["status"]=="ok",n["language"]=="ko",parse_time(n["publishedAt"])),reverse=True)
     other=[n for n in unique if n["language"]!="ko"]
-    top=select(unique)
-    out.update({"version":"0.4","updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
+    stories=story_engine(all_news,previous.get("stories",[]),now)
+    lookup=story_map(stories)
+    ranked=select(unique,limit=len(unique))
+    top=[]
+    seen_stories=set()
+    for n in ranked:
+        sid=lookup.get(canonical(n["url"]))
+        if sid and sid in seen_stories:
+            continue
+        if sid:
+            n["storyId"]=sid
+            seen_stories.add(sid)
+        top.append(n)
+        if len(top)==5:
+            break
+    out.update({"version":"0.5","stories":stories,"topicWatch":topic_watch(all_news,now),"updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
         "summary":f"시장지표 정상 {sum(m['status']=='ok' for m in markets)}/12 · 뉴스 출처 정상 {sum(h['status']=='ok' for h in health.values())}/{len(health)}. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
         "markets":markets,"news":top,"glossary":glossary(),"selectionMethod":"최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
         "internationalNews":other[:10],"newsBySource":cache,"newsHealth":health})
