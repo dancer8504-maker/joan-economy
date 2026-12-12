@@ -21,7 +21,8 @@ FEEDS = {
     "연합뉴스 경제": ("https://www.yna.co.kr/rss/economy.xml", "Yonhap"),
     "한국경제": ("https://www.hankyung.com/feed/economy", "Hankyung"),
     "뉴시스 경제": ("https://nwww.newsis.com/RSS/economy.xml", "Newsis"),
-    "한국은행 통화정책": ("https://www.bok.or.kr/portal/bbs/P0000559/news.rss", "BOK"),
+    "한국은행 경제통계": ("https://www.bok.or.kr/portal/bbs/B0000501/news.rss?menuNo=201264", "BOK"),
+    "한국은행 통화정책": ("https://www.bok.or.kr/portal/bbs/P0000559/news.rss?menuNo=200690", "BOK"),
 }
 # Public government series are enabled; copyrighted indices require permission.
 FRED = {
@@ -36,6 +37,12 @@ FRED = {
 }
 NAMES = ["코스피","코스닥","S&P 500","나스닥 종합","니케이 225","상하이종합",
          "원/달러","달러/엔","미국 10년 국채금리","WTI","브렌트유","금"]
+REFERENCE_LINKS = {
+    "S&P 500":"https://fred.stlouisfed.org/series/SP500",
+    "나스닥 종합":"https://fred.stlouisfed.org/series/NASDAQCOM",
+    "니케이 225":"https://fred.stlouisfed.org/series/NIKKEI225",
+    "상하이종합":"https://english.sse.com.cn/markets/indices/overview/",
+}
 class NotConfigured(Exception):
     pass
 
@@ -122,7 +129,7 @@ def shanghai(now, get=download):
         raise NotConfigured("재배포 허용 데이터 출처 미설정")
     rows = csv.DictReader(io.StringIO(get(url).decode("utf-8-sig")))
     m = metric("상하이종합", [(r["date"],r["close"]) for r in rows],
-               "pt","승인된 상하이종합 CSV",urlsplit(url)._replace(query="",fragment="").geturl(),now)
+               "pt","승인된 상하이종합 CSV",REFERENCE_LINKS["상하이종합"],now)
     return m
 
 def parse_time(raw):
@@ -215,6 +222,9 @@ def combine(previous, market_results, news_results, now):
             m=dict(prior or {"name":name,"value":None,"date":None,"change":"미확인"})
             m["status"]=state
             m["error"]=value
+            if not m.get("sourceUrl") and name in REFERENCE_LINKS:
+                m["sourceUrl"]=REFERENCE_LINKS[name]
+                m["source"]="공식 조회 링크 (자동 수집 미설정)"
         if m.get("date") and (now.date()-date.fromisoformat(m["date"])).days>5:
             if m["status"]=="ok":
                 m["status"]="delayed"
@@ -229,7 +239,7 @@ def combine(previous, market_results, news_results, now):
             # Preserve recent items when a valid feed temporarily publishes no new items.
             old_items=cache.get(source,[])
             merged={n["url"]:n for n in old_items+value}
-            cache[source]=sorted(merged.values(),key=lambda n:n["publishedAt"],reverse=True)[:50]
+            cache[source]=sorted(merged.values(),key=lambda n:parse_time(n["publishedAt"]),reverse=True)[:50]
         health[source]={"status":state,"count":len(value) if state=="ok" else None,
                         "lastSuccess":now.isoformat() if state=="ok" else previous.get("newsHealth",{}).get(source,{}).get("lastSuccess")}
         if state!="ok":
@@ -250,7 +260,7 @@ def combine(previous, market_results, news_results, now):
                 kept.append(n)
                 all_news.append(n)
         cache[source]=kept
-    all_news.sort(key=lambda n:(n["status"]=="ok",n["publishedAt"]),reverse=True)
+    all_news.sort(key=lambda n:(n["status"]=="ok",parse_time(n["publishedAt"])),reverse=True)
     unique=[]
     seen=set()
     for n in all_news:
@@ -263,11 +273,12 @@ def combine(previous, market_results, news_results, now):
                       if n["status"]==b["status"]=="ok" and related(n,b)][:3]
         n["verification"]="유사 제목 복수 출처 · 사실 검증 전" if n["related"] else "단일 출처 · 사실 검증 전"
         unique.append(n)
-    korean=[n for n in unique if n["language"]=="ko"]
+    # Fresh news always outranks cached news; Korean is preferred within freshness.
+    unique.sort(key=lambda n:(n["status"]=="ok",n["language"]=="ko",parse_time(n["publishedAt"])),reverse=True)
     other=[n for n in unique if n["language"]!="ko"]
     out.update({"version":"0.2","updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
         "summary":f"시장지표 정상 {sum(m['status']=='ok' for m in markets)}/12 · 뉴스 출처 정상 {sum(h['status']=='ok' for h in health.values())}/{len(health)}. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
-        "markets":markets,"news":korean[:5]+other[:max(0,5-len(korean))],
+        "markets":markets,"news":unique[:5],
         "internationalNews":other[:10],"newsBySource":cache,"newsHealth":health})
     for key in ("stocks","events","archive"):
         out.setdefault(key,[])
@@ -291,4 +302,4 @@ def main(path=Path("data/latest.json")):
     print(result["summary"])
 
 if __name__=="__main__":
-    main()
+    main(Path(os.environ.get("JOAN_OUTPUT_PATH","data/latest.json")))

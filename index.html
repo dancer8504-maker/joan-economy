@@ -72,11 +72,11 @@ function render(){
  const m=data?.markets?.find(x=>x.name===n);
  return `<div class="metric"><small>${esc(n)}</small>
  <strong>${esc(m?.value??'—')} ${esc(m?.unit??'')}</strong>
- <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'출처')}</div>`;
+ <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'출처')}</div>`;
  }).join('')+'</div></section>';
  }else{
  const config={
- '뉴스':['세계 경제뉴스 TOP 5','news'],
+ '뉴스':['최근 경제뉴스 5건','news'],
  '국내주식':['국내 관련주 및 관심종목','stocks'],
  '일정':['주요 경제 일정','events'],
  '보관함':['과거 경제 브리핑','archive']
@@ -115,6 +115,7 @@ async function loadData(){
  }
  render();
 }
+try{const saved=JSON.parse(localStorage.getItem('joan-last')||'null');if(saved?.updatedAt&&Array.isArray(saved.markets)&&Array.isArray(saved.news))data=saved}catch(e){}
 render();
 loadData();
 setInterval(loadData,300000);

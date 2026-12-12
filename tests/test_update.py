@@ -47,4 +47,17 @@ class TestUpdate(unittest.TestCase):
         result=u.combine(old,jobs,{},NOW)
         self.assertEqual(result["markets"][-1]["value"],70)
 
+    def test_missing_source_reference(self):
+        jobs={n:("unconfigured","permission required") for n in u.NAMES}
+        r=u.combine({},jobs,{},NOW)
+        m=next(m for m in r["markets"] if m["name"]=="S&P 500")
+        self.assertIsNone(m["value"])
+        self.assertTrue(m["sourceUrl"].startswith("https://"))
+    def test_fresh_news_before_cached_korean(self):
+        k={"source":"연합뉴스 경제","title":"이전 한국어 기사","url":"https://yna.co.kr/a","publishedAt":"2026-12-10T09:00:00+09:00"}
+        e={"source":"BBC 경제","title":"Fresh economic news","url":"https://bbc.co.uk/b","publishedAt":"2026-12-12T09:00:00+09:00"}
+        jobs={n:("error","TimeoutError") for n in u.NAMES}
+        r=u.combine({"news":[k]},jobs,{"BBC 경제":("ok",[e]),"연합뉴스 경제":("error","TimeoutError")},NOW)
+        self.assertEqual(r["news"][0]["url"],e["url"])
+
 if __name__=="__main__": unittest.main()
