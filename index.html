@@ -50,7 +50,7 @@ details summary{cursor:pointer;font-weight:bold}
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v0.4</small></h1>
+<h1>JOAN ECONOMY <small class="version">v0.5</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -100,6 +100,19 @@ function trendView(m){
  '<details><summary class="status">관측값 보기 (최저 '+fmt(min)+' / 최고 '+fmt(max)+')</summary><div class="history-values"><table>'+rows.slice().reverse().map(p=>'<tr><td>'+esc(p.date)+'</td><td>'+fmt(p.value)+'</td></tr>').join('')+'</table></div></details>';
 }
 function setPeriod(n){if([7,30,90].includes(n)){period=n;render()}}
+function storyCard(g){
+ const rows=Array.isArray(g.articles)?g.articles:[];
+ return '<article class="news"><span class="tag">'+esc(g.topic)+'</span> '+(g.attention?'<span class="tag up">긴급 표현 감지 · 미검증</span>':'')+
+ '<h3>'+esc(g.title)+'</h3><p class="status">관련 제목 '+esc(g.articleCount)+'건 · 최근 출처 그룹 '+esc(g.sourceCount)+'개 · 신규 관측 '+esc(g.newCount)+'건</p>'+
+ (g.flags??[]).map(x=>'<p class="up">'+esc(x)+'</p>').join('')+
+ '<details><summary>보도 타임라인</summary>'+rows.map(x=>'<p class="status">'+esc(x.publishedAt)+' · '+esc(x.source)+(x.newlyObserved?' · 신규 관측':'')+(x.status==='previous'?' · 이전 기사':'')+'<br>'+safeLink(x.url,x.title)+'</p>').join('')+'</details>'+
+ '<p class="status">'+esc(g.method)+' · 신규 관측은 새 사실을 뜻하지 않습니다.</p></article>';
+}
+function storySection(){
+ const groups=(data?.stories??[]).filter(g=>g.articleCount>1||g.attention);
+ return '<section><h2>경제 사건 추적</h2><p class="status">최근 7일 제목 기반 후보입니다. 긴급 표현은 알림 발송이나 사실 확인을 뜻하지 않습니다.</p>'+
+ (groups.length?groups.slice(0,12).map(storyCard).join(''):'<p>연결된 보도 후보 없음</p>')+'</section>';
+}
 function newsCard(x,i){
  const c=x.context;
  const meta=(x.status==='previous'?' · 이전 기사':'');
@@ -110,6 +123,7 @@ function newsCard(x,i){
  (c.industry?'<details><summary>관련 산업 이해하기</summary>'+esc(c.industry)+' · '+esc(c.industryContext)+'</details>':'')+
  '<p class="status">'+esc(c.method)+'</p>':'')+
  safeLink(x.url,'원문 보기')+
+ (x.storyId?'<p class="status">관련 보도는 뉴스 탭의 사건 추적에서 확인할 수 있습니다.</p>':'')+
  (x.verification?'<p class="status">'+esc(x.verification)+'</p>':'')+
  (Array.isArray(x.related)?x.related.map(y=>'<p class="status">'+esc(y.source)+' · '+safeLink(y.url,y.title)+'</p>').join(''):'')+'</article>';
 }
@@ -157,6 +171,7 @@ function render(){
  html+='<section><h2>최근 브리핑 기록</h2>'+(data?.briefingHistory??[]).map(b=>'<details><summary>'+esc(b.day)+'</summary>'+b.news.map(n=>'<p>'+safeLink(n.url,n.title)+'</p>').join('')+'</details>').join('')+'</section>';
  }
  if(current==='뉴스'){
+ html+=storySection();
  html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
  }
  if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
