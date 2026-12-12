@@ -9,7 +9,7 @@ for x in aapt2 d8 zipalign apksigner; do test -x "$BT/$x"; done
 mkdir -p out/classes out/dex
 "$BT/aapt2" compile --dir res -o out/res.zip
 "$BT/aapt2" link -I "$PLATFORM" --manifest AndroidManifest.xml -o out/resources.apk out/res.zip
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$PLATFORM" -d out/classes src/com/joan/economy/MainActivity.java
+javac -encoding UTF-8 --release 8 -classpath "$PLATFORM" -d out/classes src/com/joan/economy/MainActivity.java
 "$BT/d8" --min-api 26 --lib "$PLATFORM" --output out/dex $(find out/classes -name '*.class')
 cp out/resources.apk out/unsigned.apk
 (cd out/dex && zip -q ../unsigned.apk classes.dex)
