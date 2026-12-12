@@ -5,6 +5,12 @@ from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 assert d["version"]=="1.0"
+idx=d["searchIndex"]
+assert 1<=len(idx)<=1200
+assert len({x["id"] for x in idx})==len(idx)
+assert len({x["url"] for x in idx})==len(idx)
+assert all(x["regions"] and x["topic"] for x in idx)
+print("SEARCH_INDEX",len(idx),"fresh",sum(x["status"]=="ok" for x in idx))
 assert all(n.get("insight") and "미검증" in n["insight"]["method"] for n in d["news"])
 refs=sum(len(n["insight"]["observations"]) for n in d["news"])
 assert refs>0,"No related observations"

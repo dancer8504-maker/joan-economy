@@ -4,8 +4,10 @@ import math
 from urllib.parse import urlsplit
 if __package__:
     from .insight import validate_insights
+    from .search_index import validate_index
 else:
     from insight import validate_insights
+    from search_index import validate_index
 
 def need(condition,message):
     if not condition: raise ValueError(message)
@@ -31,6 +33,7 @@ def validate(d,now):
             need(h[-1]["date"]==m["date"] and h[-1]["value"]==m["value"],"latest mismatch")
             need(all(type(p["value"]) in (int,float) and math.isfinite(p["value"]) for p in h),"invalid point")
     validate_insights(d)
+    validate_index(d,now)
     news=d["news"]
     need(len(news)<=5 and len({n["url"] for n in news})==len(news),"duplicate news")
     for n in news:
