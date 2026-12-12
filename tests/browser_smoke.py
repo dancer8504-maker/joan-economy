@@ -31,7 +31,7 @@ try {
  setPeriod(90);
  check([...content.querySelectorAll('[aria-pressed=true]')].some(b=>b.textContent.trim()==='90일'),'period');
  check(content.textContent.includes('중대 경제뉴스 확인 후보'),'breaking section');
- breaking={version:1,checkedAt:new Date().toISOString(),healthy:8,total:8,items:[{id:'0123456789abcdef01234567',title:'금리 동결 테스트',category:'금리',level:'공식기관 제목',status:'ok',source:'Fed',url:'https://example.org/a',publishedAt:new Date().toISOString()}]};
+ breaking={version:1,checkedAt:new Date().toISOString(),healthy:8,total:8,items:[{id:'0123456789abcdef01234567',title:'금리 동결 테스트',category:'금리',level:'공식기관 제목',status:'ok',source:'Fed',url:'https://example.org/a',publishedAt:new Date(Date.now()-60000).toISOString()}]};
  chooseBreakingTopic('금리');
  check(content.textContent.includes('금리 동결 테스트'),'breaking filter include');
  chooseBreakingTopic('통상');

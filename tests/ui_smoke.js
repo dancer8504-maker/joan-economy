@@ -58,7 +58,7 @@ console.log('Snapshot corruption and briefing order regression OK');
   console.log('Audit regression: corrupt memory fallback, older response rejection, timestamp comparison OK');
 })().catch(e=>{console.error(e);process.exitCode=1});
 
-ctx.breakSample={version:1,checkedAt:new Date().toISOString(),healthy:8,total:8,items:[{id:"0123456789abcdef01234567",title:"금리 동결",category:"금리",level:"공식기관 제목",status:"ok",source:"Fed",url:"https://example.org/a",publishedAt:new Date().toISOString()}]};
+ctx.breakSample={version:1,checkedAt:new Date().toISOString(),healthy:8,total:8,items:[{id:"0123456789abcdef01234567",title:"금리 동결",category:"금리",level:"공식기관 제목",status:"ok",source:"Fed",url:"https://example.org/a",publishedAt:new Date(Date.now()-60000).toISOString()}]};
 assert.equal(go('validBreaking(breakSample)'),true);
 go('breaking=breakSample;changeTab("홈");chooseBreakingTopic("금리")');
 assert.ok(els.get('content').innerHTML.includes('금리 동결'));
@@ -141,3 +141,12 @@ assert.ok(JSON.parse(store.get('joan-watch-v1')).includes('005930'));
 ctx.badBackup={...ctx.backup,bookmarks:[{id:"1234567890abcdef12345678",title:"bad",source:"test",url:"javascript:alert(1)",publishedAt:"2026-12-12T14:00:00+09:00",savedAt:"2026-12-12T14:00:00+09:00"}]};
 assert.equal(go('validBackup(badBackup)'),false);
 console.log('Appearance, validated backup merge and invalid input regression OK');
+
+const beforeRollback=store.get('joan-watch-v1');
+ctx.extraBackup={...ctx.backup,watch:["000660"]};
+const write=ctx.localStorage.setItem;
+ctx.localStorage.setItem=(k,v)=>{if(k==='joan-bookmarks-v1')throw Error('simulated quota');write(k,v)};
+assert.throws(()=>go('mergeBackup(extraBackup)'),/이전 기록 복구 완료/);
+ctx.localStorage.setItem=write;
+assert.equal(store.get('joan-watch-v1'),beforeRollback);
+console.log('Backup simulated write failure rollback OK');
