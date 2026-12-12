@@ -4,11 +4,13 @@ if __package__:
     from .briefing import select, glossary
     from .stories import story_engine, story_map, canonical, topic_watch
     from .companies import catalog, company_links
+    from .calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from .trends import points, merge_history, trend_stats, same_series
 else:
     from briefing import select, glossary
     from stories import story_engine, story_map, canonical, topic_watch
     from companies import catalog, company_links
+    from calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from trends import points, merge_history, trend_stats, same_series
 import io
 from html.parser import HTMLParser
@@ -414,7 +416,7 @@ def combine(previous, market_results, news_results, now):
         top.append(n)
         if len(top)==5:
             break
-    out.update({"version":"0.6","companyCatalog":catalog(),"companyLinks":company_links(top),"stories":stories,"topicWatch":topic_watch(all_news,now),"updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
+    out.update({"version":"0.7","attentionCandidates":attention_candidates(all_news,now),"companyCatalog":catalog(),"companyLinks":company_links(top),"stories":stories,"topicWatch":topic_watch(all_news,now),"updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
         "summary":f"시장지표 정상 {sum(m['status']=='ok' for m in markets)}/12 · 뉴스 출처 정상 {sum(h['status']=='ok' for h in health.values())}/{len(health)}. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
         "markets":markets,"news":top,"glossary":glossary(),"selectionMethod":"최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
         "internationalNews":other[:10],"newsBySource":cache,"newsHealth":health})
@@ -452,6 +454,8 @@ def main(path=Path("data/latest.json")):
     markets=run_jobs(jobs)
     news=run_jobs({s:(lambda s=s,v=v:read_feed(s,v,now)) for s,v in FEEDS.items()})
     result=combine(previous,markets,news,now)
+    calendar=run_jobs({s:(lambda s=s:fetch_calendar(s,now,download)) for s in CALENDAR_SOURCES})
+    result.update(combine_calendars(previous,calendar,now))
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp")
     temp.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")

@@ -4,7 +4,15 @@ import sys
 from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-assert d["version"]=="0.6"
+assert d["version"]=="0.7"
+assert len(d["calendarHealth"])==3
+assert any(v["status"]=="ok" for v in d["calendarHealth"].values()), "No official calendar source"
+assert d["economicCalendar"], "No schedule rows in window"
+assert len({(x["source"],x["id"]) for x in d["economicCalendar"]})==len(d["economicCalendar"])
+assert all(x["actual"] is None and x["previousValue"] is None for x in d["economicCalendar"])
+assert all(x["scheduledAt"].endswith("+09:00") for x in d["economicCalendar"])
+for k,v in d["calendarHealth"].items(): print("CALENDAR",k,v["status"],v["count"],v["error"])
+print("CALENDAR_EVENTS",len(d["economicCalendar"]),"ATTENTION",len(d["attentionCandidates"]))
 assert len(d["companyCatalog"])==7
 codes={c["code"] for c in d["companyCatalog"]}
 assert len(codes)==7
