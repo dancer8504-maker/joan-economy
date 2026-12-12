@@ -1,9 +1,11 @@
-"""JOAN ECONOMY v0.2. Standard library only; no paid APIs."""
+"""JOAN ECONOMY v0.4. Standard library only; no paid APIs."""
 import csv
 if __package__:
     from .briefing import select, glossary
+    from .trends import points, merge_history, trend_stats, same_series
 else:
     from briefing import select, glossary
+    from trends import points, merge_history, trend_stats, same_series
 import io
 from html.parser import HTMLParser
 import json
@@ -95,17 +97,18 @@ def metric(name, rows, unit, source, url, now):
     if p is not None:
         if unit == "%":
             change = f"{v-p:+.2f}%p"
-        elif p != 0:
-            change = f"{(v-p)/abs(p)*100:+.2f}%"
+        elif p > 0:
+            change = f"{(v-p)/p*100:+.2f}%"
     return {"name":name,"value":v,"change":change,"date":d,"unit":unit,
             "source":source,"sourceUrl":url,"status":"ok",
-            "fetchedAt":now.isoformat(),"kind":"일별 관측값 (실시간 아님)"}
+            "fetchedAt":now.isoformat(),"kind":"일별 관측값 (실시간 아님)",
+            "history":points([{"date":dt,"value":v} for dt,v in vals],d)}
 
 def fred(name, spec, now, get=download):
     code, unit, restricted = spec
     if restricted and code not in os.environ.get("JOAN_LICENSED_FRED", "").split(","):
         raise NotConfigured("데이터 권리 확인 필요")
-    start = (now.date()-timedelta(days=35)).isoformat()
+    start = (now.date()-timedelta(days=100)).isoformat()
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd={start}"
     rows = csv.DictReader(io.StringIO(get(url).decode("utf-8-sig")))
     return metric(name, [(r.get("observation_date",r.get("DATE")),r.get(code)) for r in rows],
@@ -338,6 +341,12 @@ def combine(previous, market_results, news_results, now):
         if m.get("date") and (now.date()-date.fromisoformat(m["date"])).days>5:
             if m["status"]=="ok":
                 m["status"]="delayed"
+        m["history"]=merge_history(m,prior)
+        if state=="ok" and prior and prior.get("value") is not None and not same_series(m,prior):
+            m["sourceChanged"]=True
+        else:
+            m.pop("sourceChanged",None)
+        m["trends"]={str(days):trend_stats(m["history"],m.get("unit"),days) for days in (7,30,90)}
         markets.append(m)
     cache=dict(previous.get("newsBySource",{}))
     if not cache:
@@ -387,7 +396,7 @@ def combine(previous, market_results, news_results, now):
     unique.sort(key=lambda n:(n["status"]=="ok",n["language"]=="ko",parse_time(n["publishedAt"])),reverse=True)
     other=[n for n in unique if n["language"]!="ko"]
     top=select(unique)
-    out.update({"version":"0.3","updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
+    out.update({"version":"0.4","updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
         "summary":f"시장지표 정상 {sum(m['status']=='ok' for m in markets)}/12 · 뉴스 출처 정상 {sum(h['status']=='ok' for h in health.values())}/{len(health)}. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
         "markets":markets,"news":top,"glossary":glossary(),"selectionMethod":"최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
         "internationalNews":other[:10],"newsBySource":cache,"newsHealth":health})
