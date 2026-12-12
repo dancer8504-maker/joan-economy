@@ -1,4 +1,4 @@
-const CACHE='joan-economy-v17';
+const CACHE='joan-economy-v171';
 const ROOT=new URL('./',self.location.href);
 const shell=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(shell))));
