@@ -18,12 +18,12 @@ LINKS=[{"name":"미국 노동통계국 BLS","url":"https://www.bls.gov/schedule/
        {"name":"미국 연준 FOMC 회의 일정 (직접 확인)","url":FED}]
 RULES=[
  (r"consumer price index|소비자물가지수","소비자물가 (CPI)","높음"),
- (r"employment situation","미국 고용보고서","높음"),
+ (r"employment situation|미국 고용보고서","미국 고용보고서","높음"),
  (r"producer price index|생산자물가지수","생산자물가 (PPI)","높음"),
  (r"^GDP\b|국내총생산|국민소득","국내총생산 (GDP)","높음"),
  (r"personal income and outlays","개인소득·소비 (PCE 포함)","높음"),
  (r"international trade|국제수지|수출입물가지수","무역·대외거래","중간"),
- (r"job openings|JOLTS","구인·이직 통계","중간"),
+ (r"job openings|JOLTS|구인·이직 통계","구인·이직 통계","중간"),
  (r"소비자동향|기업경기조사","경기 심리","중간"),
  (r"통화 및 유동성|가중평균금리","통화·금리 통계","중간"),
 ]
@@ -174,6 +174,21 @@ def fetch_calendar(source,now,get):
         return parse_bea(get(url),year,url)
     raise ValueError("unknown source")
 
+# Contingency snapshot: selected official BLS release dates manually checked on
+# 2026-12-13 KST, not a successful automated download. Expires after 7 days.
+BLS_MANUAL_ASOF="2026-12-13"
+BLS_MANUAL_ROWS=[["2026-12-08","08:30","생산성 및 비용 (2026년 3분기 수정)"],["2026-12-10","08:30","소비자물가지수 (2026년 11월)"],["2026-12-15","08:30","생산자물가지수 (2026년 11월)"],["2026-12-16","10:00","고용주 보상 비용 (2026년 9월)"],["2026-12-17","08:30","미국 수출입물가지수 (2026년 11월)"],["2027-01-05","10:00","구인·이직 통계 (2026년 11월)"],["2027-01-08","08:30","미국 고용보고서 (2026년 12월)"],["2027-01-13","08:30","소비자물가지수 (2026년 12월)"],["2027-01-14","08:30","생산자물가지수 (2026년 12월)"],["2027-01-15","08:30","미국 수출입물가지수 (2026년 12월)"],["2027-01-29","08:30","고용비용지수 (2026년 4분기)"]]
+def bls_manual(now):
+    checked=datetime.fromisoformat(BLS_MANUAL_ASOF).date()
+    if not 0<=(now.astimezone(KST).date()-checked).days<7:return []
+    out=[]
+    for day,clock,title in BLS_MANUAL_ROWS:
+        dt=datetime.fromisoformat(day+"T"+clock).replace(tzinfo=ET)
+        url=f"https://www.bls.gov/schedule/{dt.year}/{dt.month:02d}_sched_list.htm"
+        out.append(dict(item("BLS",title,dt,url),manualAsOf=BLS_MANUAL_ASOF,
+                        method="BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능"))
+    return out
+
 def combine_calendars(previous,results,now):
     old=previous.get("calendarBySource",{})
     oldhealth=previous.get("calendarHealth",{})
@@ -182,7 +197,7 @@ def combine_calendars(previous,results,now):
     def dt(x): return datetime.fromisoformat(x["scheduledAt"])
     for source in SOURCES:
         state,value=results.get(source,("error","not collected"))
-        before={x["id"]:x for x in old.get(source,[])}
+        before={x["id"]:x for x in old.get(source,[]) if not x.get("manualAsOf")}
         if state=="ok":
             current={x["id"]:x for x in value}
             # Source may legitimately list no upcoming event. Preserve only still relevant prior records.
@@ -197,6 +212,8 @@ def combine_calendars(previous,results,now):
             rows=list(current.values())
         else:
             rows=list(before.values())
+            if source=="BLS" and not any(start<=dt(x)<=end for x in rows):
+                rows=bls_manual(now)
         filtered=[]
         for x in rows:
             if start<=dt(x)<=end:
@@ -209,7 +226,7 @@ def combine_calendars(previous,results,now):
     events=sorted([x for rows in cache.values() for x in rows],key=dt)
     return {"calendarBySource":cache,"calendarHealth":health,"economicCalendar":events,
             "calendarChanges":changes[:30],"calendarLinks":LINKS,
-            "calendarCoverage":"현재 연도 공식 일정만 자동 수집 · 향후 30일 및 지난 7일 · 연말에는 다음 해 일정 직접 확인"}
+            "calendarCoverage":"공식 일정 · 향후 30일 및 지난 7일 · 자동 수집 실패 시 이전 자료 또는 기한 내 수동 확인 자료 · 연말 다음 해 일정 직접 확인"}
 
 def attention_candidates(news,now):
     # This is a queue of headlines to inspect, not confirmed breaking news.
