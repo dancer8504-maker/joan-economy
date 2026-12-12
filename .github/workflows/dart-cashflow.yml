@@ -69,7 +69,7 @@ jobs:
           SOURCE_SHA: ${{ needs.scan.outputs.source_sha }}
         run: |
           [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          git diff --quiet "$SOURCE_SHA" HEAD -- scripts/dart_screen.py scripts/dart_cashflow.py scripts/dart_cashflow_job.py .github/workflows/dart-cashflow.yml
+          git diff --quiet "$SOURCE_SHA" HEAD -- scripts/dart_screen.py scripts/dart_job.py scripts/dart_cashflow.py scripts/dart_cashflow_job.py .github/workflows/dart-cashflow.yml
       - uses: actions/download-artifact@v4
         with:
           name: dart-cashflow-result
