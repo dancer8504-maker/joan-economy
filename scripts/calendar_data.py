@@ -149,8 +149,21 @@ def fetch_calendar(source,now,get):
         try:
             return parse_bls(get(BLS))
         except Exception:
-            url=f"https://www.bls.gov/schedule/{now.year}/{now.month:02d}_sched_list.htm"
-            return parse_bls_table(get(url),now.year,url)
+            # Cover the entire displayed window, including month/year boundaries.
+            # Fail closed if any month is unavailable; never report partial coverage
+            # as a successful refresh or infer disappearance from missing months.
+            start=(now-timedelta(days=7)).astimezone(ET)
+            end=(now+timedelta(days=30)).astimezone(ET)
+            year,month=start.year,start.month
+            rows=[]
+            while (year,month)<=(end.year,end.month):
+                url=f"https://www.bls.gov/schedule/{year}/{month:02d}_sched_list.htm"
+                monthly=parse_bls_table(get(url),year,url)
+                if any((datetime.fromisoformat(x["scheduledAt"]).astimezone(ET).year,datetime.fromisoformat(x["scheduledAt"]).astimezone(ET).month)!=(year,month) for x in monthly):
+                    raise ValueError("BLS monthly schedule mismatch")
+                rows.extend(monthly)
+                year,month=(year+1,1) if month==12 else (year,month+1)
+            return rows
     # Use explicit year endpoints; never infer year from the release reference period.
     year=now.year
     if source=="BOK":
