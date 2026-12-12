@@ -16,6 +16,8 @@ def main():
         status=d.get("status")
         status=status if isinstance(status,str) and re.fullmatch(r"\d{3}",status) else "invalid"
         statuses[endpoint,status]+=1
+        if endpoint=="list.json" and status=="000":
+            print("PAGE",params["corp_cls"],params["page_no"],"rows",len(d.get("list",[])),"total",d.get("total_count") if isinstance(d.get("total_count"),(int,str)) and str(d.get("total_count")).isdigit() else "invalid",flush=True)
         if status not in ("000","013"):print("API_STATUS",endpoint,status,flush=True)
         return d
     try:
@@ -52,7 +54,9 @@ def main():
         print("FULL_COHORT",total,"EVALUATED",n,"QUALIFIED",q,flush=True)
         return 0
     except Exception as e:
-        print("VALIDATION_FAILED",type(e).__name__,flush=True)
+        from dart_screen import SourceError
+        safe_reasons={"request budget","transport or response","API status","missing page","incomplete filing pages","duplicate or invalid filing","filing scope","stock identity conflict","market identity conflict","incomplete filings","page cap","empty or oversized cohort","unexpected stock","insufficient coverage"}
+        print("VALIDATION_FAILED",type(e).__name__,str(e) if isinstance(e,SourceError) and str(e) in safe_reasons else "redacted",flush=True)
         return 4
     finally:
         print("API_COUNTS",dict(statuses),flush=True)
