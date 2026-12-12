@@ -8,12 +8,14 @@ if __package__:
     from .learning import validate_learning
     from .property_market import validate as validate_property
     from .rone import validate as validate_rone
+    from .dart_screen import validate as validate_dart
 else:
     from insight import validate_insights
     from search_index import validate_index
     from learning import validate_learning
     from property_market import validate as validate_property
     from rone import validate as validate_rone
+    from dart_screen import validate as validate_dart
 
 def need(condition,message):
     if not condition: raise ValueError(message)
@@ -43,6 +45,7 @@ def validate(d,now):
     validate_learning(d)
     if 'propertyMarket' in d:validate_property(d['propertyMarket'],now)
     if 'rone' in d:validate_rone(d['rone'],now)
+    if 'dartScreen' in d:validate_dart(d['dartScreen'],now)
     news=d["news"]
     need(len(news)<=5 and len({n["url"] for n in news})==len(news),"duplicate news")
     for n in news:
