@@ -836,7 +836,28 @@ function estateLab(){
  return roneSection()+propertyDashboard()+'<section><h2>부동산 정보</h2><p>아파트·토지·공장·창고의 거래가격과 이용제한은 물건별로 확인해야 합니다.</p><div class="property-links"><p>'+safeLink('https://rt.molit.go.kr/','실거래가 · 국토교통부')+'<br><small>아파트·토지·공장 등 신고 거래 확인</small></p><p>'+safeLink('https://www.reb.or.kr/r-one/portal/main/indexPage.do','주택·토지 가격 동향 · 한국부동산원')+'<br><small>지역별 가격지수·거래량</small></p><p>'+safeLink('https://www.eum.go.kr/web/am/visit.jsp','토지이음 · 용도지역 및 행위 제한')+'<br><small>토지의 활용 가능성과 제한 확인</small></p></div><p class="status">개별 거래·전국 동향은 공식 링크에서 직접 조회합니다. 호가·실거래가·지수는 서로 다른 자료입니다.</p></section><section><h2>매입·임대 비용 계산</h2><p class="status">실제 조사한 가격과 비용을 입력하세요. 저장·전송하지 않습니다.</p><div class="investment-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<input type="text" inputmode="decimal" aria-label="'+esc(label)+'" value="'+esc(estateInput[k])+'" oninput="setEstate(\''+k+'\',this.value)"></label>').join('')+'</div><button class="refresh" onclick="calcEstate()">계산하기</button><div id="estate-results">'+estateResults()+'</div><details><summary>매입 전 위험 확인</summary><p>등기·권리관계, 실제 거래 시점, 토지 이용규제, 도로접근성, 건축·개발 가능성, 공장 인허가·전력, 세금과 금융비용을 별도로 확인해야 합니다. 단순 계산으로 수익성이나 적정 가격을 확정하지 않습니다.</p></details></section>';
 }
 function chooseInvestment(v){if(['종목 탐색','부동산'].includes(v)){investmentView=v;changeTab('투자')}}
-function investmentSection(){return pageTitle('RESEARCH','투자 연구','수치와 출처로 확인하는 투자 후보')+subNav(['시장지표','경제통계','국내 기업','투자'],'투자','chooseMarket')+subNav(['종목 탐색','부동산'],investmentView,'chooseInvestment')+(investmentView==='부동산'?estateLab():stockLab())}
+
+let impactInput={debt:'',rate:'1',imports:'',exports:'',fx:'5',sales:'',material:'',materialRise:'5'};
+function impactCalc(v){
+ const keys=['debt','rate','imports','exports','fx','sales','material','materialRise'];
+ if(keys.some(k=>typeof v[k]!=='string'||! /^-?\d+(?:\.\d+)?$/.test(v[k].trim())))throw Error('모든 항목에 숫자를 입력하세요. 해당 금액이 없으면 0.');
+ const a=Object.fromEntries(keys.map(k=>[k,Number(v[k])]));
+ if(keys.some(k=>!Number.isFinite(a[k])||Math.abs(a[k])>1e10)||['debt','imports','exports','sales','material'].some(k=>a[k]<0)||Math.abs(a.rate)>100||Math.abs(a.fx)>100||Math.abs(a.materialRise)>100||a.material>a.sales)throw Error('금액은 0 이상, 변화율은 -100~100, 원재료비는 매출 이하로 입력하세요.');
+ const interest=a.debt*a.rate/100, foreign=(a.exports-a.imports)*a.fx/100, materials=-a.material*a.materialRise/100;
+ return {interest,foreign,materials,net:foreign+materials-interest,margin:a.sales>0?100*(foreign+materials-interest)/a.sales:null};
+}
+function setImpact(k,v){if(Object.hasOwn(impactInput,k))impactInput[k]=String(v)}
+function impactResults(){
+ try{const r=impactCalc(impactInput);return '<div class="grid">'+[['연간 이자비용 증가',r.interest],['환율에 따른 순매출·비용 효과',r.foreign],['원재료비 변화의 손익 효과',r.materials],['합산 연간 세전 손익 변화',r.net]].map(([k,v])=>'<div class="metric"><small>'+k+'</small><strong>'+invNum(v)+'만원</strong></div>').join('')+'</div><p>기준 매출 대비 손익 변화 '+(r.margin===null?'계산 불가':invNum(r.margin)+'%p')+'</p>'}
+ catch(e){return '<p class="status">'+esc(e.message)+'</p>'}
+}
+function calcImpact(){const el=document.getElementById('impact-results');if(el)el.innerHTML=impactResults()}
+function impactSection(){
+ const fields=[['debt','변동금리 대출잔액 (만원)'],['rate','금리 변동 (%p)'],['imports','연간 외화 매입 원화환산액 (만원)'],['exports','연간 외화 매출 원화환산액 (만원)'],['fx','외화 대비 원화 약세율 (%)'],['sales','연간 전체 매출 (만원)'],['material','연간 원화 원재료비 (외화 매입 제외, 만원)'],['materialRise','원화 원재료 단가 변동 (%)']];
+ return '<section><h2>사업·가계 경제 충격 계산기</h2><p>금리·환율·원재료 변화가 연간 현금비용과 세전 손익에 미치는 영향을 직접 계산합니다.</p><details data-panel-key="impact-input"><summary>가정 입력 · 브라우저 내 계산</summary><div class="grid">'+fields.map(([k,l])=>'<label>'+l+'<input aria-label="'+l+'" inputmode="decimal" type="text" value="'+esc(impactInput[k])+'" oninput="setImpact(\''+k+'\',this.value)"></label>').join('')+'</div><button class="refresh" onclick="calcImpact()">충격 계산</button><div id="impact-results">'+impactResults()+'</div><p class="status">단일 외화·연간 물량 고정·즉시 가격 반영 가정. 외화 매입과 원화 원재료비는 중복 입력 금지. 세금·헤지·가격 전가·상환·수요 변화 제외. 전망이 아닌 민감도 계산이며 서버 저장 없음.</p></details></section>';
+}
+
+function investmentSection(){return pageTitle('RESEARCH','투자 연구','수치와 출처로 확인하는 투자 후보')+subNav(['시장지표','경제통계','국내 기업','투자'],'투자','chooseMarket')+subNav(['종목 탐색','부동산'],investmentView,'chooseInvestment')+(investmentView==='부동산'?estateLab():stockLab())+impactSection()}
 function render(preserve=false){
  const active=['국내주식','투자'].includes(current)?'시장':['일정','보관함'].includes(current)?'더보기':current;
  const nav=document.getElementById('nav'),navHtml=navTabs.map(t=>'<button class="'+(t===active?'active':'')+'"'+(t===active?' aria-current="page"':'')+' onclick="changeTab(\''+t+'\')">'+icon(t)+'<span>'+t+'</span></button>').join('');
