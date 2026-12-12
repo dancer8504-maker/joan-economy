@@ -34,6 +34,9 @@ jobs:
       - run: python3 -c "import struct; from pathlib import Path; assert all(struct.unpack('>II',Path(f'icon-{n}.png').read_bytes()[16:24])==(n,n) for n in (192,512))"
       - run: node --check sw.js
       - run: node tests/ui_smoke.js
+      - name: Real Chromium browser smoke
+        if: github.event_name == 'pull_request'
+        run: python3 tests/browser_smoke.py
       - run: python3 -c "from pathlib import Path; Path('/tmp/joan-app.js').write_text(Path('index.html').read_text().split('<script>')[1].split('</script>')[0])" && node --check /tmp/joan-app.js
   live-smoke:
     if: github.event_name == 'pull_request'
