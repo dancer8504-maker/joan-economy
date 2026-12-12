@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #17
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.4</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.5</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -147,6 +147,17 @@ function companySection(){
  return html+(shown.length?'':'<p>표시할 기업 없음</p>')+'</section>';
 }
 function newsAge(x){return x.status==='previous'?(x.cacheReason==='source_error'?' · 출처 장애 시 보존 기사':x.cacheReason==='older'?' · 24시간 초과 보관 기사':' · 이전 기사'):'';}
+function insightView(x,compact=false){
+ const a=x.insight;
+ if(!a)return '';
+ const rows=Array.isArray(a.observations)?a.observations:[];
+ return '<details><summary>왜 중요한가 · 한국 경제 영향 이해하기</summary><p class="status">'+esc(a.verification)+'</p>'+
+ (a.condition?'<p><b>가정</b> '+esc(a.condition)+'</p><p><b>가능한 영향 경로</b> '+esc(a.chain)+'</p><p><b>한국 경제</b> '+esc(a.korea)+'</p><p><b>반대 변수</b> '+esc(a.counter)+'</p>':'')+
+ '<p><b>확인할 사항</b> '+esc(a.check)+'</p>'+
+ '<p class="status">'+esc(a.relatedNotice)+'</p>'+
+ (rows.length?rows.map(r=>'<article class="news"><b>'+esc(r.name)+'</b><p>'+fmt(r.value)+' '+esc(r.unit)+' · '+esc(r.period)+' · '+esc(r.frequency)+'</p><p class="status">'+esc(r.kind)+' · '+esc(r.source)+'</p>'+safeLink(r.url,'공식·원자료 출처')+'</article>').join(''):'<p class="status">관련 정상 수집 관측값 없음</p>')+
+ '<p class="status">'+esc(a.method)+'</p></details>';
+}
 function newsCard(x,i){
  const c=x.context;
  const meta=newsAge(x);
@@ -156,6 +167,7 @@ function newsCard(x,i){
  (c.term?'<details><summary>쉬운 용어: '+esc(c.term)+'</summary>'+esc(c.definition)+'</details>':'')+
  (c.industry?'<details><summary>관련 산업 이해하기</summary>'+esc(c.industry)+' · '+esc(c.industryContext)+'</details>':'')+
  '<p class="status">'+esc(c.method)+'</p>':'')+
+ insightView(x)+
  (x.headlineType?'<p class="status">'+esc(x.headlineType)+'</p>':'')+
  (Array.isArray(x.primaryReferences)&&x.primaryReferences.length?'<details><summary>관련 공식 자료 · 기사 검증 아님</summary>'+x.primaryReferences.map(y=>'<p>'+safeLink(y.url,y.title)+' · '+esc(y.date)+'</p>').join('')+'<p class="status">'+esc(x.evidenceNotice)+'</p></details>':'')+
  safeLink(x.url,'원문 보기')+
@@ -260,7 +272,7 @@ function quickBrief(){
  return '<section><h2>5분 경제 브리핑</h2><p class="status">최신 핵심 제목과 경제원리 · 기사 사실검증 완료를 뜻하지 않습니다.</p>'+
  (list.length?list.map((x,i)=>'<article class="news"><span class="tag">'+esc(x.context?.topic??'경제')+'</span><h3>'+(i+1)+'. '+esc(x.title)+'</h3>'+
  '<p class="status">'+esc(x.source??'출처 미확인')+newsAge(x)+'</p>'+
- (x.context?.why?'<p>'+esc(x.context.why)+'</p>':'')+safeLink(x.url,'원문 보기')+'</article>').join(''):'<p>뉴스 자료 수신 대기</p>')+
+ (x.context?.why?'<p>'+esc(x.context.why)+'</p>':'')+insightView(x,true)+safeLink(x.url,'원문 보기')+'</article>').join(''):'<p>뉴스 자료 수신 대기</p>')+
  '<p><button class="refresh" onclick="changeTab(\'뉴스\')">뉴스·용어 해설 더 보기</button></p></section>';
 }
 function render(){
@@ -336,6 +348,7 @@ function validSnapshot(d){
  if(!optionalObjects(d[key]))return false;
  }
  if(d.koreaIndicators&&!d.koreaIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
+ if(d.news.some(n=>n.insight!=null&&(!Array.isArray(n.insight.observations)||n.insight.observations.length>3||!n.insight.observations.every(r=>r&&Number.isFinite(r.value)&&typeof r.period==='string'&&typeof r.url==='string'))))return false;
  if(d.macroIndicators&&!d.macroIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;
  if(d.companyCatalog&&!d.companyCatalog.every(c=>typeof c.code==='string'&&/^\d{6}$/.test(c.code)))return false;

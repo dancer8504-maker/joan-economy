@@ -80,3 +80,9 @@ assert.ok(els.get('content').innerHTML.includes('한국 성장률'));
 assert.ok(els.get('content').innerHTML.includes('연간 자료입니다'));
 assert.ok(els.get('content').innerHTML.includes('국가통계포털 KOSIS'));
 console.log('Korea annual structure and source labeling regression OK');
+
+ctx.insightSample={insight:{method:"본문 미검증",verification:"원문 확인 필요",condition:"환율 상승 시",chain:"비용 변화 가능",korea:"한국 경제",counter:"환헤지",check:"시각 확인",relatedNotice:"기사 검증 아님",observations:[{name:"원/달러",value:1300,unit:"KRW/USD",period:"2026-12-11",frequency:"일별 관측",kind:"교차 계산",source:"ECB",url:"https://example.org/"}]}};
+assert.ok(go('insightView(insightSample)').includes('반대 변수'));
+assert.ok(go('insightView(insightSample)').includes('기사 검증 아님'));
+assert.ok(go('insightView(insightSample)').includes('2026-12-11'));
+console.log('Evidence-linked conditional insight regression OK');

@@ -5,6 +5,10 @@ from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 assert d["version"]=="1.0"
+assert all(n.get("insight") and "미검증" in n["insight"]["method"] for n in d["news"])
+refs=sum(len(n["insight"]["observations"]) for n in d["news"])
+assert refs>0,"No related observations"
+print("INSIGHTS",len(d["news"]),"linked observations",refs)
 assert len(d["koreaIndicators"])==3
 assert len({m["code"] for m in d["koreaIndicators"]})==3
 assert any(m["status"]=="ok" for m in d["koreaIndicators"]), "No live Korea annual indicators"
