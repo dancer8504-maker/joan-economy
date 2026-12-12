@@ -10,7 +10,7 @@ vm.createContext(ctx);vm.runInContext(script,ctx);
 const go=s=>vm.runInContext(s,ctx);
 ctx.sample=structuredClone(old);
 go('data=sample');
-for(const tab of ['홈','뉴스','국내주식','일정','보관함']){
+for(const tab of ['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함']){
  go('changeTab('+JSON.stringify(tab)+')');assert.ok(els.get('content').innerHTML.includes('<section>'));
 }
 assert.equal(go('validSnapshot({updatedAt:"invalid",markets:[],news:[]})'),false);
@@ -23,7 +23,7 @@ go('toggleWatch("005930")');assert.equal(store.get('joan-watch-v1'),'["005930"]'
 go('setWatchFilter(true)');assert.ok(els.get('content').innerHTML.includes('관심 해제'));
 go('toggleWatch("005930")');assert.equal(store.get('joan-watch-v1'),'[]');
 go('toggleWatch("999999")');assert.equal(store.get('joan-watch-v1'),'[]');
-go('changeTab("홈");setPeriod(90)');assert.ok(els.get('content').innerHTML.includes('90일'));
+go('changeTab("시장");setPeriod(90)');assert.ok(els.get('content').innerHTML.includes('90일'));
 console.log('UI regression: five tabs, prior snapshot, offline stub, HTML escaping, unsafe URL, watchlist, filters and chart control OK');
 
 ctx.sample.economicCalendar=[{title:'CPI test',label:'물가',importance:'높음',scheduledAt:'2026-12-15T22:30:00+09:00',status:'scheduled',source:'BLS',sourceUrl:'https://www.bls.gov/'}];go('changeTab("일정")');assert.ok(els.get('content').innerHTML.includes('실제값/이전값 미연결'));assert.ok(els.get('content').innerHTML.includes('CPI test'));console.log('Calendar DOM regression OK');
@@ -60,7 +60,7 @@ console.log('Snapshot corruption and briefing order regression OK');
 
 ctx.breakSample={version:1,checkedAt:new Date().toISOString(),healthy:8,total:8,items:[{id:"0123456789abcdef01234567",title:"금리 동결",category:"금리",level:"공식기관 제목",status:"ok",source:"Fed",url:"https://example.org/a",publishedAt:new Date(Date.now()-60000).toISOString()}]};
 assert.equal(go('validBreaking(breakSample)'),true);
-go('breaking=breakSample;changeTab("홈");chooseBreakingTopic("금리")');
+go('breaking=breakSample;chooseNews("속보");chooseBreakingTopic("금리")');
 assert.ok(els.get('content').innerHTML.includes('금리 동결'));
 go('chooseBreakingTopic("통상")');
 assert.ok(!els.get('content').innerHTML.includes('금리 동결'));
@@ -75,7 +75,7 @@ assert.ok(go('macroCompare(macroSample)').includes('2026-11'));
 console.log('Macro comparison and explicit missing consensus regression OK');
 
 ctx.koreaSample=[{name:"한국 성장률",value:1.2,period:"2025",previousPeriod:"2024",previousValue:2.1,delta:-.9,history:[{period:"2025",value:1.2}],status:"ok",url:"https://data.worldbank.org/",license:"CC BY 4.0"}];
-go('data={...data,koreaIndicators:koreaSample};changeTab("홈")');
+go('data={...data,koreaIndicators:koreaSample};changeTab("시장")');
 assert.ok(els.get('content').innerHTML.includes('한국 성장률'));
 assert.ok(els.get('content').innerHTML.includes('연간 자료입니다'));
 assert.ok(els.get('content').innerHTML.includes('국가통계포털 KOSIS'));
@@ -88,7 +88,7 @@ assert.ok(go('insightView(insightSample)').includes('2026-12-11'));
 console.log('Evidence-linked conditional insight regression OK');
 
 ctx.searchSample=[{id:"1234567890abcdef12345678",title:"한국 기준금리 동결",source:"BOK",url:"https://example.org/a",publishedAt:"2026-12-12T14:00:00+09:00",status:"ok",regions:["한국"],topic:"금리·통화정책"},{id:"abcdef1234567890abcdef12",title:"미국 원유 가격",source:"BBC",url:"https://example.org/b",publishedAt:"2026-12-12T13:00:00+09:00",status:"previous",regions:["미국"],topic:"에너지·원자재"}];
-go('data={...data,searchIndex:searchSample};changeTab("뉴스");setSearchQuery("한국 동결")');
+go('data={...data,searchIndex:searchSample};chooseNews("검색");setSearchQuery("한국 동결")');
 assert.equal(go('filteredNews().length'),1);
 go('setSearchRegion("미국")');assert.equal(go('filteredNews().length'),0);
 go('setSearchRegion("전체");setSearchQuery("");setSearchFresh(true)');assert.equal(go('filteredNews().length'),1);
@@ -98,7 +98,7 @@ go('toggleBookmark("1234567890abcdef12345678")');assert.equal(JSON.parse(store.g
 console.log('News search, regional/fresh filters and bookmarks regression OK');
 
 ctx.learningSample=[{id:"111111111111111111111111",term:"기준금리",topic:"금리·통화정책",definition:"정책금리",example:"가상 예시"},{id:"222222222222222222222222",term:"중앙은행",topic:"금리·통화정책",definition:"통화정책 기관",example:"기관 예시"},{id:"333333333333333333333333",term:"금리",topic:"금리·통화정책",definition:"이자 비율",example:"이자 예시"}];
-go('data={...data,glossary:learningSample};changeTab("뉴스");setLearnQuery("중앙은행")');
+go('data={...data,glossary:learningSample};chooseStudy("용어·퀴즈");setLearnQuery("중앙은행")');
 assert.equal(go('learningMatches().length'),1);
 go('toggleLearned("111111111111111111111111")');
 assert.equal(JSON.parse(store.get('joan-learning-v1')).learned.length,1);
@@ -117,7 +117,7 @@ go('setLearnCore(false)');assert.equal(go('learningPool().length'),3);
 go('setLearnCore(true)');
 console.log('Core-first learning scope and all-terms switch OK');
 
-go('changeTab("뉴스");setSchoolReview(false)');
+go('chooseStudy("오늘");setSchoolReview(false)');
 assert.ok(els.get('content').innerHTML.includes('JOAN ECONOMY SCHOOL'));
 go('answerSchool(0)');
 assert.equal(JSON.parse(store.get('joan-school-v1')).wrong[0],'s1');
@@ -162,3 +162,13 @@ assert.equal(ms.expected,4);assert.equal(ms.covered,2);assert.equal(ms.dedicated
 assert.equal(go('monitorStats(monitorFixture,Date.parse("2026-12-12T11:00:00Z"))'),null);
 assert.equal(go('monitorStats({...monitorFixture,records:[{}]})'),null);
 console.log('Operations monitor: observed interval coverage, manual exclusion, partial failure and clock skew OK');
+
+go('changeTab("홈")');
+assert.equal((els.get('content').innerHTML.match(/class="metric metric-summary"/g)||[]).length,4);
+assert.ok(!els.get('content').innerHTML.includes('한국 경제 구조 · 연간 통계'));
+assert.ok(!els.get('content').innerHTML.includes('JOAN ECONOMY SCHOOL'));
+go('changeTab("시장")');assert.equal((els.get('content').innerHTML.match(/class="market-row"/g)||[]).length,12);
+go('chooseNews("검색")');assert.ok(els.get('content').innerHTML.includes('수집 뉴스 검색'));
+go('chooseStudy("용어·퀴즈")');assert.ok(els.get('content').innerHTML.includes('learn-section'));
+go('changeTab("더보기")');assert.ok(els.get('content').innerHTML.includes('보관함'));
+console.log('Compact home, five primary destinations, market drill-down and independent learning OK');
