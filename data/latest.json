@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 15:28 KST",
+  "updatedAt": "2026-12-12 15:44 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T15:28:35.713369+09:00",
+      "fetchedAt": "2026-12-12T15:44:13.537324+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T15:28:35.713369+09:00",
+      "fetchedAt": "2026-12-12T15:44:13.537324+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-12T15:28:35.713369+09:00",
+      "fetchedAt": "2026-12-12T15:44:13.537324+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T15:28:35.713369+09:00",
+      "fetchedAt": "2026-12-12T15:44:13.537324+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T15:28:35.713369+09:00",
+      "fetchedAt": "2026-12-12T15:44:13.537324+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-12T15:28:35.713369+09:00",
+      "fetchedAt": "2026-12-12T15:44:13.537324+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2355,7 +2355,7 @@
   "version": "1.0",
   "internationalNews": [
     {
-      "title": "Ryanair reports data breach, affecting half a million passengers",
+      "title": "Ryanair reports data breach affecting up to 500,000 passengers",
       "description": "BBC 경제 | 12-12 09:28 KST | 원문 제목",
       "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
       "source": "BBC 경제",
@@ -2488,7 +2488,7 @@
   "newsBySource": {
     "BBC 경제": [
       {
-        "title": "Ryanair reports data breach, affecting half a million passengers",
+        "title": "Ryanair reports data breach affecting up to 500,000 passengers",
         "description": "BBC 경제 | 12-12 09:28 KST | 원문 제목",
         "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
         "source": "BBC 경제",
@@ -3226,8 +3226,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:42:58+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "금융당국, 해킹에 뚫린 현대카드·예탁원 현장점검",
@@ -3237,8 +3237,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:42:57+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "코스피, 5% 넘게 급락해 5,000대까지 밀려…코스닥도 3%대↓",
@@ -3248,8 +3248,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:35:36+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "외국환시세(12월11일·15:30 기준가)",
@@ -3259,8 +3259,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:35:34+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[외환] 원/달러 환율 6.5원 오른 1,327.7원(15:30 기준가)",
@@ -3270,8 +3270,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:33:29+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[속보] 또 '검은 금요일'…코스피, 5.4% 급락한 5,064 마감",
@@ -3281,8 +3281,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:33:25+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "올해 울주 자활사업 '결실'…우수센터 선정에 창업도전 사업단도",
@@ -3292,8 +3292,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-11T15:31:21+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "블랙록 \"AI투자, 인프라 확충→수익성 검증…관건은 수익성\"",
@@ -4638,42 +4638,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 60,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "count": 53,
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 51,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     }
   },
   "glossary": [
@@ -4682,735 +4682,1495 @@
       "term": "기준금리",
       "topic": "금리·통화정책",
       "definition": "중앙은행이 통화정책을 운용할 때 정하는 정책금리입니다.",
-      "example": "기준금리가 바뀌면 은행 대출금리도 시차를 두고 달라질 수 있습니다."
+      "example": "기준금리가 바뀌면 은행 대출금리도 시차를 두고 달라질 수 있습니다.",
+      "core": true
     },
     {
       "id": "7c108a6b28c997dd09f9bd1a",
       "term": "중앙은행",
       "topic": "금리·통화정책",
       "definition": "통화와 금융 안정을 위해 통화정책을 수행하는 기관입니다.",
-      "example": "한국은행은 우리나라의 중앙은행입니다."
+      "example": "한국은행은 우리나라의 중앙은행입니다.",
+      "core": true
     },
     {
       "id": "baaca5fd5e31a92c737c99de",
       "term": "FOMC",
       "topic": "금리·통화정책",
       "definition": "미국 연방준비제도의 통화정책 결정 기구입니다.",
-      "example": "회의 뒤 정책금리 목표범위가 발표될 수 있습니다."
+      "example": "회의 뒤 정책금리 목표범위가 발표될 수 있습니다.",
+      "core": false
     },
     {
       "id": "ee872f50a9711510e2d67d7d",
       "term": "금리",
       "topic": "금리·통화정책",
       "definition": "돈을 빌리거나 맡기는 대가를 원금에 대한 비율로 나타낸 것입니다.",
-      "example": "100만원의 연 5% 단리 이자는 1년간 5만원입니다."
+      "example": "100만원의 연 5% 단리 이자는 1년간 5만원입니다.",
+      "core": false
     },
     {
       "id": "1a214af0d91f08be6832f40f",
       "term": "명목금리",
       "topic": "금리·통화정책",
       "definition": "물가 변화를 반영하지 않은 표시 금리입니다.",
-      "example": "예금 금리가 연 3%라면 표시된 3%가 명목금리입니다."
+      "example": "예금 금리가 연 3%라면 표시된 3%가 명목금리입니다.",
+      "core": true
     },
     {
       "id": "39bec3d797e91489fe15bf0e",
       "term": "실질금리",
       "topic": "금리·통화정책",
       "definition": "물가 변화에 따른 구매력 변화를 고려한 금리입니다.",
-      "example": "명목금리 4%, 물가 상승률 2%라면 실질금리는 대략 2%입니다."
+      "example": "명목금리 4%, 물가 상승률 2%라면 실질금리는 대략 2%입니다.",
+      "core": false
     },
     {
       "id": "15540ae21ffa8b95a6cc00fb",
       "term": "긴축",
       "topic": "금리·통화정책",
       "definition": "물가나 금융 불균형 등을 억제하려 통화정책을 덜 완화적으로 운용하는 것입니다.",
-      "example": "정책금리 인상은 긴축의 한 방법입니다."
+      "example": "정책금리 인상은 긴축의 한 방법입니다.",
+      "core": false
     },
     {
       "id": "8d73a1b40e5c4673a6d7d43d",
       "term": "통화완화",
       "topic": "금리·통화정책",
       "definition": "금융 여건을 완화해 경제활동을 뒷받침하는 통화정책입니다.",
-      "example": "정책금리 인하는 완화의 한 방법입니다."
+      "example": "정책금리 인하는 완화의 한 방법입니다.",
+      "core": false
     },
     {
       "id": "b41bd589e1b75d5dd2931f56",
       "term": "양적완화",
       "topic": "금리·통화정책",
       "definition": "중앙은행이 채권 등 자산을 대규모로 매입해 금융 여건을 완화하는 정책입니다.",
-      "example": "채권 매입으로 장기금리에 하락 압력이 생길 수 있습니다."
+      "example": "채권 매입으로 장기금리에 하락 압력이 생길 수 있습니다.",
+      "core": true
     },
     {
       "id": "bc58f8218ad812dac67511ea",
       "term": "양적긴축",
       "topic": "금리·통화정책",
       "definition": "중앙은행이 보유 자산을 줄이는 등의 방식으로 금융 여건을 긴축하는 정책입니다.",
-      "example": "만기 채권의 재투자를 줄일 수 있습니다."
+      "example": "만기 채권의 재투자를 줄일 수 있습니다.",
+      "core": false
     },
     {
       "id": "5855695bfa84537539b36b90",
       "term": "통화량",
       "topic": "금리·통화정책",
       "definition": "경제 안에 유통되는 돈의 규모를 일정 기준으로 집계한 것입니다.",
-      "example": "현금과 일부 예금을 합산하는 지표가 있습니다."
+      "example": "현금과 일부 예금을 합산하는 지표가 있습니다.",
+      "core": false
     },
     {
       "id": "20aa821eb7df84ad683e9e97",
       "term": "수익률곡선",
       "topic": "금리·통화정책",
       "definition": "만기가 서로 다른 채권의 수익률을 연결한 곡선입니다.",
-      "example": "2년물과 10년물 국채금리를 비교합니다."
+      "example": "2년물과 10년물 국채금리를 비교합니다.",
+      "core": false
     },
     {
       "id": "35332a9c47199c7b69e8f342",
       "term": "포워드 가이던스",
       "topic": "금리·통화정책",
       "definition": "중앙은행이 향후 정책 방향이나 판단 조건을 알려 주는 소통 방식입니다.",
-      "example": "향후 금리 결정이 물가에 달려 있다고 설명할 수 있습니다."
+      "example": "향후 금리 결정이 물가에 달려 있다고 설명할 수 있습니다.",
+      "core": false
     },
     {
       "id": "60b210e1780df81c734bb464",
       "term": "인플레이션",
       "topic": "물가·고용",
       "definition": "전반적인 물가 수준이 상승하는 현상입니다.",
-      "example": "평소 사던 여러 상품의 가격이 전반적으로 오릅니다."
+      "example": "평소 사던 여러 상품의 가격이 전반적으로 오릅니다.",
+      "core": false
     },
     {
       "id": "c3bcce1a75fd7592ff8dd09e",
       "term": "디플레이션",
       "topic": "물가·고용",
       "definition": "전반적인 물가 수준이 지속적으로 하락하는 현상입니다.",
-      "example": "수요 약화로 여러 상품의 가격이 계속 떨어지는 경우입니다."
+      "example": "수요 약화로 여러 상품의 가격이 계속 떨어지는 경우입니다.",
+      "core": true
     },
     {
       "id": "29b736287a404914aff24736",
       "term": "디스인플레이션",
       "topic": "물가·고용",
       "definition": "물가 상승률이 낮아지는 현상입니다.",
-      "example": "상승률이 5%에서 2%로 낮아져도 가격은 여전히 오를 수 있습니다."
+      "example": "상승률이 5%에서 2%로 낮아져도 가격은 여전히 오를 수 있습니다.",
+      "core": false
     },
     {
       "id": "0ef384847cc3d275af744a74",
       "term": "CPI",
       "topic": "물가·고용",
       "definition": "가계가 구입하는 상품과 서비스 가격의 변화를 나타내는 소비자물가지수입니다.",
-      "example": "식료품과 교통비 등을 정해진 가중치로 합산합니다."
+      "example": "식료품과 교통비 등을 정해진 가중치로 합산합니다.",
+      "core": false
     },
     {
       "id": "cc4704c7e2ddd4a99852a771",
       "term": "PPI",
       "topic": "물가·고용",
       "definition": "생산자가 판매하는 상품 등의 가격 변화를 측정하는 생산자물가지수입니다.",
-      "example": "공장에서 출고되는 상품 가격 변화를 살핍니다."
+      "example": "공장에서 출고되는 상품 가격 변화를 살핍니다.",
+      "core": false
     },
     {
       "id": "d292db975a6979c856c74da1",
       "term": "근원물가",
       "topic": "물가·고용",
       "definition": "변동성이 큰 일부 품목을 제외하는 등 기조적 물가 흐름을 파악하는 지표입니다.",
-      "example": "식품·에너지를 제외한 지표가 한 예입니다."
+      "example": "식품·에너지를 제외한 지표가 한 예입니다.",
+      "core": false
     },
     {
       "id": "eeb4d55c2b2526c7e92e8afd",
       "term": "기저효과",
       "topic": "물가·고용",
       "definition": "비교 대상 시점의 값이 높거나 낮아 증가율이 달라지는 효과입니다.",
-      "example": "작년 가격이 유난히 낮으면 올해 상승률이 커 보일 수 있습니다."
+      "example": "작년 가격이 유난히 낮으면 올해 상승률이 커 보일 수 있습니다.",
+      "core": false
     },
     {
       "id": "67eb98c71e2a223c09531bce",
       "term": "실업률",
       "topic": "물가·고용",
       "definition": "경제활동인구 중 일자리가 없고 구직 활동 등 실업 기준을 충족한 사람의 비율입니다.",
-      "example": "경제활동인구 100명 중 4명이 실업자라면 4%입니다."
+      "example": "경제활동인구 100명 중 4명이 실업자라면 4%입니다.",
+      "core": false
     },
     {
       "id": "4163aa48c8d35ed0cec284a0",
       "term": "고용률",
       "topic": "물가·고용",
       "definition": "해당 연령 인구 중 취업자가 차지하는 비율입니다.",
-      "example": "대상 인구 100명 중 60명이 취업했다면 60%입니다."
+      "example": "대상 인구 100명 중 60명이 취업했다면 60%입니다.",
+      "core": true
     },
     {
       "id": "29a4e036646aaa78d16ae91e",
       "term": "경제활동참가율",
       "topic": "물가·고용",
       "definition": "해당 연령 인구 중 취업자와 실업자를 합친 경제활동인구의 비율입니다.",
-      "example": "일하거나 일자리를 찾는 사람이 65명이라면 65%입니다."
+      "example": "일하거나 일자리를 찾는 사람이 65명이라면 65%입니다.",
+      "core": false
     },
     {
       "id": "b547afa3d20ee578c17c858d",
       "term": "비농업 고용",
       "topic": "물가·고용",
       "definition": "미국의 비농업 사업체 급여대장상 일자리 수를 집계한 지표입니다.",
-      "example": "일자리 수가 전월보다 10만 개 늘었다는 발표가 나올 수 있습니다."
+      "example": "일자리 수가 전월보다 10만 개 늘었다는 발표가 나올 수 있습니다.",
+      "core": false
     },
     {
       "id": "0b9bc760a22532769a93fabe",
       "term": "실질임금",
       "topic": "물가·고용",
       "definition": "명목임금을 물가 수준으로 조정한 구매력 기준 임금입니다.",
-      "example": "급여가 2% 오르고 물가가 4% 오르면 구매력이 감소할 수 있습니다."
+      "example": "급여가 2% 오르고 물가가 4% 오르면 구매력이 감소할 수 있습니다.",
+      "core": true
     },
     {
       "id": "1c2006f26fbc463afe993735",
       "term": "스태그플레이션",
       "topic": "물가·고용",
       "definition": "경기 침체와 높은 물가 상승이 함께 나타나는 현상입니다.",
-      "example": "생산과 고용이 부진한데 생활비는 오르는 상황입니다."
+      "example": "생산과 고용이 부진한데 생활비는 오르는 상황입니다.",
+      "core": false
     },
     {
       "id": "8f8595d6db8254e4354de49b",
       "term": "GDP",
       "topic": "성장·경기",
       "definition": "일정 기간 국내에서 생산한 최종 상품과 서비스의 가치를 합한 것입니다.",
-      "example": "국내에서 생산한 자동차와 제공한 의료서비스 등이 포함됩니다."
+      "example": "국내에서 생산한 자동차와 제공한 의료서비스 등이 포함됩니다.",
+      "core": false
     },
     {
       "id": "de86c68e79c43cdcc51164b9",
       "term": "실질 GDP",
       "topic": "성장·경기",
       "definition": "물가 변동의 영향을 제거한 GDP입니다.",
-      "example": "가격만 올라 매출이 커진 경우와 실제 생산 증가를 구분합니다."
+      "example": "가격만 올라 매출이 커진 경우와 실제 생산 증가를 구분합니다.",
+      "core": false
     },
     {
       "id": "b65f088c489e26b108682f4e",
       "term": "명목 GDP",
       "topic": "성장·경기",
       "definition": "해당 시점의 가격으로 계산한 GDP입니다.",
-      "example": "생산량이 같아도 가격이 오르면 명목 GDP는 늘 수 있습니다."
+      "example": "생산량이 같아도 가격이 오르면 명목 GDP는 늘 수 있습니다.",
+      "core": false
     },
     {
       "id": "de2816035f4e7ad88d35d8c1",
       "term": "경제성장률",
       "topic": "성장·경기",
       "definition": "실질 GDP 등이 비교 기간에 얼마나 변했는지 나타낸 비율입니다.",
-      "example": "실질 GDP가 100에서 102가 되면 성장률은 2%입니다."
+      "example": "실질 GDP가 100에서 102가 되면 성장률은 2%입니다.",
+      "core": false
     },
     {
       "id": "c978f2b89fae7a8029baa07b",
       "term": "경기침체",
       "topic": "성장·경기",
       "definition": "경제활동이 폭넓게 약해지는 국면입니다.",
-      "example": "생산·소비·고용 등이 함께 부진할 수 있습니다."
+      "example": "생산·소비·고용 등이 함께 부진할 수 있습니다.",
+      "core": false
     },
     {
       "id": "17b97d0aabcd9da4686c3bea",
       "term": "경기회복",
       "topic": "성장·경기",
       "definition": "경제활동이 저점을 지나 개선되는 국면입니다.",
-      "example": "감소하던 주문과 생산이 다시 늘어나는 경우입니다."
+      "example": "감소하던 주문과 생산이 다시 늘어나는 경우입니다.",
+      "core": false
     },
     {
       "id": "e11356db2d213a6442050230",
       "term": "경기순환",
       "topic": "성장·경기",
       "definition": "경제활동이 확장과 수축을 반복하는 현상입니다.",
-      "example": "호황 뒤 둔화가 오고 이후 회복할 수 있습니다."
+      "example": "호황 뒤 둔화가 오고 이후 회복할 수 있습니다.",
+      "core": false
     },
     {
       "id": "e081ac9712ad02ac27cf9d3b",
       "term": "잠재성장률",
       "topic": "성장·경기",
       "definition": "물가 압력을 과도하게 높이지 않으면서 지속 가능한 생산 증가율의 추정치입니다.",
-      "example": "노동력과 생산성이 개선되면 추정치가 달라질 수 있습니다."
+      "example": "노동력과 생산성이 개선되면 추정치가 달라질 수 있습니다.",
+      "core": false
     },
     {
       "id": "9521c097456ee274881515f2",
       "term": "PMI",
       "topic": "성장·경기",
       "definition": "구매관리자 설문으로 경기 변화를 나타내는 지수입니다.",
-      "example": "일반적으로 50 초과는 전월보다 활동이 개선됐다는 응답이 우세함을 뜻합니다."
+      "example": "일반적으로 50 초과는 전월보다 활동이 개선됐다는 응답이 우세함을 뜻합니다.",
+      "core": false
     },
     {
       "id": "84aa75c8e4690275aaded763",
       "term": "소비",
       "topic": "성장·경기",
       "definition": "가계 등이 상품과 서비스를 구매해 사용하는 경제활동입니다.",
-      "example": "식료품을 사고 식당에서 식사하는 활동입니다."
+      "example": "식료품을 사고 식당에서 식사하는 활동입니다.",
+      "core": false
     },
     {
       "id": "c7bb51cbac424a009c410628",
       "term": "설비투자",
       "topic": "성장·경기",
       "definition": "생산에 사용할 기계나 장비 등 자본재에 대한 투자입니다.",
-      "example": "공장이 새 생산기계를 구입합니다."
+      "example": "공장이 새 생산기계를 구입합니다.",
+      "core": false
     },
     {
       "id": "ea99a23a60c5976939235281",
       "term": "재정정책",
       "topic": "성장·경기",
       "definition": "정부의 지출과 조세를 통해 경제에 영향을 주는 정책입니다.",
-      "example": "정부가 공공시설 투자를 확대할 수 있습니다."
+      "example": "정부가 공공시설 투자를 확대할 수 있습니다.",
+      "core": false
     },
     {
       "id": "97e833011434e3421f69a9df",
       "term": "생산성",
       "topic": "성장·경기",
       "definition": "투입한 노동·자본 등에 비해 얼마나 산출하는지를 나타내는 개념입니다.",
-      "example": "같은 시간에 더 많은 제품을 만들면 노동생산성이 높아집니다."
+      "example": "같은 시간에 더 많은 제품을 만들면 노동생산성이 높아집니다.",
+      "core": false
     },
     {
       "id": "12c8574eec19f188e1a0b383",
       "term": "관세",
       "topic": "무역·통상",
       "definition": "수입 상품 등에 부과하는 세금입니다.",
-      "example": "과세가격 100만원에 관세율 10%라면 단순 계산 관세는 10만원입니다."
+      "example": "과세가격 100만원에 관세율 10%라면 단순 계산 관세는 10만원입니다.",
+      "core": false
     },
     {
       "id": "fbc626f7f124c3391b53c9c8",
       "term": "수출",
       "topic": "무역·통상",
       "definition": "국외에 상품이나 서비스를 판매하는 활동입니다.",
-      "example": "한국 기업이 해외 고객에게 자동차를 판매합니다."
+      "example": "한국 기업이 해외 고객에게 자동차를 판매합니다.",
+      "core": false
     },
     {
       "id": "2b599954c4ba5b32c48f6f7e",
       "term": "수입",
       "topic": "무역·통상",
       "definition": "국외에서 상품이나 서비스를 구매하는 활동입니다.",
-      "example": "해외에서 원유를 들여옵니다."
+      "example": "해외에서 원유를 들여옵니다.",
+      "core": false
     },
     {
       "id": "33c5561b332408f6212d4518",
       "term": "무역수지",
       "topic": "무역·통상",
       "definition": "상품 수출액에서 상품 수입액을 뺀 값입니다.",
-      "example": "수출 120, 수입 100이라면 상품수지는 기준에 따라 20 흑자일 수 있습니다."
+      "example": "수출 120, 수입 100이라면 상품수지는 기준에 따라 20 흑자일 수 있습니다.",
+      "core": false
     },
     {
       "id": "5ab76476fbaff3136dee3b12",
       "term": "경상수지",
       "topic": "무역·통상",
       "definition": "상품·서비스·본원소득·이전소득 등 경상거래의 대외 수지를 합한 것입니다.",
-      "example": "상품수지가 흑자여도 서비스수지 적자가 일부 상쇄할 수 있습니다."
+      "example": "상품수지가 흑자여도 서비스수지 적자가 일부 상쇄할 수 있습니다.",
+      "core": true
     },
     {
       "id": "74ef82a444aebd23ac2a8924",
       "term": "FTA",
       "topic": "무역·통상",
       "definition": "국가 간 무역 장벽을 줄이기 위한 자유무역협정입니다.",
-      "example": "원산지 요건을 충족한 상품의 관세가 낮아질 수 있습니다."
+      "example": "원산지 요건을 충족한 상품의 관세가 낮아질 수 있습니다.",
+      "core": false
     },
     {
       "id": "765723acfadff3053d146716",
       "term": "원산지",
       "topic": "무역·통상",
       "definition": "상품이 생산되거나 실질적으로 가공된 국가를 규칙에 따라 판정한 것입니다.",
-      "example": "수출입 시 협정별 원산지 기준을 확인합니다."
+      "example": "수출입 시 협정별 원산지 기준을 확인합니다.",
+      "core": false
     },
     {
       "id": "bdcbdf71ddf5b94232a3e476",
       "term": "비관세장벽",
       "topic": "무역·통상",
       "definition": "관세 외에 무역을 제한할 수 있는 제도나 규제입니다.",
-      "example": "특정 제품의 수입 허가 요건이 한 예입니다."
+      "example": "특정 제품의 수입 허가 요건이 한 예입니다.",
+      "core": false
     },
     {
       "id": "dc6bf0ee8c8c3918a16e6f33",
       "term": "수출규제",
       "topic": "무역·통상",
       "definition": "특정 상품이나 기술 등의 국외 이전을 제한하는 조치입니다.",
-      "example": "일부 기술 수출에 허가가 필요할 수 있습니다."
+      "example": "일부 기술 수출에 허가가 필요할 수 있습니다.",
+      "core": false
     },
     {
       "id": "7341a58bfa226b74fd64d55f",
       "term": "덤핑",
       "topic": "무역·통상",
       "definition": "일정 기준에 따라 정상가격보다 낮은 가격으로 수출하는 행위를 뜻합니다.",
-      "example": "덤핑과 피해가 인정되면 반덤핑관세가 부과될 수 있습니다."
+      "example": "덤핑과 피해가 인정되면 반덤핑관세가 부과될 수 있습니다.",
+      "core": false
     },
     {
       "id": "951fce10ca518593cfaa3e7d",
       "term": "보호무역",
       "topic": "무역·통상",
       "definition": "국내 산업 보호 등을 위해 무역에 장벽을 두는 정책 경향입니다.",
-      "example": "수입 관세를 높이는 방식이 있습니다."
+      "example": "수입 관세를 높이는 방식이 있습니다.",
+      "core": true
     },
     {
       "id": "acc35f26ed4d233600297e33",
       "term": "비교우위",
       "topic": "무역·통상",
       "definition": "다른 생산활동을 포기하는 비용이 상대적으로 낮은 분야의 우위입니다.",
-      "example": "두 나라가 각자 기회비용이 낮은 상품에 집중할 수 있습니다."
+      "example": "두 나라가 각자 기회비용이 낮은 상품에 집중할 수 있습니다.",
+      "core": false
     },
     {
       "id": "f040c7f2cdfe2a5024fcf4fc",
       "term": "교역조건",
       "topic": "무역·통상",
       "definition": "수출가격과 수입가격의 상대적인 관계를 나타냅니다.",
-      "example": "수출가격 대비 수입가격이 오르면 같은 수출로 살 수 있는 수입품이 줄 수 있습니다."
+      "example": "수출가격 대비 수입가격이 오르면 같은 수출로 살 수 있는 수입품이 줄 수 있습니다.",
+      "core": false
     },
     {
       "id": "7dbb5ceb4870cdb843a07fec",
       "term": "환율",
       "topic": "환율·외환",
       "definition": "한 통화를 다른 통화로 교환할 때의 가격입니다.",
-      "example": "1달러를 사는 데 1,300원이 필요하다면 원/달러 환율은 1,300원입니다."
+      "example": "1달러를 사는 데 1,300원이 필요하다면 원/달러 환율은 1,300원입니다.",
+      "core": false
     },
     {
       "id": "86a6712d4470ff7d89d6f655",
       "term": "원화 약세",
       "topic": "환율·외환",
       "definition": "다른 통화에 비해 원화의 가치가 낮아지는 현상입니다.",
-      "example": "원/달러 환율이 1,300원에서 1,400원으로 오르면 달러 대비 원화 약세입니다."
+      "example": "원/달러 환율이 1,300원에서 1,400원으로 오르면 달러 대비 원화 약세입니다.",
+      "core": false
     },
     {
       "id": "e30bf984c571cb0c403cccc1",
       "term": "원화 강세",
       "topic": "환율·외환",
       "definition": "다른 통화에 비해 원화의 가치가 높아지는 현상입니다.",
-      "example": "원/달러 환율이 1,400원에서 1,300원으로 내립니다."
+      "example": "원/달러 환율이 1,400원에서 1,300원으로 내립니다.",
+      "core": false
     },
     {
       "id": "921dd344b806a43698fee6a3",
       "term": "기준환율",
       "topic": "환율·외환",
       "definition": "일정 규칙으로 산출한 외환거래의 참고 환율입니다.",
-      "example": "은행의 실제 환전가격에는 수수료 등이 추가될 수 있습니다."
+      "example": "은행의 실제 환전가격에는 수수료 등이 추가될 수 있습니다.",
+      "core": false
     },
     {
       "id": "ff3d026428ec9be4e2e840a4",
       "term": "교차환율",
       "topic": "환율·외환",
       "definition": "공통된 제3의 통화에 대한 환율로 계산한 두 통화 간 환율입니다.",
-      "example": "원/유로와 달러/유로를 이용해 원/달러를 계산합니다."
+      "example": "원/유로와 달러/유로를 이용해 원/달러를 계산합니다.",
+      "core": false
     },
     {
       "id": "4d46c87f7282852618217b75",
       "term": "현물환",
       "topic": "환율·외환",
       "definition": "통상 정해진 짧은 결제기간에 통화를 교환하는 거래입니다.",
-      "example": "기업이 수입대금을 지급하려 외화를 매입합니다."
+      "example": "기업이 수입대금을 지급하려 외화를 매입합니다.",
+      "core": false
     },
     {
       "id": "43e94f06a00284816e22cba2",
       "term": "선물환",
       "topic": "환율·외환",
       "definition": "미래의 정해진 날짜에 합의한 환율로 통화를 교환하는 계약입니다.",
-      "example": "수출기업이 석 달 뒤 받을 달러의 환율을 미리 정합니다."
+      "example": "수출기업이 석 달 뒤 받을 달러의 환율을 미리 정합니다.",
+      "core": false
     },
     {
       "id": "59817a6bd0f28465dce65945",
       "term": "환헤지",
       "topic": "환율·외환",
       "definition": "환율 변동으로 발생할 위험을 줄이는 조치입니다.",
-      "example": "외화 매출과 외화 비용을 맞추거나 선물환을 활용합니다."
+      "example": "외화 매출과 외화 비용을 맞추거나 선물환을 활용합니다.",
+      "core": false
     },
     {
       "id": "ff2ab15e6219964d559c349a",
       "term": "외환보유액",
       "topic": "환율·외환",
       "definition": "통화당국이 보유한 대외 지급용 외화자산 등 준비자산입니다.",
-      "example": "필요시 대외 지급이나 외환시장 대응에 활용할 수 있습니다."
+      "example": "필요시 대외 지급이나 외환시장 대응에 활용할 수 있습니다.",
+      "core": true
     },
     {
       "id": "c0b3288927400864fd0f45ad",
       "term": "외화부채",
       "topic": "환율·외환",
       "definition": "외국 통화로 표시된 갚아야 할 채무입니다.",
-      "example": "달러로 빌린 돈은 원화 약세 때 원화 환산 부담이 늘 수 있습니다."
+      "example": "달러로 빌린 돈은 원화 약세 때 원화 환산 부담이 늘 수 있습니다.",
+      "core": false
     },
     {
       "id": "6d589a4bfbf0542facc8c2fb",
       "term": "달러인덱스",
       "topic": "환율·외환",
       "definition": "달러의 가치를 주요 통화 묶음과 비교하는 지수입니다.",
-      "example": "지수 상승은 해당 통화 묶음 대비 달러 강세를 나타냅니다."
+      "example": "지수 상승은 해당 통화 묶음 대비 달러 강세를 나타냅니다.",
+      "core": false
     },
     {
       "id": "b7a5355a7744904b41b87892",
       "term": "환차손",
       "topic": "환율·외환",
       "definition": "환율 변동 때문에 발생한 손실입니다.",
-      "example": "달러를 산 뒤 원화로 다시 바꿀 때 환율이 내리면 손실이 날 수 있습니다."
+      "example": "달러를 산 뒤 원화로 다시 바꿀 때 환율이 내리면 손실이 날 수 있습니다.",
+      "core": false
     },
     {
       "id": "47133462f57bb963adb7f18a",
       "term": "환차익",
       "topic": "환율·외환",
       "definition": "환율 변동 때문에 발생한 이익입니다.",
-      "example": "보유 달러의 원화 환산 가치가 높아질 수 있습니다."
+      "example": "보유 달러의 원화 환산 가치가 높아질 수 있습니다.",
+      "core": false
     },
     {
       "id": "f9e528282ad2d1a93bbd9063",
       "term": "원유",
       "topic": "에너지·원자재",
       "definition": "정제 전 상태의 석유입니다.",
-      "example": "정유공장에서 휘발유나 경유 등의 원료로 씁니다."
+      "example": "정유공장에서 휘발유나 경유 등의 원료로 씁니다.",
+      "core": false
     },
     {
       "id": "e3df34f4d551dd3f06f7759f",
       "term": "WTI",
       "topic": "에너지·원자재",
       "definition": "미국을 중심으로 거래되는 대표적인 원유 기준 가격의 하나입니다.",
-      "example": "WTI 현물과 선물의 가격은 다를 수 있습니다."
+      "example": "WTI 현물과 선물의 가격은 다를 수 있습니다.",
+      "core": false
     },
     {
       "id": "657fdde408714bbda3cd4a4b",
       "term": "브렌트유",
       "topic": "에너지·원자재",
       "definition": "국제 원유 거래의 주요 기준 가격 중 하나입니다.",
-      "example": "유럽 등 여러 지역의 원유 계약에 참고됩니다."
+      "example": "유럽 등 여러 지역의 원유 계약에 참고됩니다.",
+      "core": false
     },
     {
       "id": "c80945a9d9aea71ed5d8f7a4",
       "term": "배럴",
       "topic": "에너지·원자재",
       "definition": "석유 거래에서 널리 쓰이는 부피 단위입니다.",
-      "example": "원유 1배럴은 약 159리터입니다."
+      "example": "원유 1배럴은 약 159리터입니다.",
+      "core": false
     },
     {
       "id": "0193d1870ea518aabd8722de",
       "term": "OPEC",
       "topic": "에너지·원자재",
       "definition": "석유 수출국들이 석유정책 등을 협의하는 기구입니다.",
-      "example": "회원국의 생산 정책이 원유 공급에 영향을 줄 수 있습니다."
+      "example": "회원국의 생산 정책이 원유 공급에 영향을 줄 수 있습니다.",
+      "core": false
     },
     {
       "id": "f2794c8ff96609a4693b3c4b",
       "term": "OPEC+",
       "topic": "에너지·원자재",
       "definition": "OPEC 회원국과 일부 비회원 산유국의 협력체입니다.",
-      "example": "참여국이 생산 조정에 합의할 수 있습니다."
+      "example": "참여국이 생산 조정에 합의할 수 있습니다.",
+      "core": false
     },
     {
       "id": "ee46a3fe1fed8d7c6b1f01ac",
       "term": "정제마진",
       "topic": "에너지·원자재",
       "definition": "정유제품 가치와 원유 등 투입 비용의 차이를 나타내는 수익성 참고 지표입니다.",
-      "example": "원유 가격만큼 제품 가격이 오르지 않으면 마진이 줄 수 있습니다."
+      "example": "원유 가격만큼 제품 가격이 오르지 않으면 마진이 줄 수 있습니다.",
+      "core": false
     },
     {
       "id": "a7a4e14495f29ffaec9e770a",
       "term": "현물가격",
       "topic": "에너지·원자재",
       "definition": "현재 인도 조건에 따른 상품 거래가격입니다.",
-      "example": "오늘 거래되는 원유 가격을 확인합니다."
+      "example": "오늘 거래되는 원유 가격을 확인합니다.",
+      "core": false
     },
     {
       "id": "d6d21a04455241c76ee1ab2f",
       "term": "선물가격",
       "topic": "에너지·원자재",
       "definition": "미래의 정해진 계약 조건에 따른 상품 거래가격입니다.",
-      "example": "다음 달 인도 원유 계약의 가격을 확인합니다."
+      "example": "다음 달 인도 원유 계약의 가격을 확인합니다.",
+      "core": false
     },
     {
       "id": "b4b6d23a35a4079246c56bc1",
       "term": "콘탱고",
       "topic": "에너지·원자재",
       "definition": "먼 만기의 선물가격이 가까운 만기보다 높은 선물곡선 구조입니다.",
-      "example": "근월물 70달러, 원월물 73달러인 경우가 한 예입니다."
+      "example": "근월물 70달러, 원월물 73달러인 경우가 한 예입니다.",
+      "core": false
     },
     {
       "id": "a5a05dded8dfab583dc608bc",
       "term": "백워데이션",
       "topic": "에너지·원자재",
       "definition": "먼 만기의 선물가격이 가까운 만기보다 낮은 선물곡선 구조입니다.",
-      "example": "근월물 75달러, 원월물 72달러인 경우가 한 예입니다."
+      "example": "근월물 75달러, 원월물 72달러인 경우가 한 예입니다.",
+      "core": false
     },
     {
       "id": "122a99e7aee2dba0e717de0a",
       "term": "원자재",
       "topic": "에너지·원자재",
       "definition": "제품을 만들거나 에너지를 생산하는 데 쓰이는 기초 재료입니다.",
-      "example": "철광석·구리·원유 등이 있습니다."
+      "example": "철광석·구리·원유 등이 있습니다.",
+      "core": false
     },
     {
       "id": "6e1b9aecaabc2f386ed17b08",
       "term": "재고",
       "topic": "에너지·원자재",
       "definition": "아직 판매 또는 사용하지 않고 보유한 물량입니다.",
-      "example": "원유 저장량이 변하면 공급 여건을 판단하는 참고자료가 됩니다."
+      "example": "원유 저장량이 변하면 공급 여건을 판단하는 참고자료가 됩니다.",
+      "core": false
     },
     {
       "id": "c6560c08298a371e7dfd382a",
       "term": "주가지수",
       "topic": "금융시장",
       "definition": "여러 주식의 가격 움직임을 정해진 방식으로 묶은 지표입니다.",
-      "example": "일부 시장의 대표 종목 전체 흐름을 보여 줍니다."
+      "example": "일부 시장의 대표 종목 전체 흐름을 보여 줍니다.",
+      "core": true
     },
     {
       "id": "0f88834dd80fd6363e9ffaff",
       "term": "코스피",
       "topic": "금융시장",
       "definition": "한국 유가증권시장의 대표 주가지수입니다.",
-      "example": "지수 변동과 개별 종목 변동은 서로 다를 수 있습니다."
+      "example": "지수 변동과 개별 종목 변동은 서로 다를 수 있습니다.",
+      "core": false
     },
     {
       "id": "25893ea81f1a53bf67bdf08f",
       "term": "코스닥",
       "topic": "금융시장",
       "definition": "한국 코스닥시장의 대표 주가지수입니다.",
-      "example": "해당 시장에 상장된 종목들의 가격 움직임을 반영합니다."
+      "example": "해당 시장에 상장된 종목들의 가격 움직임을 반영합니다.",
+      "core": false
     },
     {
       "id": "be47fc91200109dea682f95c",
       "term": "S&P 500",
       "topic": "금융시장",
       "definition": "미국 대형 상장기업 중심의 대표 주가지수입니다.",
-      "example": "미국 대형주 흐름을 파악하는 참고 지표입니다."
+      "example": "미국 대형주 흐름을 파악하는 참고 지표입니다.",
+      "core": false
     },
     {
       "id": "6d281c9ba43212bec2f6d588",
       "term": "나스닥 종합",
       "topic": "금융시장",
       "definition": "나스닥시장에 상장된 여러 종목의 가격 움직임을 반영하는 지수입니다.",
-      "example": "기술주 비중이 높지만 기술주만 포함하는 지수는 아닙니다."
+      "example": "기술주 비중이 높지만 기술주만 포함하는 지수는 아닙니다.",
+      "core": false
     },
     {
       "id": "11200aac2497d279cedbe8a9",
       "term": "채권",
       "topic": "금융시장",
       "definition": "발행자가 투자자에게 약정한 돈을 갚기로 한 증권입니다.",
-      "example": "정부가 국채를 발행해 자금을 조달합니다."
+      "example": "정부가 국채를 발행해 자금을 조달합니다.",
+      "core": false
     },
     {
       "id": "1fac0385ca221a43b33ebd9b",
       "term": "국채금리",
       "topic": "금융시장",
       "definition": "국채에 대해 시장에서 형성되는 수익률입니다.",
-      "example": "같은 채권의 가격이 하락하면 일반적으로 수익률은 상승합니다."
+      "example": "같은 채권의 가격이 하락하면 일반적으로 수익률은 상승합니다.",
+      "core": false
     },
     {
       "id": "fec6543cf7a4022a402fe12f",
       "term": "시가총액",
       "topic": "금융시장",
       "definition": "주식가격에 발행주식 수를 곱해 계산하는 기업의 시장가치입니다.",
-      "example": "주가 1만원에 주식 100만 주라면 100억원입니다."
+      "example": "주가 1만원에 주식 100만 주라면 100억원입니다.",
+      "core": false
     },
     {
       "id": "65824b5a3cfef9b6a2a4b43a",
       "term": "PER",
       "topic": "금융시장",
       "definition": "주가를 주당순이익으로 나눈 비율입니다.",
-      "example": "주가 1만원, 주당순이익 1천원이면 PER은 10배입니다."
+      "example": "주가 1만원, 주당순이익 1천원이면 PER은 10배입니다.",
+      "core": true
     },
     {
       "id": "ba9db5d2c572aad5089f2375",
       "term": "PBR",
       "topic": "금융시장",
       "definition": "주가를 주당순자산으로 나눈 비율입니다.",
-      "example": "주가 1만원, 주당순자산 2만원이면 PBR은 0.5배입니다."
+      "example": "주가 1만원, 주당순자산 2만원이면 PBR은 0.5배입니다.",
+      "core": false
     },
     {
       "id": "f80cac6f6a85b1aeea8c357b",
       "term": "ETF",
       "topic": "금융시장",
       "definition": "거래소에서 주식처럼 거래되는 펀드입니다.",
-      "example": "특정 주가지수를 추종하는 ETF가 있습니다."
+      "example": "특정 주가지수를 추종하는 ETF가 있습니다.",
+      "core": true
     },
     {
       "id": "1838b5d2b6716a526feeaa49",
       "term": "변동성",
       "topic": "금융시장",
       "definition": "가격이나 수익률이 변하는 정도를 뜻합니다.",
-      "example": "하루하루 가격 변화 폭이 크면 변동성이 높을 수 있습니다."
+      "example": "하루하루 가격 변화 폭이 크면 변동성이 높을 수 있습니다.",
+      "core": false
     },
     {
       "id": "0b473eefd40e4eaccb750a83",
       "term": "유동성",
       "topic": "금융시장",
       "definition": "자산을 큰 가격 손실 없이 거래하거나 현금으로 바꿀 수 있는 정도입니다.",
-      "example": "거래 상대가 많으면 매매가 비교적 수월할 수 있습니다."
+      "example": "거래 상대가 많으면 매매가 비교적 수월할 수 있습니다.",
+      "core": true
     },
     {
       "id": "033438c93647204dfede913f",
       "term": "공급망",
       "topic": "산업·기술",
       "definition": "원재료부터 생산·운송·판매까지 연결된 공급 과정입니다.",
-      "example": "부품 공급이 끊기면 완제품 생산도 영향을 받을 수 있습니다."
+      "example": "부품 공급이 끊기면 완제품 생산도 영향을 받을 수 있습니다.",
+      "core": false
     },
     {
       "id": "40f5c8093251f77dd4a5ca8c",
       "term": "반도체",
       "topic": "산업·기술",
       "definition": "전기적 특성을 제어해 전자기기의 기능을 구현하는 소재와 소자 관련 기술입니다.",
-      "example": "스마트폰에는 여러 종류의 반도체가 사용됩니다."
+      "example": "스마트폰에는 여러 종류의 반도체가 사용됩니다.",
+      "core": false
     },
     {
       "id": "8b23ce579c7cc50c8b6523bd",
       "term": "파운드리",
       "topic": "산업·기술",
       "definition": "다른 기업이 설계한 반도체를 위탁 생산하는 사업입니다.",
-      "example": "설계 회사가 생산 전문 업체에 제조를 맡깁니다."
+      "example": "설계 회사가 생산 전문 업체에 제조를 맡깁니다.",
+      "core": false
     },
     {
       "id": "b2f23fc803edc4c0d9b94e80",
       "term": "팹리스",
       "topic": "산업·기술",
       "definition": "주로 반도체를 설계하고 외부 업체에 생산을 맡기는 사업 형태입니다.",
-      "example": "칩을 설계한 뒤 파운드리에서 생산합니다."
+      "example": "칩을 설계한 뒤 파운드리에서 생산합니다.",
+      "core": false
     },
     {
       "id": "ed9ab89f2219affe8cdbacd2",
       "term": "HBM",
       "topic": "산업·기술",
       "definition": "여러 메모리 다이를 적층하는 등 높은 데이터 전송 대역폭을 구현한 메모리입니다.",
-      "example": "AI 가속기의 데이터 처리에 사용될 수 있습니다."
+      "example": "AI 가속기의 데이터 처리에 사용될 수 있습니다.",
+      "core": false
     },
     {
       "id": "c597b282778e3c88546485d6",
       "term": "인공지능",
       "topic": "산업·기술",
       "definition": "데이터 등을 이용해 인식·예측·생성 등의 작업을 수행하는 기술입니다.",
-      "example": "이미지 분류나 번역에 활용합니다."
+      "example": "이미지 분류나 번역에 활용합니다.",
+      "core": false
     },
     {
       "id": "1ed06e5f1ed5fd77767ae7b5",
       "term": "CAPEX",
       "topic": "산업·기술",
       "definition": "장기간 사용할 자산을 취득하거나 개선하는 자본적 지출입니다.",
-      "example": "기업이 생산라인을 새로 설치합니다."
+      "example": "기업이 생산라인을 새로 설치합니다.",
+      "core": false
     },
     {
       "id": "786cf3b3d43b563fd5747067",
       "term": "가동률",
       "topic": "산업·기술",
       "definition": "설비의 생산능력에 비해 실제 얼마나 가동했는지를 나타내는 비율입니다.",
-      "example": "최대 생산능력 100개에 80개 생산이면 단순 가동률은 80%입니다."
+      "example": "최대 생산능력 100개에 80개 생산이면 단순 가동률은 80%입니다.",
+      "core": false
     },
     {
       "id": "f85b6243eb34c6fc1bbf4a3c",
       "term": "수율",
       "topic": "산업·기술",
       "definition": "투입 또는 생산된 제품 중 정해진 품질 기준을 충족한 비율입니다.",
-      "example": "100개 중 95개가 양품이면 단순 수율은 95%입니다."
+      "example": "100개 중 95개가 양품이면 단순 수율은 95%입니다.",
+      "core": false
     },
     {
       "id": "0fef9d1db46d542a9dc4fa72",
       "term": "규모의 경제",
       "topic": "산업·기술",
       "definition": "생산 규모 확대에 따라 평균 비용이 낮아지는 효과입니다.",
-      "example": "같은 고정비를 더 많은 제품에 나누어 배분합니다."
+      "example": "같은 고정비를 더 많은 제품에 나누어 배분합니다.",
+      "core": false
     },
     {
       "id": "0205aa9ed993566f7bbff70f",
       "term": "고정비",
       "topic": "산업·기술",
       "definition": "일정한 생산 범위에서 생산량이 변해도 크게 달라지지 않는 비용입니다.",
-      "example": "공장 임차료가 한 예입니다."
+      "example": "공장 임차료가 한 예입니다.",
+      "core": false
     },
     {
       "id": "85cfc70810a81696da61fe35",
       "term": "변동비",
       "topic": "산업·기술",
       "definition": "생산량이나 활동량에 따라 달라지는 비용입니다.",
-      "example": "제품을 더 만들면 원재료비가 증가합니다."
+      "example": "제품을 더 만들면 원재료비가 증가합니다.",
+      "core": false
     },
     {
       "id": "9663ce600c42fadcc7730fae",
       "term": "영업이익",
       "topic": "산업·기술",
       "definition": "매출에서 매출원가와 판매비·관리비 등을 차감한 본업의 이익입니다.",
-      "example": "매출 100, 원가 60, 판관비 30이면 단순 영업이익은 10입니다."
+      "example": "매출 100, 원가 60, 판관비 30이면 단순 영업이익은 10입니다.",
+      "core": false
+    },
+    {
+      "id": "5c0a884f37736f1242b3bb1a",
+      "term": "가산금리",
+      "topic": "금리·통화정책",
+      "definition": "기준이 되는 금리에 신용위험이나 비용 등을 반영해 더하는 금리입니다.",
+      "example": "기준금리 3%, 가산금리 2%p라면 단순 합산 금리는 5%입니다.",
+      "core": true
+    },
+    {
+      "id": "79f4932dfd4492581bbdca94",
+      "term": "고정금리",
+      "topic": "금리·통화정책",
+      "definition": "약정한 기간 동안 일정하게 유지되는 금리입니다.",
+      "example": "5년 고정금리 대출은 해당 기간 약정 금리가 유지됩니다.",
+      "core": true
+    },
+    {
+      "id": "ce8804d54edf5d933daa8d34",
+      "term": "변동금리",
+      "topic": "금리·통화정책",
+      "definition": "정해진 기준과 주기에 따라 변하는 금리입니다.",
+      "example": "6개월마다 기준 지표에 맞춰 대출금리가 바뀔 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "7683042b520c17ae81deeb7f",
+      "term": "본원통화",
+      "topic": "금리·통화정책",
+      "definition": "중앙은행이 공급한 화폐와 금융기관의 중앙은행 예치금 등입니다.",
+      "example": "은행의 중앙은행 지급준비금이 포함됩니다.",
+      "core": true
+    },
+    {
+      "id": "7bb3bca6af9b2092d911b8e4",
+      "term": "시뇨리지",
+      "topic": "금리·통화정책",
+      "definition": "화폐 발행에서 발생하는 경제적 이익을 뜻합니다.",
+      "example": "화폐 발행 비용과 발행에 따른 이익은 서로 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "f9260383c3014ddb6438b759",
+      "term": "연방준비제도",
+      "topic": "금리·통화정책",
+      "definition": "미국의 중앙은행 제도입니다. 연방준비이사회와 지역 연방준비은행 등을 포함합니다.",
+      "example": "FOMC는 이 제도 안에서 통화정책을 결정합니다.",
+      "core": true
+    },
+    {
+      "id": "63bda14d0635c12caa6e6740",
+      "term": "제로금리정책",
+      "topic": "금리·통화정책",
+      "definition": "정책금리를 0% 부근으로 낮춰 금융 여건을 완화하는 정책입니다.",
+      "example": "정책금리가 거의 0%라도 개인 대출금리가 0%인 것은 아닙니다.",
+      "core": true
+    },
+    {
+      "id": "8354d555d91ad4c0cc7b1a70",
+      "term": "장단기금리차",
+      "topic": "금리·통화정책",
+      "definition": "장기금리와 단기금리의 차이입니다.",
+      "example": "10년물 4%, 2년물 3%라면 1%p입니다.",
+      "core": true
+    },
+    {
+      "id": "f72493d55d7d4037175f671e",
+      "term": "표면금리",
+      "topic": "금리·통화정책",
+      "definition": "채권 액면금액에 적용되는 약정 이자율입니다.",
+      "example": "액면 100만원에 연 3%면 연간 약정 이자는 3만원입니다.",
+      "core": true
+    },
+    {
+      "id": "6d9eeb0281c9296256766138",
+      "term": "금본위제",
+      "topic": "금리·통화정책",
+      "definition": "화폐 가치를 일정한 금의 양에 연결하는 통화제도입니다.",
+      "example": "약정 비율에 따라 화폐를 금으로 교환하는 제도가 한 예입니다.",
+      "core": true
+    },
+    {
+      "id": "87717ac8f55892a91b6a1f18",
+      "term": "단기금융시장",
+      "topic": "금리·통화정책",
+      "definition": "통상 만기 1년 이내 자금이 거래되는 시장입니다.",
+      "example": "기업어음 등으로 단기 자금을 조달할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "f0eeda69e55f0dcf5c01657a",
+      "term": "고통지수",
+      "topic": "물가·고용",
+      "definition": "일반적으로 실업률과 물가상승률을 더해 경제적 부담을 살피는 지표입니다.",
+      "example": "실업률 4%, 물가상승률 3%라면 단순 합은 7입니다.",
+      "core": true
+    },
+    {
+      "id": "0dcc674da3c8e9e97cb93a13",
+      "term": "물가지수",
+      "topic": "물가·고용",
+      "definition": "여러 상품과 서비스 가격의 변화를 종합한 지표입니다.",
+      "example": "기준 시점 100에서 105가 되면 그 기준 대비 5% 상승입니다.",
+      "core": true
+    },
+    {
+      "id": "2951359991ce0a6cfe2557a8",
+      "term": "애그플레이션",
+      "topic": "물가·고용",
+      "definition": "농산물 가격 상승이 물가 상승으로 이어지는 현상입니다.",
+      "example": "곡물 가격 상승이 식품 가격에 반영될 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "d5c5255637631b9a7e5e2e38",
+      "term": "자발적 실업",
+      "topic": "물가·고용",
+      "definition": "현재 일자리 조건을 받아들이지 않고 다른 일자리를 찾는 등의 실업을 말합니다.",
+      "example": "더 적합한 일자리를 찾는 구직자가 실업 기준을 충족할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "eef09bfe4d6a4859ad59791d",
+      "term": "엥겔의 법칙",
+      "topic": "물가·고용",
+      "definition": "소득이 늘수록 일반적으로 소비지출 중 식료품 비중이 낮아지는 경향입니다.",
+      "example": "식비가 늘더라도 전체 지출에서 차지하는 비율은 감소할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "dcc32ad59ffd6d1842ab333b",
+      "term": "빅맥지수",
+      "topic": "물가·고용",
+      "definition": "같은 햄버거의 국가별 가격을 비교해 통화의 상대 가격 수준을 살피는 비공식 지표입니다.",
+      "example": "세금과 임대료가 달라 환율의 적정가를 그대로 뜻하지는 않습니다.",
+      "core": true
+    },
+    {
+      "id": "3c1f49019a2c367be03a0dfb",
+      "term": "경기동향지수",
+      "topic": "성장·경기",
+      "definition": "경기 지표의 개선과 악화 방향을 종합해 경기 흐름을 파악하는 지표입니다.",
+      "example": "여러 지표 중 개선된 항목의 비중을 살펴볼 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "9c03ca5dc082a95d9eb1d7ce",
+      "term": "골디락스경제",
+      "topic": "성장·경기",
+      "definition": "과열이나 침체 없이 성장과 물가가 비교적 안정된 경제 상황을 가리킵니다.",
+      "example": "성장은 양호하고 물가 압력은 크지 않은 상황입니다.",
+      "core": true
+    },
+    {
+      "id": "d8657569b74e7424cf914af8",
+      "term": "공공재",
+      "topic": "성장·경기",
+      "definition": "여러 사람이 함께 이용해도 다른 사람의 이용을 줄이지 않고 배제하기 어려운 재화입니다.",
+      "example": "국방이 대표적 사례입니다.",
+      "core": true
+    },
+    {
+      "id": "0f5b7dd3052cfde55e01578d",
+      "term": "공급탄력성",
+      "topic": "성장·경기",
+      "definition": "가격 변화율에 대한 공급량 변화율의 크기를 나타냅니다.",
+      "example": "가격이 10% 오를 때 공급량이 20% 늘면 단순 탄력성은 2입니다.",
+      "core": true
+    },
+    {
+      "id": "09b26268c9e27c3ccd52c628",
+      "term": "수요탄력성",
+      "topic": "성장·경기",
+      "definition": "가격이나 소득 등의 변화에 수요량이 얼마나 반응하는지를 나타냅니다.",
+      "example": "가격이 10% 오를 때 수요가 20% 줄면 가격탄력성의 절댓값은 2입니다.",
+      "core": true
+    },
+    {
+      "id": "49f026c2b676deb66821b4a2",
+      "term": "기회비용",
+      "topic": "성장·경기",
+      "definition": "한 선택을 하면서 포기한 가장 가치 있는 대안의 가치입니다.",
+      "example": "공부를 선택해 포기한 아르바이트 수입이 한 사례입니다.",
+      "core": true
+    },
+    {
+      "id": "e67f2ae6395ef10e97ae63ab",
+      "term": "매몰비용",
+      "topic": "성장·경기",
+      "definition": "이미 지출해 돌려받을 수 없는 비용입니다.",
+      "example": "환불 불가 티켓값은 이후 선택에서 회수할 수 없습니다.",
+      "core": true
+    },
+    {
+      "id": "5ac80f83af247567403eaf99",
+      "term": "낙수효과",
+      "topic": "성장·경기",
+      "definition": "고소득층이나 기업의 소득·투자 증가가 다른 계층에 파급된다는 가설적 경로입니다.",
+      "example": "기업 투자가 고용을 늘릴 수 있지만 자동으로 발생하지는 않습니다.",
+      "core": true
+    },
+    {
+      "id": "dc48a0bce0286f0d3888f7a1",
+      "term": "분수효과",
+      "topic": "성장·경기",
+      "definition": "저소득층 등의 구매력 개선이 소비와 경제활동을 확대한다는 가설적 경로입니다.",
+      "example": "소득 지원이 소비로 이어질 수 있지만 효과는 조건에 따라 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "37de84bdb6a5056f50d1d4a9",
+      "term": "더블딥",
+      "topic": "성장·경기",
+      "definition": "경기가 회복되는 듯하다 다시 침체되는 상황입니다.",
+      "example": "생산이 잠시 개선된 뒤 다시 감소하는 국면입니다.",
+      "core": true
+    },
+    {
+      "id": "569cbf2e86869455b5b80e61",
+      "term": "디커플링",
+      "topic": "성장·경기",
+      "definition": "함께 움직이던 경제나 시장의 흐름이 서로 달라지는 현상입니다.",
+      "example": "두 나라의 성장률 방향이 달라질 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "b7e0c697612d329c6efd11b7",
+      "term": "대체재",
+      "topic": "성장·경기",
+      "definition": "서로 대신 소비할 수 있는 상품입니다.",
+      "example": "커피 가격이 오르면 일부 소비자가 차를 선택할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "10fbca172fcc16a98fea11ec",
+      "term": "소득주도성장",
+      "topic": "성장·경기",
+      "definition": "가계 소득 개선을 통해 소비와 성장을 촉진하려는 정책 접근입니다.",
+      "example": "임금과 이전소득의 변화가 소비에 미치는 효과를 살핍니다.",
+      "core": true
+    },
+    {
+      "id": "33fb1373f8af0f6150f03df2",
+      "term": "부가가치",
+      "topic": "성장·경기",
+      "definition": "생산액에서 중간재 투입 비용을 빼 새로 창출한 가치입니다.",
+      "example": "생산액 100, 중간투입 60이면 단순 부가가치는 40입니다.",
+      "core": true
+    },
+    {
+      "id": "27f97431c074109826602bbe",
+      "term": "조세부담률",
+      "topic": "성장·경기",
+      "definition": "일반적으로 조세 수입을 GDP로 나눈 비율입니다.",
+      "example": "GDP 1000에 조세 수입 200이면 20%입니다.",
+      "core": true
+    },
+    {
+      "id": "3878bd491e6b83dd32e9be30",
+      "term": "한계비용",
+      "topic": "성장·경기",
+      "definition": "상품을 한 단위 더 생산하는 데 추가되는 비용입니다.",
+      "example": "생산 100개에서 101개로 늘 때 총비용이 500원 증가하면 한계비용은 500원입니다.",
+      "core": true
+    },
+    {
+      "id": "c9c838384883c582d0f03d4c",
+      "term": "대외의존도",
+      "topic": "무역·통상",
+      "definition": "경제가 외국과의 거래에 얼마나 의존하는지 보여주는 개념입니다.",
+      "example": "상품 수출입액을 GDP와 비교하는 지표가 한 예입니다.",
+      "core": true
+    },
+    {
+      "id": "a0fb49067d8f1dbfbb174dd1",
+      "term": "환율조작국",
+      "topic": "무역·통상",
+      "definition": "특정 국가가 부당한 환율 개입을 했다고 지정기관이 판단하는 제도상의 분류입니다.",
+      "example": "미국 재무부의 판단 기준과 실제 지정 여부는 공식 자료를 확인합니다.",
+      "core": true
+    },
+    {
+      "id": "455fe49176be4ae9adb6a41e",
+      "term": "기축통화",
+      "topic": "환율·외환",
+      "definition": "국제 결제와 금융거래에서 중심적으로 사용되는 통화입니다.",
+      "example": "미국 달러가 국제 거래에 널리 쓰입니다.",
+      "core": true
+    },
+    {
+      "id": "c4210955e96a95326cec6ef2",
+      "term": "평가절하",
+      "topic": "환율·외환",
+      "definition": "고정환율제도 등에서 당국이 자국 통화의 공식 가치를 낮추는 조치입니다.",
+      "example": "정해진 달러당 자국통화 가격을 높일 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "ae3252bd594f892fd5674efd",
+      "term": "통화스왑",
+      "topic": "환율·외환",
+      "definition": "서로 다른 통화를 교환하고 약정에 따라 다시 교환하는 거래 또는 협정입니다.",
+      "example": "중앙은행 간 협정은 외화 유동성 공급에 활용될 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "a0264dbcef64450e39065446",
+      "term": "이중통화채",
+      "topic": "환율·외환",
+      "definition": "발행 또는 이자 지급 통화와 원금 상환 통화가 다른 채권입니다.",
+      "example": "달러로 이자를 받고 다른 통화로 원금을 받을 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "94762669a3a0f8049c680cef",
+      "term": "국채",
+      "topic": "금융시장",
+      "definition": "정부가 자금을 빌리기 위해 발행하는 채권입니다.",
+      "example": "투자자는 약정된 이자와 원금 지급을 받는 조건으로 매입합니다.",
+      "core": true
+    },
+    {
+      "id": "7aec1b1fd3c2612d55a12785",
+      "term": "공매도",
+      "topic": "금융시장",
+      "definition": "빌린 주식 등을 매도한 뒤 되사서 갚는 거래입니다.",
+      "example": "가격이 오르면 손실이 커질 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "690eef623f1acfba1010312b",
+      "term": "기업공개",
+      "topic": "금융시장",
+      "definition": "기업이 주식을 공개적으로 모집하거나 상장하는 등의 공개 절차입니다.",
+      "example": "비상장기업이 일반 투자자에게 주식을 공모할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "5db71b015652d38a6daf2e2c",
+      "term": "국가신용등급",
+      "topic": "금융시장",
+      "definition": "국가의 채무 상환 능력과 위험에 대한 신용평가 등급입니다.",
+      "example": "등급 변화는 차입 비용에 영향을 줄 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "cfa07d11c629a062cbe22941",
+      "term": "무디스",
+      "topic": "금융시장",
+      "definition": "채무자와 채권의 신용위험을 평가하는 국제 신용평가 기관입니다.",
+      "example": "국가나 기업 채권의 신용등급을 발표합니다.",
+      "core": true
+    },
+    {
+      "id": "75b215692069a8c3cfe94f57",
+      "term": "레버리지 효과",
+      "topic": "금융시장",
+      "definition": "차입 등으로 자기자본 대비 투자 규모를 늘려 손익 변동을 확대하는 효과입니다.",
+      "example": "자기돈 100과 차입금 100으로 투자하면 가격 변화의 자기자본 영향이 커집니다.",
+      "core": true
+    },
+    {
+      "id": "e4f910caa6aaf252427562c5",
+      "term": "만기수익률",
+      "topic": "금융시장",
+      "definition": "채권을 만기까지 보유할 경우 약정 현금흐름과 현재 가격에 내재된 연간 수익률입니다.",
+      "example": "채권 가격과 표면금리가 다르면 만기수익률도 달라집니다.",
+      "core": true
+    },
+    {
+      "id": "ccca9a215e261c3f7ff7aa9e",
+      "term": "마이크로 크레디트",
+      "topic": "금융시장",
+      "definition": "금융 접근이 어려운 사람에게 제공하는 소액 신용대출입니다.",
+      "example": "소규모 사업 운영자금에 쓰일 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "0d6d43a66387b56b5172085f",
+      "term": "뮤추얼펀드",
+      "topic": "금융시장",
+      "definition": "투자자의 자금을 모아 여러 자산에 투자하는 펀드 형태입니다.",
+      "example": "다수 투자자가 공동으로 증권에 투자합니다.",
+      "core": true
+    },
+    {
+      "id": "fb8d2d513b35e8a23cd664f9",
+      "term": "뱅크런",
+      "topic": "금융시장",
+      "definition": "예금자가 은행의 지급 능력을 우려해 동시에 대규모 인출을 시도하는 현상입니다.",
+      "example": "건전한 자산을 가진 은행도 급격한 인출로 유동성 부담을 겪을 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "6a90731a6581456883ff63c1",
+      "term": "부채담보부증권(CDO)",
+      "topic": "금융시장",
+      "definition": "여러 채무 관련 자산의 현금흐름을 묶고 위험 수준을 나눠 발행하는 증권입니다.",
+      "example": "기초 채무의 부실이 증권 손실로 이어질 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "e1097583d3ff918402e706ed",
+      "term": "부채비율",
+      "topic": "금융시장",
+      "definition": "기업의 부채를 자기자본으로 나눈 비율입니다.",
+      "example": "부채 150, 자기자본 100이면 150%입니다.",
+      "core": true
+    },
+    {
+      "id": "89ec160ec5dbeb87e81d7c39",
+      "term": "서킷브레이커",
+      "topic": "금융시장",
+      "definition": "시장 가격 급변 시 거래를 일시 중단하는 제도입니다.",
+      "example": "발동 조건은 거래소마다 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "48ad26526f51f9da534679e7",
+      "term": "선물거래",
+      "topic": "금융시장",
+      "definition": "미래 특정 시점의 거래 조건을 미리 정하는 표준화 계약을 거래하는 것입니다.",
+      "example": "원유 선물 계약으로 미래 가격 변동 위험을 관리할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "102a3f1c58633afb49a811c2",
+      "term": "스왑",
+      "topic": "금융시장",
+      "definition": "약정한 방식으로 현금흐름이나 자산 등을 서로 교환하는 계약입니다.",
+      "example": "고정금리 지급과 변동금리 지급을 교환할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "4d4eecd8c9f9872c9c35b154",
+      "term": "스톡옵션",
+      "topic": "금융시장",
+      "definition": "일정 조건에 따라 정해진 가격으로 회사 주식을 살 수 있는 권리입니다.",
+      "example": "임직원에게 장기 성과 보상의 일부로 부여될 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "53c0bf1ba5911186bd9e4e0b",
+      "term": "신용경색",
+      "topic": "금융시장",
+      "definition": "금융기관의 대출과 시장 자금 조달이 어려워지는 현상입니다.",
+      "example": "신용위험 우려로 기업이 운영자금을 구하기 어려워질 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "b87c5f21c1e996d85e034af8",
+      "term": "신주인수권부사채(BW)",
+      "topic": "금융시장",
+      "definition": "약정 조건에 따라 신주를 인수할 권리가 붙은 채권입니다.",
+      "example": "채권 보유와 신주 인수 권리를 계약에 따라 행사할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "0394201804fdedf7bb174c0b",
+      "term": "양도성예금증서(CD)",
+      "topic": "금융시장",
+      "definition": "만기 전 양도가 가능한 정기예금 증서입니다.",
+      "example": "보유자가 시장에서 증서를 거래할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "16baa58c663c7b636f49e934",
+      "term": "어음관리계좌(CMA)",
+      "topic": "금융시장",
+      "definition": "금융기관이 고객 자금을 단기 금융상품 등으로 운용하는 계좌 형태입니다.",
+      "example": "상품 유형에 따라 원금 손실 위험과 예금자보호 여부가 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "54414a61c346e91fd9ae87c2",
+      "term": "역모기지론",
+      "topic": "금융시장",
+      "definition": "주택을 담보로 자금을 받으면서 계약 조건에 따라 나중에 상환하는 대출입니다.",
+      "example": "고령층 주택연금과 관련된 금융구조가 한 예입니다.",
+      "core": true
+    },
+    {
+      "id": "23fb953743e62abfc7a68b09",
+      "term": "예대율",
+      "topic": "금융시장",
+      "definition": "금융기관의 예금에 대한 대출의 비율입니다.",
+      "example": "단순 계산으로 예금 100, 대출 80이면 80%이며 규제 산식은 별도입니다.",
+      "core": true
+    },
+    {
+      "id": "cb076d9796f531e2d334dc62",
+      "term": "옵션",
+      "topic": "금융시장",
+      "definition": "정해진 조건으로 자산을 사거나 팔 수 있는 권리를 거래하는 계약입니다.",
+      "example": "권리의 매입자와 매도자는 손익 구조가 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "14bf024878ae020005590ff0",
+      "term": "콜옵션",
+      "topic": "금융시장",
+      "definition": "정해진 가격으로 기초자산을 살 수 있는 권리입니다.",
+      "example": "만기에 시장가격이 행사가격을 넘더라도 프리미엄을 고려해야 합니다.",
+      "core": true
+    },
+    {
+      "id": "a38f3070518a8ceefd86bbab",
+      "term": "워크아웃",
+      "topic": "금융시장",
+      "definition": "채권자 협의 등을 통해 부실기업의 채무와 경영을 조정하는 절차입니다.",
+      "example": "채무 상환 시기를 조정할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "cc676adeef3351f18285ab3c",
+      "term": "원금리스크",
+      "topic": "금융시장",
+      "definition": "거래에서 지급한 원금을 상대방 불이행 등으로 잃을 위험입니다.",
+      "example": "외환 결제에서 지급한 통화의 대가를 받지 못하는 위험이 있습니다.",
+      "core": true
+    },
+    {
+      "id": "cbd0f436cbb002ad670746d1",
+      "term": "자기자본비율",
+      "topic": "금융시장",
+      "definition": "자산 또는 위험가중자산에 대한 자기자본의 비율을 뜻하며 맥락에 따라 산식이 다릅니다.",
+      "example": "은행 자본적정성 지표는 위험가중자산을 고려합니다.",
+      "core": true
+    },
+    {
+      "id": "75829300afb17dc181777fc0",
+      "term": "장외시장",
+      "topic": "금융시장",
+      "definition": "거래소의 정규 시장 밖에서 거래가 이루어지는 시장입니다.",
+      "example": "채권이나 파생상품이 장외에서 거래될 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "0a1def200bcbed45640f6f84",
+      "term": "전환사채",
+      "topic": "금융시장",
+      "definition": "약정 조건에 따라 주식으로 전환할 수 있는 채권입니다.",
+      "example": "전환하면 채권 대신 주식을 보유하게 될 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "ba4eb08934ab9a0f88f2ff22",
+      "term": "정크본드",
+      "topic": "금융시장",
+      "definition": "투자적격보다 낮은 신용등급의 채권을 가리킵니다.",
+      "example": "높은 수익률은 높은 신용위험을 동반할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "589e02c9b1f6f7069a1656ed",
+      "term": "주당순이익(EPS)",
+      "topic": "금융시장",
+      "definition": "기업 순이익을 해당 주식 수 기준으로 나눈 지표입니다.",
+      "example": "보통주 귀속 순이익 1000만원, 가중평균 주식 1만 주이면 단순 EPS는 1000원입니다.",
+      "core": true
+    },
+    {
+      "id": "e65674399d7a8a846c188d5d",
+      "term": "증거금",
+      "topic": "금융시장",
+      "definition": "거래 의무 이행을 담보하기 위해 예치하는 자금 등입니다.",
+      "example": "선물가격 변화에 따라 추가 증거금이 필요할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "d29e5f350fc6d6b9a8b3b5fd",
+      "term": "추심",
+      "topic": "금융시장",
+      "definition": "채권의 지급을 청구하거나 금융기관이 지급 대금을 회수하는 절차입니다.",
+      "example": "연체채권 회수를 위한 적법한 절차가 한 예입니다.",
+      "core": true
+    },
+    {
+      "id": "fe5792d6177ed36ba894c070",
+      "term": "투자은행",
+      "topic": "금융시장",
+      "definition": "기업의 증권 발행, 인수합병 자문 등 자본시장 업무를 수행하는 금융기관입니다.",
+      "example": "회사의 회사채 발행을 주선할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "b09c13cbc219d45fa39f0461",
+      "term": "특수목적기구(SPV)",
+      "topic": "금융시장",
+      "definition": "특정 사업이나 금융거래를 위해 설립된 별도 법적 기구입니다.",
+      "example": "유동화 거래에서 자산을 별도 기구에 이전할 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "ba3f4f9407dfb0d29fbdb13f",
+      "term": "파생금융상품",
+      "topic": "금융시장",
+      "definition": "기초자산의 가격이나 지표에 따라 가치가 결정되는 금융계약입니다.",
+      "example": "선물·옵션·스왑 등이 포함됩니다.",
+      "core": true
+    },
+    {
+      "id": "82bc8fa53293e9ee5af25d0e",
+      "term": "헤지펀드",
+      "topic": "금융시장",
+      "definition": "다양한 투자전략을 사용하는 사모형 펀드 등을 가리킵니다.",
+      "example": "차입이나 공매도를 사용할 수 있어 전략별 위험이 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "d6147e9f8497f0ea442ce25f",
+      "term": "금산분리",
+      "topic": "산업·기술",
+      "definition": "금융자본과 산업자본의 결합을 제한하는 제도적 원칙입니다.",
+      "example": "은행 소유와 관련한 제한은 국가와 법령에 따라 다릅니다.",
+      "core": true
+    },
+    {
+      "id": "15536d3963ed9ac369462b7c",
+      "term": "베블런효과",
+      "topic": "산업·기술",
+      "definition": "높은 가격이 과시적 소비 욕구를 높여 수요에 영향을 주는 현상입니다.",
+      "example": "일부 사치품에서 비싼 가격이 선호에 영향을 줄 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "61d5bc2b809c1129b909c7bc",
+      "term": "지주회사",
+      "topic": "산업·기술",
+      "definition": "다른 회사의 주식을 보유해 지배하는 것을 주요 사업으로 하는 회사입니다.",
+      "example": "여러 자회사를 지배하는 구조가 한 예입니다.",
+      "core": true
+    },
+    {
+      "id": "5f653fb500de103a7e62d536",
+      "term": "치킨게임",
+      "topic": "산업·기술",
+      "definition": "상대가 양보하기를 기대하며 경쟁을 계속하면 양측 모두 큰 손실을 입을 수 있는 상황입니다.",
+      "example": "가격 경쟁이 과도해 두 기업 모두 손실을 볼 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "f083213e873373c199d926fc",
+      "term": "카르텔",
+      "topic": "산업·기술",
+      "definition": "기업들이 가격이나 생산량 등을 공동으로 제한하는 합의나 결합을 뜻합니다.",
+      "example": "경쟁을 제한하는 담합은 관련 법률의 규제를 받을 수 있습니다.",
+      "core": true
+    },
+    {
+      "id": "a4e9754d00ce367e7e713c5d",
+      "term": "M&A",
+      "topic": "산업·기술",
+      "definition": "기업의 인수와 합병을 뜻합니다.",
+      "example": "한 기업이 다른 기업의 지분을 인수하거나 합병할 수 있습니다.",
+      "core": true
     }
   ],
   "selectionMethod": "최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
   "briefingHistory": [
     {
       "day": "2026-12-12",
-      "updatedAt": "2026-12-12 15:28 KST",
+      "updatedAt": "2026-12-12 15:44 KST",
       "news": [
         {
           "title": "\"기준금리 3.5% 넘으면 집값 압박↑\"…전문가가 꼽은 2027년 부동산 변수",
@@ -5516,7 +6276,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -5529,7 +6289,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -6209,7 +6969,7 @@
     },
     {
       "id": "2baeb73a48c088a68f44",
-      "title": "Ryanair reports data breach, affecting half a million passengers",
+      "title": "Ryanair reports data breach affecting up to 500,000 passengers",
       "topic": "기타 경제",
       "firstAt": "2026-12-12T09:28:04+09:00",
       "lastAt": "2026-12-12T09:28:04+09:00",
@@ -6220,7 +6980,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "Ryanair reports data breach, affecting half a million passengers",
+          "title": "Ryanair reports data breach affecting up to 500,000 passengers",
           "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_campaign=rss&at_medium=RSS",
           "source": "BBC 경제",
           "owner": "BBC",
@@ -7219,19 +7979,13 @@
     },
     {
       "topic": "환율·외환",
-      "articleCount": 2,
+      "articleCount": 1,
       "articles": [
         {
           "title": "원/달러 환율, 강달러·위험회피에 6.5원↑…한때 1,335원 돌파",
           "source": "연합뉴스 경제",
           "publishedAt": "2026-12-11T16:05:35+09:00",
           "url": "https://www.yna.co.kr/view/AKR20261211132100002"
-        },
-        {
-          "title": "[외환] 원/달러 환율 6.5원 오른 1,327.7원(15:30 기준가)",
-          "source": "연합뉴스 경제",
-          "publishedAt": "2026-12-11T15:33:29+09:00",
-          "url": "https://www.yna.co.kr/view/AKR20261211123600002"
         }
       ],
       "score": 7,
@@ -7239,7 +7993,7 @@
     },
     {
       "topic": "금융시장",
-      "articleCount": 12,
+      "articleCount": 9,
       "articles": [
         {
           "title": "유가 하락 힘 받은 뉴욕 증시, 하락세 멈추고 반등",
@@ -7692,13 +8446,13 @@
     "BEA": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00",
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00",
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00",
       "error": null
     }
   },
@@ -7951,11 +8705,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-12T15:28:35.713369+09:00",
+    "lastSuccess": "2026-12-12T15:44:13.537324+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-12T15:28:35.713369+09:00",
+    "checkedAt": "2026-12-12T15:44:13.537324+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -7999,7 +8753,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 10,
+        "consecutiveFailures": 11,
         "recovered": false
       },
       "일정 · BEA": {
@@ -8330,17 +9084,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     }
   },
   "koreaIndicators": [
@@ -8535,17 +9289,17 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T15:28:35.713369+09:00"
+      "lastSuccess": "2026-12-12T15:44:13.537324+09:00"
     }
   },
   "searchIndex": [
@@ -8890,7 +9644,7 @@
     {
       "id": "2baeb73a48c088a68f4423f6",
       "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_campaign=rss&at_medium=RSS",
-      "title": "Ryanair reports data breach, affecting half a million passengers",
+      "title": "Ryanair reports data breach affecting up to 500,000 passengers",
       "source": "BBC 경제",
       "publishedAt": "2026-12-12T09:28:04+09:00",
       "status": "ok",
@@ -10715,8 +11469,8 @@
       "title": "아시아 증시 '검은 금요일'…韓·日·대만 동반 급락",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:42:58+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "금융시장",
       "regions": [
         "미분류"
@@ -10728,8 +11482,8 @@
       "title": "금융당국, 해킹에 뚫린 현대카드·예탁원 현장점검",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:42:57+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -10741,8 +11495,8 @@
       "title": "코스피, 5% 넘게 급락해 5,000대까지 밀려…코스닥도 3%대↓",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:35:36+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "금융시장",
       "regions": [
         "한국"
@@ -10754,8 +11508,8 @@
       "title": "외국환시세(12월11일·15:30 기준가)",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:35:34+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -10767,8 +11521,8 @@
       "title": "[외환] 원/달러 환율 6.5원 오른 1,327.7원(15:30 기준가)",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:33:29+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "환율·외환",
       "regions": [
         "미분류"
@@ -10780,8 +11534,8 @@
       "title": "[속보] 또 '검은 금요일'…코스피, 5.4% 급락한 5,064 마감",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:33:25+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "금융시장",
       "regions": [
         "한국"
@@ -10793,8 +11547,8 @@
       "title": "올해 울주 자활사업 '결실'…우수센터 선정에 창업도전 사업단도",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-11T15:31:21+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11073,5 +11827,10 @@
         "미분류"
       ]
     }
-  ]
+  ],
+  "learningGuide": {
+    "sourceUrl": "https://www.bok.or.kr/portal/bbs/B0000249/view.do?menuNo=200765&nttId=10096081",
+    "note": "『돈의 속성』 추천 용어의 공개 독후기 목록을 참고한 조안 필수 과정 · 책 원문 직접 대조 미완료 · 한국은행 공식 필수 목록 아님 · 설명과 예시는 자체 작성",
+    "coreCount": 96
+  }
 }
