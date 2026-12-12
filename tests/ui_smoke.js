@@ -11,7 +11,7 @@ const go=s=>vm.runInContext(s,ctx);
 ctx.sample=structuredClone(old);
 go('data=sample');
 for(const tab of ['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함']){
- go('changeTab('+JSON.stringify(tab)+')');assert.ok(els.get('content').innerHTML.includes('<section>'));
+ go('changeTab('+JSON.stringify(tab)+')');assert.ok(/<section(?:\s|>)/.test(els.get('content').innerHTML),tab);
 }
 assert.equal(go('validSnapshot({updatedAt:"invalid",markets:[],news:[]})'),false);
 assert.equal(go('validSnapshot(sample)'),true);

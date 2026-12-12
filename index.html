@@ -407,7 +407,7 @@ function dailyStudy(){
  if(!rows.length||!Number.isFinite(stamp))return '<p>학습 자료 수신 대기</p>';
  const kstDay=Math.floor((stamp+9*3600000)/86400000),start=((kstDay*5)%rows.length+rows.length)%rows.length;
  return '<p class="status">데이터 갱신일 기준 · 필수 용어 우선 5개, 브리핑 1건, 판단 문제 1개를 학습하세요. 하루 10분 권장, 실제 소요 시간은 다를 수 있습니다.</p>'+
- Array.from({length:Math.min(5,rows.length)},(_,i)=>rows[(start+i)%rows.length]).map(x=>'<details><summary>'+esc(x.term)+(learned.has(x.id)?' · 완료':'')+'</summary><p>'+esc(x.definition)+'</p><p>'+esc(x.example)+'</p></details>').join('')+
+ Array.from({length:Math.min(5,rows.length)},(_,i)=>rows[(start+i)%rows.length]).map(x=>'<details><summary>'+esc(x.term)+(learned.has(x.id)?' · 완료':'')+'</summary><p>'+esc(x.definition)+'</p><p>'+esc(x.example)+'</p><button class="refresh" aria-pressed="'+learned.has(x.id)+'" onclick="toggleLearned(\''+x.id+'\')">'+(learned.has(x.id)?'완료 취소':'학습 완료')+'</button></details>').join('')+
  '<p><b>오늘 읽을 뉴스</b> '+((data?.news??[]).length?safeLink(data.news[0].url,data.news[0].title):'수집 대기')+'</p>';
 }
 function schoolSection(){
@@ -619,14 +619,14 @@ function marketSection(){
  const label=m=>({ok:'정상',delayed:'지연',error:m?.value==null?'수집 실패':'이전 값',unconfigured:'출처 미설정'})[m?.status]??'수집 대기';
  return '<section><h2>세계 시장지표</h2><p class="status">일별 관측값 · 실시간 아님. 행을 펼쳐 기준일·출처·추세를 확인하세요. 유가 현물과 선물은 다를 수 있습니다.</p><div class="periods">'+[7,30,90].map(n=>'<button aria-pressed="'+(period===n)+'" onclick="setPeriod('+n+')">'+n+'일</button>').join('')+'</div>'+markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n),cls=m?.change?.startsWith('+')?'up':m?.change?.startsWith('-')?'down':'flat';
- return '<details class="market-row"><summary><div><b>'+esc(n)+'</b><br><small>'+esc(m?.date??'기준일 미확인')+' · '+label(m)+'</small></div><div><strong>'+fmt(m?.value)+'</strong><small class="'+cls+'">'+esc(m?.change??'미확인')+' · '+esc(m?.unit??'')+'</small></div></summary><div class="metric-body"><p class="status">'+esc(m?.source??'출처 미확인')+' · '+esc(m?.kind??'관측 유형 미확인')+'</p>'+safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')+(m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':'')+trendView(m)+'</div></details>';
+ return '<details class="market-row" data-panel-key="market-'+esc(n)+'"><summary><div><b>'+esc(n)+'</b><br><small>'+esc(m?.date??'기준일 미확인')+' · '+label(m)+'</small></div><div><strong>'+fmt(m?.value)+'</strong><small class="'+cls+'">'+esc(m?.change??'미확인')+' · '+esc(m?.unit??'')+'</small></div></summary><div class="metric-body"><p class="status">'+esc(m?.source??'출처 미확인')+' · '+esc(m?.kind??'관측 유형 미확인')+'</p>'+safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')+(m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':'')+trendView(m)+'</div></details>';
  }).join('')+'</section>';
 }
 function archiveView(){return '<div id="bookmark-panel">'+bookmarkSection()+'</div><section><h2>최근 브리핑 기록</h2>'+(data?.briefingHistory??[]).map(b=>'<details><summary>'+esc(b.day)+'</summary>'+b.news.map(n=>'<p>'+safeLink(n.url,n.title)+'</p>').join('')+'</details>').join('')+'</section><section><h2>과거 경제 브리핑</h2>'+((data?.archive??[]).length?data.archive.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+'</article>').join(''):'<p class="status">별도 보관 자료 없음</p>')+'</section>'}
 function replacePreserving(el,html){
  if(!el||el.innerHTML===html)return;
  const collect=()=>[...(el.querySelectorAll?.('details')??[])];
- const keys=items=>{const counts=new Map();return items.map(d=>{const s=d.querySelector('summary')?.textContent??'';const i=counts.get(s)??0;counts.set(s,i+1);return [s+'\u0000'+i,d]})};
+ const keys=items=>{const counts=new Map();return items.map(d=>{const s=d.getAttribute('data-panel-key')??d.querySelector('summary')?.textContent??'';const i=counts.get(s)??0;counts.set(s,i+1);return [s+'\u0000'+i,d]})};
  const open=new Set(keys(collect()).filter(([,d])=>d.open).map(([k])=>k));
  const active=document.activeElement,focus=active&&el.contains?.(active)&&active.matches?.('input,select,textarea')?{id:active.id,label:active.getAttribute('aria-label'),start:active.selectionStart,end:active.selectionEnd}:null;
  el.innerHTML=html;
