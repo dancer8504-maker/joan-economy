@@ -199,3 +199,8 @@ console.log('Investment: local universe screening, missing/stale/duplicate handl
 go('chooseInvestment("부동산")');assert.ok(els.get('content').innerHTML.includes('지역별 실거래 동향'));
 assert.ok(go('propertyDashboard()').includes('울산 5개 구·군 시범'));
 console.log('Property dashboard: explicitly limited scope and no fabricated observation OK');
+
+go('chooseInvestment("부동산")');
+assert.ok(els.get('content').innerHTML.includes('전국 부동산 지표'));
+assert.ok(els.get('content').innerHTML.includes('한국부동산원 R-ONE'));
+console.log('National property indicator dashboard and source labeling OK');
