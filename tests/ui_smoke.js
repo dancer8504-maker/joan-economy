@@ -67,3 +67,9 @@ assert.ok(!els.get('content').innerHTML.includes('금리 동결'));
 go('chooseBreakingTopic("전체")');
 assert.equal(go('validBreaking({...breakSample,items:[...breakSample.items,...breakSample.items]})'),false);
 console.log('Breaking feed validation, filter, dedup regression OK');
+
+ctx.macroSample={value:4,previousValue:4.1,unit:"%",delta:-0.1,deltaUnit:"%p",interpretation:"실업률 비교",history:[{period:"2026-11",value:4}]};
+assert.ok(go('macroCompare(macroSample)').includes('시장 예상치 미확보'));
+assert.ok(go('macroCompare(macroSample)').includes('실업률 비교'));
+assert.ok(go('macroCompare(macroSample)').includes('2026-11'));
+console.log('Macro comparison and explicit missing consensus regression OK');

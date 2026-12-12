@@ -3,6 +3,7 @@ from datetime import date
 import json
 import math
 import re
+from decimal import Decimal
 
 BASE="https://api.bls.gov/publicAPI/v1/timeseries/data/"
 SERIES={
@@ -46,9 +47,10 @@ def parse_series(raw,code,now):
     if value is None:raise ValueError("missing exact comparison period")
     prev=shift(latest,-1)
     name,unit,kind,url,meaning=SERIES[code]
+    history=[{"period":month,"value":v} for month in sorted(rows) if month>=shift(latest,-11) and (v:=calc(month)) is not None]
     return {"code":code,"name":name,"unit":unit,"kind":kind,"source":"미국 노동통계국(BLS)","url":url,"period":latest,"value":value,
             "previousPeriod":prev,"previousValue":calc(prev),"preliminary":rows[latest][1] or (code=="CES0000000001" and rows.get(prev,(None,False))[1]),
-            "meaning":meaning,"status":"ok","method":"공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능"}
+            "meaning":meaning,"history":history,"status":"ok","method":"공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능"}
 def fetch(code,now,get):
     return parse_series(get(BASE+code),code,now)
 def combine_macro(previous,results,now):
@@ -57,7 +59,7 @@ def combine_macro(previous,results,now):
     for code,(name,unit,kind,url,meaning) in SERIES.items():
         state,value=results.get(code,("error","not collected"))
         prior=old.get(code)
-        if state=="ok" and prior and value["period"]<prior.get("period",""):
+        if state=="ok" and prior and prior.get("period") and value["period"]<prior["period"]:
             state,value="error","older observation"
         if state=="ok":
             row=dict(value)
@@ -68,7 +70,38 @@ def combine_macro(previous,results,now):
         else:
             row={"code":code,"name":name,"unit":unit,"kind":kind,"url":url,"source":"미국 노동통계국(BLS)",
                  "period":None,"value":None,"previousPeriod":None,"previousValue":None,"meaning":meaning,"status":"unavailable"}
+        row=add_comparison(code,row,prior)
         rows.append(row)
         health[code]={"status":row["status"] if state=="ok" else "error","error":None if state=="ok" else str(value),
                       "lastSuccess":now.isoformat() if state=="ok" else previous.get("macroHealth",{}).get(code,{}).get("lastSuccess")}
     return {"macroIndicators":rows,"macroHealth":health}
+
+# Comparison between adjacent observed months, not a market consensus surprise.
+def add_comparison(code,row,prior=None):
+    row=dict(row)
+    row["expectedValue"]=None
+    row["expectedReason"]="검증된 무료 시장 예상치 미확보"
+    row["delta"]=None
+    row["deltaUnit"]="천 명" if code=="CES0000000001" else "%p"
+    row["revision"]=None
+    row["interpretation"]="비교할 공식 수치가 부족합니다."
+    current,previous=row.get("value"),row.get("previousValue")
+    if current is not None and previous is not None and row.get("period") and row.get("previousPeriod")==shift(row["period"],-1):
+        delta=float(Decimal(str(current))-Decimal(str(previous)))
+        row["delta"]=delta
+        if code=="CUUR0000SA0":
+            row["interpretation"]=("물가 상승률이 높아졌습니다. 물가 압력이 커질 수 있습니다." if delta>0 else "물가 상승률이 낮아졌습니다. 물가 수준 자체가 하락했다는 뜻은 아닙니다." if delta<0 else "물가 상승률이 이전 달과 같습니다.")
+        elif code=="LNS14000000":
+            row["interpretation"]=("실업률이 높아졌습니다. 노동시장이 약해졌을 가능성을 점검해야 합니다." if delta>0 else "실업률이 낮아졌습니다. 경제활동 참가율 등도 함께 확인해야 합니다." if delta<0 else "실업률이 이전 달과 같습니다.")
+        else:
+            row["interpretation"]=("전월 대비 일자리 증감 폭이 개선됐습니다." if delta>0 else "전월 대비 일자리 증감 폭이 약해졌습니다." if delta<0 else "전월 대비 일자리 증감 폭이 이전 달과 같습니다.")
+            row["interpretation"]+= " 이번 달 일자리는 "+("늘었습니다." if current>0 else "줄었습니다." if current<0 else "변화가 없습니다.")
+    if row.get("status")=="ok" and prior and prior.get("period") and prior.get("value") is not None:
+        # Compare the identical observation period, never adjacent months as revisions.
+        history={x["period"]:x["value"] for x in row.get("history",[])}
+        month=prior["period"]
+        if month in history and history[month]!=prior["value"]:
+            row["revision"]={"period":month,"before":prior["value"],"after":history[month],
+                             "delta":float(Decimal(str(history[month]))-Decimal(str(prior["value"]))),
+                             "unit":row["deltaUnit"],"method":"이전 저장값과 같은 기준 월의 최신 계산값 비교 · 공식 정정 공지 여부 미확인"}
+    return row
