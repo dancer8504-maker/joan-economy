@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 13:27 KST",
+  "updatedAt": "2026-12-12 13:32 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:27:43.369545+09:00",
+      "fetchedAt": "2026-12-12T13:32:56.425154+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:27:43.369545+09:00",
+      "fetchedAt": "2026-12-12T13:32:56.425154+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:27:43.369545+09:00",
+      "fetchedAt": "2026-12-12T13:32:56.425154+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:27:43.369545+09:00",
+      "fetchedAt": "2026-12-12T13:32:56.425154+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:27:43.369545+09:00",
+      "fetchedAt": "2026-12-12T13:32:56.425154+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:27:43.369545+09:00",
+      "fetchedAt": "2026-12-12T13:32:56.425154+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2066,7 +2066,7 @@
   "stocks": [],
   "events": [],
   "archive": [],
-  "version": "0.6",
+  "version": "0.7",
   "internationalNews": [
     {
       "title": "Ryanair reports data breach, affecting half a million passengers",
@@ -3838,42 +3838,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 13,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 84,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "count": 83,
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 59,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T13:27:43.369545+09:00"
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00"
     }
   },
   "glossary": [
@@ -3922,7 +3922,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-12",
-      "updatedAt": "2026-12-12 13:27 KST",
+      "updatedAt": "2026-12-12 13:32 KST",
       "news": [
         {
           "title": "美 연준 월러 이사 \"트럼프 금리 인하 촉구 이메일, 읽고 삭제했다\"",
@@ -3999,7 +3999,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -4011,7 +4011,7 @@
           "publishedAt": "2026-12-12T13:21:00+09:00",
           "status": "ok",
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -5910,5 +5910,445 @@
       "negativeIf": "원화 약세 시 외화 비용 부담 증가 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
     }
-  ]
+  ],
+  "attentionCandidates": [],
+  "calendarBySource": {
+    "BLS": [],
+    "BEA": [
+      {
+        "id": "c09be8661bfb13c4868c9b5c",
+        "source": "BEA",
+        "title": "U.S. International Trade in Goods and Services, October 2026",
+        "label": "무역·대외거래",
+        "importance": "중간",
+        "scheduledAt": "2026-12-08T22:30:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/full",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "elapsed"
+      },
+      {
+        "id": "656a65f5389b907c790cf565",
+        "source": "BEA",
+        "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+        "label": "기타 통계",
+        "importance": "일반",
+        "scheduledAt": "2026-12-10T22:30:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/full",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "elapsed"
+      },
+      {
+        "id": "b9e691e768fa84bff2d9d088",
+        "source": "BEA",
+        "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+        "label": "기타 통계",
+        "importance": "일반",
+        "scheduledAt": "2026-12-18T22:30:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/full",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "1a30083c330c5ba09fc76846",
+        "source": "BEA",
+        "title": "Experimental Quarterly Consumer Spending by State",
+        "label": "기타 통계",
+        "importance": "일반",
+        "scheduledAt": "2026-12-19T00:00:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/full",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "f06e1238dcabc448b877e83c",
+        "source": "BEA",
+        "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+        "label": "국내총생산 (GDP)",
+        "importance": "높음",
+        "scheduledAt": "2026-12-23T22:30:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/full",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "b90c06998d662dbdcf125d51",
+        "source": "BEA",
+        "title": "Personal Income and Outlays, November 2026",
+        "label": "개인소득·소비 (PCE 포함)",
+        "importance": "높음",
+        "scheduledAt": "2026-12-23T22:30:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/full",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      }
+    ],
+    "BOK": [
+      {
+        "id": "cbf131fa4a069d63c9a3edee",
+        "source": "BOK",
+        "title": "2026년 10월 국제수지(잠정)",
+        "label": "무역·대외거래",
+        "importance": "중간",
+        "scheduledAt": "2026-12-08T08:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "elapsed"
+      },
+      {
+        "id": "1df9c129e21ef2810f870cf6",
+        "source": "BOK",
+        "title": "2026년 3/4분기 국민소득(잠정)",
+        "label": "국내총생산 (GDP)",
+        "importance": "높음",
+        "scheduledAt": "2026-12-09T08:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "elapsed"
+      },
+      {
+        "id": "6d1ef63ba976e7783ea3d723",
+        "source": "BOK",
+        "title": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
+        "label": "무역·대외거래",
+        "importance": "중간",
+        "scheduledAt": "2026-12-15T06:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "07851a2c05b7cdf4fc1e2ba1",
+        "source": "BOK",
+        "title": "2026년 10월 통화 및 유동성",
+        "label": "통화·금리 통계",
+        "importance": "중간",
+        "scheduledAt": "2026-12-15T12:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "29d4fdf6d92a0a2ccfbc5763",
+        "source": "BOK",
+        "title": "2026년 3/4분기 기업경영분석",
+        "label": "기타 통계",
+        "importance": "일반",
+        "scheduledAt": "2026-12-16T12:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "fd529418002100cf111e196c",
+        "source": "BOK",
+        "title": "2026년 11월 생산자물가지수(잠정)",
+        "label": "생산자물가 (PPI)",
+        "importance": "높음",
+        "scheduledAt": "2026-12-22T06:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "c84db52e9b876bb36ecdd2f0",
+        "source": "BOK",
+        "title": "2026년 12월 소비자동향조사 결과",
+        "label": "경기 심리",
+        "importance": "중간",
+        "scheduledAt": "2026-12-24T06:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "dedf1984d0c3ac617f8ae20f",
+        "source": "BOK",
+        "title": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+        "label": "경기 심리",
+        "importance": "중간",
+        "scheduledAt": "2026-12-29T06:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      },
+      {
+        "id": "7c6773502d3aa7e364d7bac6",
+        "source": "BOK",
+        "title": "2026년 11월 금융기관 가중평균금리",
+        "label": "통화·금리 통계",
+        "importance": "중간",
+        "scheduledAt": "2026-12-29T12:00:00+09:00",
+        "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
+      }
+    ]
+  },
+  "calendarHealth": {
+    "BLS": {
+      "status": "error",
+      "count": 0,
+      "lastSuccess": null,
+      "error": "HTTPError"
+    },
+    "BEA": {
+      "status": "ok",
+      "count": 6,
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00",
+      "error": null
+    },
+    "BOK": {
+      "status": "ok",
+      "count": 9,
+      "lastSuccess": "2026-12-12T13:32:56.425154+09:00",
+      "error": null
+    }
+  },
+  "economicCalendar": [
+    {
+      "id": "cbf131fa4a069d63c9a3edee",
+      "source": "BOK",
+      "title": "2026년 10월 국제수지(잠정)",
+      "label": "무역·대외거래",
+      "importance": "중간",
+      "scheduledAt": "2026-12-08T08:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "elapsed"
+    },
+    {
+      "id": "c09be8661bfb13c4868c9b5c",
+      "source": "BEA",
+      "title": "U.S. International Trade in Goods and Services, October 2026",
+      "label": "무역·대외거래",
+      "importance": "중간",
+      "scheduledAt": "2026-12-08T22:30:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "elapsed"
+    },
+    {
+      "id": "1df9c129e21ef2810f870cf6",
+      "source": "BOK",
+      "title": "2026년 3/4분기 국민소득(잠정)",
+      "label": "국내총생산 (GDP)",
+      "importance": "높음",
+      "scheduledAt": "2026-12-09T08:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "elapsed"
+    },
+    {
+      "id": "656a65f5389b907c790cf565",
+      "source": "BEA",
+      "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+      "label": "기타 통계",
+      "importance": "일반",
+      "scheduledAt": "2026-12-10T22:30:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "elapsed"
+    },
+    {
+      "id": "6d1ef63ba976e7783ea3d723",
+      "source": "BOK",
+      "title": "2026년 11월 수출입물가지수 및 무역지수(잠정)",
+      "label": "무역·대외거래",
+      "importance": "중간",
+      "scheduledAt": "2026-12-15T06:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "07851a2c05b7cdf4fc1e2ba1",
+      "source": "BOK",
+      "title": "2026년 10월 통화 및 유동성",
+      "label": "통화·금리 통계",
+      "importance": "중간",
+      "scheduledAt": "2026-12-15T12:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "29d4fdf6d92a0a2ccfbc5763",
+      "source": "BOK",
+      "title": "2026년 3/4분기 기업경영분석",
+      "label": "기타 통계",
+      "importance": "일반",
+      "scheduledAt": "2026-12-16T12:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "b9e691e768fa84bff2d9d088",
+      "source": "BEA",
+      "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
+      "label": "기타 통계",
+      "importance": "일반",
+      "scheduledAt": "2026-12-18T22:30:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "1a30083c330c5ba09fc76846",
+      "source": "BEA",
+      "title": "Experimental Quarterly Consumer Spending by State",
+      "label": "기타 통계",
+      "importance": "일반",
+      "scheduledAt": "2026-12-19T00:00:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "fd529418002100cf111e196c",
+      "source": "BOK",
+      "title": "2026년 11월 생산자물가지수(잠정)",
+      "label": "생산자물가 (PPI)",
+      "importance": "높음",
+      "scheduledAt": "2026-12-22T06:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "f06e1238dcabc448b877e83c",
+      "source": "BEA",
+      "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "label": "국내총생산 (GDP)",
+      "importance": "높음",
+      "scheduledAt": "2026-12-23T22:30:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "b90c06998d662dbdcf125d51",
+      "source": "BEA",
+      "title": "Personal Income and Outlays, November 2026",
+      "label": "개인소득·소비 (PCE 포함)",
+      "importance": "높음",
+      "scheduledAt": "2026-12-23T22:30:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "c84db52e9b876bb36ecdd2f0",
+      "source": "BOK",
+      "title": "2026년 12월 소비자동향조사 결과",
+      "label": "경기 심리",
+      "importance": "중간",
+      "scheduledAt": "2026-12-24T06:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "dedf1984d0c3ac617f8ae20f",
+      "source": "BOK",
+      "title": "2026년 12월 기업경기조사 결과 및 경제심리지수(ESI)",
+      "label": "경기 심리",
+      "importance": "중간",
+      "scheduledAt": "2026-12-29T06:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
+      "id": "7c6773502d3aa7e364d7bac6",
+      "source": "BOK",
+      "title": "2026년 11월 금융기관 가중평균금리",
+      "label": "통화·금리 통계",
+      "importance": "중간",
+      "scheduledAt": "2026-12-29T12:00:00+09:00",
+      "sourceUrl": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775&year=2026",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    }
+  ],
+  "calendarChanges": [],
+  "calendarLinks": [
+    {
+      "name": "미국 노동통계국 BLS",
+      "url": "https://www.bls.gov/schedule/"
+    },
+    {
+      "name": "미국 경제분석국 BEA",
+      "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "name": "한국은행 통계 공표일정",
+      "url": "https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775"
+    },
+    {
+      "name": "미국 연준 FOMC 회의 일정 (직접 확인)",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+  ],
+  "calendarCoverage": "현재 연도 공식 일정만 자동 수집 · 향후 30일 및 지난 7일 · 연말에는 다음 해 일정 직접 확인"
 }
