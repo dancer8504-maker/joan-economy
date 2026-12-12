@@ -36,7 +36,7 @@ def main():
             if not re.fullmatch(r"(?:\[기재정정\]|\[첨부정정\]|\[첨부추가\])?\s*"+report+r"\s*\("+end.strftime("%Y.%m").replace(".","\\.")+r"\)\s*",r.get("report_nm","")):continue
             if any(s in r.get("rm","") for s in ("철","정")):continue
             group.append({"corp":r["corp_code"],"code":r["stock_code"],"name":r["corp_name"],"market":MARKETS[market],"receipt":r["rcept_no"],"filed":parse_day(r["rcept_dt"]).isoformat()})
-    group=list({x["code"]:x for x in group}.values())[:100]
+    group=list({x["code"]:x for x in group}.values())[:10]
     if not group:print("NO_SAMPLE");return 3
     lookup={x["code"]:x for x in group}
     data=items(get("fnlttMultiAcnt.json",{"corp_code":",".join(x["corp"] for x in group),"bsns_year":str(end.year),"reprt_code":code}))
@@ -61,6 +61,35 @@ def main():
             fields["prior_period_match"]+=check_period(x.get("frmtrm_dt"),end.replace(year=end.year-1))
             fields["prior_cumulative_present"]+=bool(x.get("frmtrm_add_amount"))
     print("FIELD_COUNTS",dict(fields),flush=True)
+    from dart_screen import money
+    details=Counter()
+    names=Counter()
+    for f in group:
+        accounts=defaultdict(set)
+        for x in buckets[f["code"]]:
+            basis=x.get("fs_div")
+            a=ACCOUNTS.get((x.get("sj_div"),x.get("account_nm")))
+            # Aggregate only known API account names; no company records or raw amounts.
+            if x.get("account_nm") in ("매출액","영업이익","당기순이익","부채총계","자본총계","당기순이익(손실)","영업이익(손실)"):
+                names[(x.get("sj_div"),x.get("account_nm"))]+=1
+            if basis not in ("CFS","OFS") or not a:continue
+            accounts[basis].add(a)
+            if x.get("rcept_no")!=f["receipt"]:details["receipt"]+=1
+            if str(x.get("bsns_year"))!=str(end.year):details["year"]+=1
+            if x.get("reprt_code")!=code:details["report"]+=1
+            if x.get("currency")!="KRW":details["currency"]+=1
+            if not check_period(x.get("thstrm_dt"),end):details["period"]+=1
+            field="thstrm_amount" if a in ("debt","equity") else "thstrm_add_amount"
+            try:money(x.get(field))
+            except Exception:details["current_amount_"+a]+=1
+            if a in ("sales","op"):
+                if not check_period(x.get("frmtrm_dt"),end.replace(year=end.year-1)):details["prior_period"]+=1
+                try:money(x.get("frmtrm_add_amount"))
+                except Exception:details["prior_amount_"+a]+=1
+        for basis,ac in accounts.items():
+            details["basis_"+basis]+=1
+            for a in set(ACCOUNTS.values())-ac:details["missing_"+basis+"_"+a]+=1
+    print("DIAGNOSTIC",dict(details),"ACCOUNT_LABELS",dict(names),flush=True)
     return 0 if valid else 3
 if __name__=="__main__":
     try:rc=main()
