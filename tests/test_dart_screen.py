@@ -99,5 +99,16 @@ class Dart(unittest.TestCase):
         def parse(rows,filing,*args):
             return dict(filing,sales=120,priorSales=100,op=12,priorOp=8,net=8,debt=50,equity=100)
         with patch("scripts.dart_screen.cohort",return_value=firms),patch("scripts.dart_screen.extract",side_effect=parse):
-            n,v,q,rows=screen(get,END,"11014","A003","분기보고서",NOW.date(),batch_size=50,workers=2)
-            self.assertEqual((n,v,q,len(rows)),(120,120,120,40))
+            n,v,q,rows,coverage=screen(get,END,"11014","A003","분기보고서",NOW.date(),batch_size=50,workers=2)
+            self.assertEqual((n,v,q,len(rows)),(120,120,120,120))
+            self.assertEqual(coverage["코스닥"],{"filings":60,"evaluated":60,"qualified":60})
+
+    def test_full_result_validation(self):
+        r=extract(fixture(),F,END,"11014")
+        d=collect({},NOW,"",False)
+        d.update(status="ok",attemptDay=NOW.date().isoformat(),filings=120,evaluated=120,qualified=1,rows=[r],
+                 marketCoverage={"코스피":{"filings":60,"evaluated":60,"qualified":0},"코스닥":{"filings":60,"evaluated":60,"qualified":1}})
+        validate(d,NOW)
+        with self.assertRaises(ValueError):validate(dict(d,rows=[]),NOW)
+        with self.assertRaises(ValueError):validate(dict(d,marketCoverage={"코스피":{"filings":60,"evaluated":60,"qualified":1},"코스닥":{"filings":60,"evaluated":60,"qualified":0}}),NOW)
+        with self.assertRaises(ValueError):validate(dict(d,version=1),NOW)

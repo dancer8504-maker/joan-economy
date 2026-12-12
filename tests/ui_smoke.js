@@ -207,3 +207,15 @@ console.log('National property indicator dashboard and source labeling OK');
 
 go('chooseInvestment("종목 탐색")');assert.ok(els.get('content').innerHTML.includes('자동 재무조건 탐색'));assert.ok(els.get('content').innerHTML.includes('실제 자동 후보 없음'));
 console.log('DART unconfigured research view: no invented automatic picks');
+
+go('dartQuery="";dartMarket="전체";dartSort="growth";dartLimit=10');
+ctx.dartFixture={version:2,status:"ok",period:"2026-09-30",attemptDay:go('kstToday()'),filings:120,evaluated:110,qualified:12,marketCoverage:{"코스피":{filings:60,evaluated:55,qualified:6},"코스닥":{filings:60,evaluated:55,qualified:6}},rows:Array.from({length:12},(_,i)=>({code:String(i+1).padStart(6,"0"),name:"가상기업"+i,market:i<6?"코스피":"코스닥",basis:"CFS",receipt:"20261114000001",filed:"2026-11-14",sales:120,priorSales:100,op:12,priorOp:8,net:8,debt:50,equity:100,growth:20+i,margin:10,opGrowth:50,leverage:50}))};
+assert.equal(go('validDartSnapshot(dartFixture)'),true);
+assert.equal(go('validDartSnapshot({...dartFixture,rows:dartFixture.rows.slice(1)})'),false);
+assert.equal(go('dartFiltered(dartFixture)[0].code'),"000012");
+go('data={...data,dartScreen:dartFixture};chooseInvestment("종목 탐색")');
+assert.ok(els.get('content').innerHTML.includes('10개 더 보기'));
+go('filterDart("market","코스닥")');assert.equal(go('dartFiltered(dartFixture).length'),6);
+go('filterDart("query","000012")');assert.equal(go('dartFiltered(dartFixture).length'),1);
+go('filterDart("query","");filterDart("market","전체");filterDart("sort","code")');assert.equal(go('dartFiltered(dartFixture)[0].code'),"000001");
+console.log("DART complete result, market filters, search and pagination OK");

@@ -1,5 +1,11 @@
 name: JOAN DART Research
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dart_screen.py'
+      - 'scripts/dart_job.py'
+      - '.github/workflows/dart-update.yml'
   schedule:
     - cron: '17 1 * * *'
   workflow_dispatch:
