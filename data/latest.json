@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 23:52 KST",
+  "updatedAt": "2026-12-12 23:57 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:52:03.294395+09:00",
+      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:52:03.294395+09:00",
+      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:52:03.294395+09:00",
+      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:52:03.294395+09:00",
+      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:52:03.294395+09:00",
+      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:52:03.294395+09:00",
+      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -4834,42 +4834,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 15,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 22,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 36,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     }
   },
   "glossary": [
@@ -6366,7 +6366,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-12",
-      "updatedAt": "2026-12-12 23:52 KST",
+      "updatedAt": "2026-12-12 23:57 KST",
       "news": [
         {
           "title": "\"기준금리 3.5% 넘으면 집값 압박↑\"…전문가가 꼽은 2027년 부동산 변수",
@@ -8575,13 +8575,13 @@
     "BEA": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00",
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00",
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00",
       "error": null
     }
   },
@@ -8834,11 +8834,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-12T23:52:03.294395+09:00",
+    "lastSuccess": "2026-12-12T23:57:02.501661+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-12T23:52:03.294395+09:00",
+    "checkedAt": "2026-12-12T23:57:02.501661+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -8882,7 +8882,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 27,
+        "consecutiveFailures": 28,
         "recovered": false
       },
       "일정 · BEA": {
@@ -9213,17 +9213,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     }
   },
   "koreaIndicators": [
@@ -9418,17 +9418,17 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:52:03.294395+09:00"
+      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
     }
   },
   "searchIndex": [
