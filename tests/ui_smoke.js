@@ -116,3 +116,14 @@ assert.equal(go('learningPool().length'),2);
 go('setLearnCore(false)');assert.equal(go('learningPool().length'),3);
 go('setLearnCore(true)');
 console.log('Core-first learning scope and all-terms switch OK');
+
+go('changeTab("뉴스");setSchoolReview(false)');
+assert.ok(els.get('content').innerHTML.includes('JOAN ECONOMY SCHOOL'));
+go('answerSchool(0)');
+assert.equal(JSON.parse(store.get('joan-school-v1')).wrong[0],'s1');
+go('setSchoolReview(true);answerSchool(1)');
+assert.equal(JSON.parse(store.get('joan-school-v1')).wrong.length,0);
+assert.equal(JSON.parse(store.get('joan-school-v1')).correct[0],'s1');
+go('nextSchool()');
+assert.equal(go('schoolQuestion()'),null);
+console.log('School scenario feedback, incorrect review and persistence OK');

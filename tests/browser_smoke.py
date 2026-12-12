@@ -46,6 +46,14 @@ try {
  data={...data,glossary:[{id:'111111111111111111111111',term:'기준금리',topic:'금리·통화정책',definition:'정책금리',example:'가상 예시'},{id:'222222222222222222222222',term:'중앙은행',topic:'금리·통화정책',definition:'통화정책 기관',example:'기관 예시'},{id:'333333333333333333333333',term:'금리',topic:'금리·통화정책',definition:'이자 비율',example:'이자 예시'}]};
  openLearning();
  check(content.querySelector('#learn-section'),'learning section');
+ check(content.querySelector('#school-section').textContent.includes('한국은행 경제금융용어 800선'),'official learning link');
+ answerSchool(0);
+ check(JSON.parse(localStorage.getItem('joan-school-v1')).wrong.includes('s1'),'school wrong');
+ setSchoolReview(true);
+ answerSchool(1);
+ check(JSON.parse(localStorage.getItem('joan-school-v1')).correct.includes('s1'),'school correct');
+ check(JSON.parse(localStorage.getItem('joan-school-v1')).wrong.length===0,'school review clears');
+ nextSchool();
  const input=content.querySelector('[aria-label="경제용어 검색"]');
  input.value='중앙은행';
  input.dispatchEvent(new Event('input'));
