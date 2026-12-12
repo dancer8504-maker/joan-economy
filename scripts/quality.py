@@ -1,0 +1,52 @@
+"""Publication invariants and operational diagnostics."""
+from datetime import datetime,date,timedelta
+import math
+from urllib.parse import urlsplit
+
+def need(condition,message):
+    if not condition: raise ValueError(message)
+def safe(url):
+    try:
+        u=urlsplit(url)
+        return u.scheme=="https" and bool(u.hostname) and not u.username and not u.password
+    except (TypeError,ValueError): return False
+def validate(d,now):
+    need(d.get("version")=="1.0","version")
+    names=[m["name"] for m in d["markets"]]
+    need(len(names)==len(set(names))==12,"market slots")
+    for m in d["markets"]:
+        h=m.get("history",[])
+        dates=[p["date"] for p in h]
+        need(dates==sorted(set(dates)) and len(dates)<=90,"history order")
+        if m["status"]=="unconfigured":
+            need(m.get("value") is None and not h,"unlicensed data")
+        if m.get("value") is not None:
+            need(type(m["value"]) in (int,float) and math.isfinite(m["value"]),"invalid quote")
+            need(date.fromisoformat(m["date"])<=now.date(),"future quote")
+        if h:
+            need(h[-1]["date"]==m["date"] and h[-1]["value"]==m["value"],"latest mismatch")
+            need(all(type(p["value"]) in (int,float) and math.isfinite(p["value"]) for p in h),"invalid point")
+    news=d["news"]
+    need(len(news)<=5 and len({n["url"] for n in news})==len(news),"duplicate news")
+    for n in news:
+        need(safe(n["url"]) and datetime.fromisoformat(n["publishedAt"])<=now,"invalid news")
+    for e in d.get("economicCalendar",[]):
+        need(safe(e["sourceUrl"]) and e["actual"] is None and e["previousValue"] is None,"unsupported release value")
+    for e in d.get("primaryEvidence",[]):
+        need(safe(e["url"]) and date.fromisoformat(e["date"])<=now.date() and 0<=e["lower"]<=e["upper"]<=25,"invalid primary record")
+    need(len(d.get("companyCatalog",[]))==7,"company catalog")
+def diagnostics(d,previous,now):
+    old=previous.get("systemHealth",{}).get("sources",{})
+    current={}
+    for prefix,key in (("뉴스","newsHealth"),("일정","calendarHealth")):
+        for name,v in d.get(key,{}).items(): current[prefix+" · "+name]=v["status"]
+    for m in d["markets"]: current["시장 · "+m["name"]]=m["status"]
+    current["공식 원문 · FOMC"]=d["evidenceHealth"]["status"]
+    entries={}
+    for k,v in current.items():
+        failures=0 if v=="ok" or v=="unconfigured" else old.get(k,{}).get("consecutiveFailures",0)+1
+        entries[k]={"status":v,"consecutiveFailures":failures,
+                    "recovered":v=="ok" and old.get(k,{}).get("status") in ("error","delayed")}
+    return {"checkedAt":now.isoformat(),"sources":entries,"degraded":sum(x["status"] in ("error","delayed") for x in entries.values()),
+            "unconfigured":sum(x["status"]=="unconfigured" for x in entries.values()),
+            "method":"수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"}

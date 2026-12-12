@@ -4,7 +4,13 @@ import sys
 from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-assert d["version"]=="0.7"
+assert d["version"]=="1.0"
+assert d["evidenceHealth"]["status"]=="ok", "Primary source extraction failed"
+assert d["primaryEvidence"], "No official FOMC statement"
+assert all(0<=x["lower"]<=x["upper"]<=25 for x in d["primaryEvidence"])
+assert all(n.get("headlineType") for n in d["news"])
+print("EVIDENCE",d["evidenceHealth"]["status"],len(d["primaryEvidence"]))
+print("SYSTEM",d["systemHealth"]["degraded"],"unconfigured",d["systemHealth"]["unconfigured"])
 assert len(d["calendarHealth"])==3
 assert any(v["status"]=="ok" for v in d["calendarHealth"].values()), "No official calendar source"
 assert d["economicCalendar"], "No schedule rows in window"

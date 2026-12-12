@@ -50,7 +50,7 @@ details summary{cursor:pointer;font-weight:bold}
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v0.7</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.0</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -153,6 +153,8 @@ function newsCard(x,i){
  (c.term?'<details><summary>쉬운 용어: '+esc(c.term)+'</summary>'+esc(c.definition)+'</details>':'')+
  (c.industry?'<details><summary>관련 산업 이해하기</summary>'+esc(c.industry)+' · '+esc(c.industryContext)+'</details>':'')+
  '<p class="status">'+esc(c.method)+'</p>':'')+
+ (x.headlineType?'<p class="status">'+esc(x.headlineType)+'</p>':'')+
+ (Array.isArray(x.primaryReferences)&&x.primaryReferences.length?'<details><summary>관련 공식 자료 · 기사 검증 아님</summary>'+x.primaryReferences.map(y=>'<p>'+safeLink(y.url,y.title)+' · '+esc(y.date)+'</p>').join('')+'<p class="status">'+esc(x.evidenceNotice)+'</p></details>':'')+
  safeLink(x.url,'원문 보기')+
  (x.storyId&&(data?.stories??[]).some(g=>g.id===x.storyId&&(g.articleCount>1||g.attention))?'<p class="status">관련 보도 후보는 뉴스 탭의 사건 추적에서 확인할 수 있습니다.</p>':'')+
  (x.verification?'<p class="status">'+esc(x.verification)+'</p>':'')+
@@ -177,6 +179,17 @@ function attentionSection(){
  return '<section><h2>긴급 확인 후보</h2><p class="status">최근 4시간 수집된 제목의 긴급 표현입니다. 사실 확인·푸시 알림이 아닙니다. 서버는 4시간 간격으로 갱신됩니다.</p>'+
  (rows.length?rows.map(x=>'<article class="news"><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+' · '+esc(x.method)+'</p></article>').join(''):'<p>감지된 표현 없음 · 긴급뉴스가 없다는 보장은 아님</p>')+'</section>';
 }
+function primarySection(){
+ const rows=data?.primaryEvidence??[];
+ return '<section><h2>공식 발표 원문 확인</h2><p class="status">기사 요약과 별개로 확인한 공식 자료입니다. 다른 기사 내용에 대한 사실검증 결과는 아닙니다.</p>'+
+ (rows.length?rows.map((x,i)=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.date)+' · '+esc(x.action)+' · '+fmt(x.lower)+'~'+fmt(x.upper)+'%</p><p class="status">'+esc(x.status==='previous'?'이전 공식 자료 · 수집 실패':'공식 성명 직접 추출')+'</p>'+safeLink(x.url,'연준 공식 발표')+'</article>').join(''):'<p>공식 원문 데이터 수신 대기</p>')+'</section>';
+}
+function systemSection(){
+ const h=data?.systemHealth;
+ if(!h)return '';
+ return '<section><h2>수집 상태</h2><p>수집 장애·지연 '+esc(h.degraded)+'개 · 권한/출처 미설정 '+esc(h.unconfigured)+'개</p><p class="status">'+esc(h.checkedAt)+' · '+esc(h.method)+'</p><details><summary>출처별 상태 및 연속 실패 횟수</summary>'+
+ Object.entries(h.sources??{}).map(([k,v])=>'<p class="status">'+esc(k)+' · '+esc(({ok:'정상',error:'오류',delayed:'지연',unconfigured:'미설정'})[v.status]??v.status)+' · 연속 실패 '+esc(v.consecutiveFailures)+(v.recovered?' · 복구 확인':'')+'</p>').join('')+'</details></section>';
+}
 function render(){
  document.getElementById('nav').innerHTML=tabs.map(t=>
  `<button class="${t===current?'active':''}"
@@ -192,7 +205,7 @@ function render(){
  <strong>${fmt(m?.value)} ${esc(m?.unit??'')}</strong>
  <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
  }).join('')+'</div></section>';
- html+=attentionSection();
+ html+=primarySection()+attentionSection()+systemSection();
  const list=data?.news??[];
  if(list.length)html+='<section><h2>핵심 경제뉴스 '+list.length+'건</h2><p class="status">'+esc(data?.selectionMethod??'최근 기사')+'</p>'+list.map(newsCard).join('')+'</section>';
  }else{
@@ -236,7 +249,7 @@ function validSnapshot(d){
  if(!d||typeof d.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(d.updatedAt)||!Number.isFinite(Date.parse(d.updatedAt.replace(' KST','+09:00').replace(' ','T')))||!Array.isArray(d.markets)||!Array.isArray(d.news))return false;
  if(!d.markets.every(m=>m&&typeof m.name==='string'&&(m.value==null||Number.isFinite(m.value))&&(!m.history||Array.isArray(m.history))))return false;
  if(!d.news.every(n=>n&&typeof n.title==='string'))return false;
- for(const key of ['economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
+ for(const key of ['primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
  if(d[key]!=null&&(!Array.isArray(d[key])||!d[key].every(x=>x&&typeof x==='object')))return false;
  }
  if(d.economicCalendar&&!d.economicCalendar.every(x=>typeof x.scheduledAt==='string'&&Number.isFinite(Date.parse(x.scheduledAt))))return false;
