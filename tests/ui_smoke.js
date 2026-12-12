@@ -96,3 +96,17 @@ go('toggleBookmark("1234567890abcdef12345678")');assert.equal(JSON.parse(store.g
 go('changeTab("보관함")');assert.ok(els.get('content').innerHTML.includes('한국 기준금리 동결'));
 go('toggleBookmark("1234567890abcdef12345678")');assert.equal(JSON.parse(store.get('joan-bookmarks-v1')).length,0);
 console.log('News search, regional/fresh filters and bookmarks regression OK');
+
+ctx.learningSample=[{id:"111111111111111111111111",term:"기준금리",topic:"금리·통화정책",definition:"정책금리",example:"가상 예시"},{id:"222222222222222222222222",term:"중앙은행",topic:"금리·통화정책",definition:"통화정책 기관",example:"기관 예시"},{id:"333333333333333333333333",term:"금리",topic:"금리·통화정책",definition:"이자 비율",example:"이자 예시"}];
+go('data={...data,glossary:learningSample};changeTab("뉴스");setLearnQuery("중앙은행")');
+assert.equal(go('learningMatches().length'),1);
+go('toggleLearned("111111111111111111111111")');
+assert.equal(JSON.parse(store.get('joan-learning-v1')).learned.length,1);
+go('answerQuiz("111111111111111111111111")');
+assert.equal(JSON.parse(store.get('joan-learning-v1')).quizPassed.length,1);
+go('answerQuiz("222222222222222222222222")');
+assert.equal(JSON.parse(store.get('joan-learning-v1')).quizPassed.length,1);
+go('nextQuiz()');assert.equal(go('quizAnswered'),false);
+go('toggleLearned("111111111111111111111111")');
+assert.equal(JSON.parse(store.get('joan-learning-v1')).learned.length,0);
+console.log('Learning search, quiz and local progress regression OK');

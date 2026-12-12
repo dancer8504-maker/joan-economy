@@ -5,6 +5,10 @@ from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 assert d["version"]=="1.0"
+assert len(d["glossary"])==104
+assert all(x["example"] for x in d["glossary"])
+assert all("learningTerms" in n for n in d["news"])
+print("LEARNING",len(d["glossary"]),"news links",sum(len(n["learningTerms"]) for n in d["news"]))
 idx=d["searchIndex"]
 assert 1<=len(idx)<=1200
 assert len({x["id"] for x in idx})==len(idx)
