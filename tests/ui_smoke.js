@@ -229,3 +229,10 @@ go('filterDart("quality","all")');
 assert.equal(go('dartResearch({sales:100,priorSales:80,op:10,priorOp:9,net:2,equity:100,growth:25,opGrowth:11,leverage:90}).grade'),'평가 보류');
 assert.equal(go('dartResearch({sales:100,priorSales:80,op:10,priorOp:9,net:2,equity:100,growth:25,opGrowth:11,leverage:90}).risks.length'),3);
 assert.ok(go('dartResearchView(dartFixture.rows[0])').includes('미검증'));
+
+ctx.riskFixture={version:1,status:"ok",period:ctx.dartFixture.period,cohortDay:ctx.dartFixture.attemptDay,from:new Date(Date.parse(go('kstToday()'))-13*86400000).toISOString().slice(0,10),through:go('kstToday()'),codes:ctx.dartFixture.rows.map(r=>r.code),events:[]};
+assert.equal(go('validDartRisk(riskFixture)'),true);
+assert.equal(go('dartRiskCurrent(riskFixture,dartFixture)'),true);
+assert.equal(go('dartRiskCurrent({...riskFixture,codes:[]},dartFixture)'),false);
+go('data={...data,dartScreen:dartFixture,dartRisk:riskFixture}');
+assert.ok(go('dartDisclosureView(dartFixture.rows[0])').includes('0건은 안전 판정 아님'));
