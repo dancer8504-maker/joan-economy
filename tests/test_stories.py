@@ -45,3 +45,13 @@ class TestStories(unittest.TestCase):
         g=story_engine([n("긴급 금리 인하 검토","https://a.org/1",status="previous")],[],NOW)[0]
         self.assertFalse(g["attention"])
         self.assertEqual(g["sourceCount"],0)
+
+    def test_topic_watch_not_event(self):
+        from scripts.stories import topic_watch
+        a=n("한국은행 기준금리 동결 결정","https://a.org/1")
+        b=n("미 연준 금리 인하 가능성","https://b.org/2")
+        c=n("한국은행 기준금리 발표","https://c.org/1",hour=25,status="previous")
+        groups=topic_watch([a,b,c],NOW)
+        self.assertEqual(len(groups),1)
+        self.assertEqual(groups[0]["articleCount"],2)
+        self.assertIn("서로 다른 사건",groups[0]["method"])

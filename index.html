@@ -108,6 +108,11 @@ function storyCard(g){
  '<details><summary>보도 타임라인</summary>'+rows.map(x=>'<p class="status">'+esc(x.publishedAt)+' · '+esc(x.source)+(x.newlyObserved?' · 신규 관측':'')+(x.status==='previous'?' · 이전 기사':'')+'<br>'+safeLink(x.url,x.title)+'</p>').join('')+'</details>'+
  '<p class="status">'+esc(g.method)+' · 신규 관측은 새 사실을 뜻하지 않습니다.</p></article>';
 }
+function topicSection(){
+ const groups=data?.topicWatch??[];
+ return '<section><h2>오늘의 주제별 보도 흐름</h2><p class="status">최근 24시간 뉴스이며 동일 사건 묶음이 아닙니다.</p>'+
+ (groups.length?groups.map(g=>'<details><summary>'+esc(g.topic)+' · '+esc(g.articleCount)+'건</summary>'+g.articles.map(a=>'<p class="status">'+esc(a.source)+' · '+esc(a.publishedAt)+'<br>'+safeLink(a.url,a.title)+'</p>').join('')+'</details>').join(''):'<p>최근 주제별 자료 없음</p>')+'</section>';
+}
 function storySection(){
  const groups=(data?.stories??[]).filter(g=>g.articleCount>1||g.attention);
  return '<section><h2>경제 사건 추적</h2><p class="status">최근 7일 제목 기반 후보입니다. 긴급 표현은 알림 발송이나 사실 확인을 뜻하지 않습니다.</p>'+
@@ -171,7 +176,7 @@ function render(){
  html+='<section><h2>최근 브리핑 기록</h2>'+(data?.briefingHistory??[]).map(b=>'<details><summary>'+esc(b.day)+'</summary>'+b.news.map(n=>'<p>'+safeLink(n.url,n.title)+'</p>').join('')+'</details>').join('')+'</section>';
  }
  if(current==='뉴스'){
- html+=storySection();
+ html+=storySection()+topicSection();
  html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
  }
  if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}

@@ -13,6 +13,12 @@ for g in d["stories"]:
     assert len({a["url"] for a in g["articles"]})==len(g["articles"])
     assert [a["publishedAt"] for a in g["articles"]]==sorted([a["publishedAt"] for a in g["articles"]],reverse=True)
 print("STORIES",len(d["stories"]),"multi",sum(g["articleCount"]>1 for g in d["stories"]))
+assert len(d["topicWatch"])<=8
+for g in d["topicWatch"]:
+    assert 1<=len(g["articles"])<=5
+    assert g["articleCount"]>=len(g["articles"])
+    assert len({a["url"] for a in g["articles"]})==len(g["articles"])
+print("TOPIC_WATCH",len(d["topicWatch"]),"articles",sum(g["articleCount"] for g in d["topicWatch"]))
 assert len(d["markets"])==12
 assert len({m["name"] for m in d["markets"]})==12
 for m in d["markets"]:

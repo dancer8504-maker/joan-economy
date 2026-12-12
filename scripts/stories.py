@@ -117,3 +117,25 @@ def story_engine(items,previous,now):
 
 def story_map(stories):
     return {a["url"]:g["id"] for g in stories for a in g["articles"]}
+
+def topic_watch(items,now):
+    """Topic-level browsing, explicitly distinct from same-event clustering."""
+    topics={}
+    for row in items:
+        try:
+            url=canonical(row["url"])
+            if not url or not now-timedelta(hours=24)<=stamp(row)<=now or row.get("status")!="ok":
+                continue
+            c=context(row)
+            if c["topic"]=="기타 경제":
+                continue
+            group=topics.setdefault(c["topic"],{"topic":c["topic"],"score":c["score"],"items":{}})
+            group["items"][url]={k:row[k] for k in ("title","source","publishedAt")}|{"url":url}
+        except (TypeError,KeyError,ValueError):
+            continue
+    out=[]
+    for g in topics.values():
+        rows=sorted(g["items"].values(),key=lambda a:(stamp(a),a["url"]),reverse=True)
+        out.append({"topic":g["topic"],"articleCount":len(rows),"articles":rows[:5],"score":g["score"],
+                    "method":"동일 경제 주제의 최근 보도 · 서로 다른 사건일 수 있음"})
+    return sorted(out,key=lambda g:(g["score"],g["articleCount"]),reverse=True)
