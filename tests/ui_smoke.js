@@ -86,3 +86,13 @@ assert.ok(go('insightView(insightSample)').includes('반대 변수'));
 assert.ok(go('insightView(insightSample)').includes('기사 검증 아님'));
 assert.ok(go('insightView(insightSample)').includes('2026-12-11'));
 console.log('Evidence-linked conditional insight regression OK');
+
+ctx.searchSample=[{id:"1234567890abcdef12345678",title:"한국 기준금리 동결",source:"BOK",url:"https://example.org/a",publishedAt:"2026-12-12T14:00:00+09:00",status:"ok",regions:["한국"],topic:"금리·통화정책"},{id:"abcdef1234567890abcdef12",title:"미국 원유 가격",source:"BBC",url:"https://example.org/b",publishedAt:"2026-12-12T13:00:00+09:00",status:"previous",regions:["미국"],topic:"에너지·원자재"}];
+go('data={...data,searchIndex:searchSample};changeTab("뉴스");setSearchQuery("한국 동결")');
+assert.equal(go('filteredNews().length'),1);
+go('setSearchRegion("미국")');assert.equal(go('filteredNews().length'),0);
+go('setSearchRegion("전체");setSearchQuery("");setSearchFresh(true)');assert.equal(go('filteredNews().length'),1);
+go('toggleBookmark("1234567890abcdef12345678")');assert.equal(JSON.parse(store.get('joan-bookmarks-v1')).length,1);
+go('changeTab("보관함")');assert.ok(els.get('content').innerHTML.includes('한국 기준금리 동결'));
+go('toggleBookmark("1234567890abcdef12345678")');assert.equal(JSON.parse(store.get('joan-bookmarks-v1')).length,0);
+console.log('News search, regional/fresh filters and bookmarks regression OK');

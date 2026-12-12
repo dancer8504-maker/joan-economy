@@ -47,12 +47,16 @@ details summary{cursor:pointer;font-weight:bold}
 .history-values td{padding:3px 2px;border-bottom:1px solid #eee}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1763c6;outline-offset:3px}
 @media(max-width:350px){.grid{grid-template-columns:1fr}}
+.search-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.search-controls input{grid-column:1/-1}
+.search-controls input,.search-controls select{width:100%;padding:10px;border:1px solid #b8c9dc;border-radius:8px;font-size:16px;color:inherit;background:white}
+.search-result button{margin-top:8px}
 .refresh{border:0;background:#1763c6;color:white;border-radius:8px;padding:10px 16px}
 </style>
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.5</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.6</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -145,6 +149,74 @@ function companySection(){
  (rows.length?rows.map(x=>'<details><summary>'+esc(x.topic)+' · 관련 사업 변수</summary><p>'+safeLink(x.url,x.title)+'</p><p><b>조건부 긍정 경로:</b> '+esc(x.positiveIf)+'</p><p><b>조건부 부정 경로:</b> '+esc(x.negativeIf)+'</p><p class="status">'+esc(x.method)+'</p></details>').join(''):'<p class="status">최근 핵심 뉴스에서 해당 주제 연결 없음</p>')+'</article>';
  }
  return html+(shown.length?'':'<p>표시할 기업 없음</p>')+'</section>';
+}
+const searchTopics=['전체','금리·통화정책','물가·고용','성장·경기','무역·통상','환율·외환','에너지·원자재','금융시장','산업·기술','기타 경제'];
+const searchRegions=['전체','한국','미국','중국','일본','유럽','미분류'];
+let searchQuery='',searchTopic='전체',searchRegion='전체',searchFresh=false,searchLimit=20;
+let bookmarks=[],bookmarkError='';
+function validBookmark(x){
+ return x&&typeof x.title==='string'&&x.title.length>0&&x.title.length<=1000&&typeof x.source==='string'&&x.source.length<=200&&
+ typeof x.id==='string'&&/^[a-f0-9]{24}$/.test(x.id)&&typeof x.url==='string'&&x.url.length<=3000&&Boolean(safeLink(x.url,'원문'))&&
+ Number.isFinite(Date.parse(x.publishedAt))&&Number.isFinite(Date.parse(x.savedAt));
+}
+try{const saved=JSON.parse(localStorage.getItem('joan-bookmarks-v1')||'[]');if(Array.isArray(saved))bookmarks=saved.filter(validBookmark).slice(0,100)}catch(e){bookmarkError='저장 기사에 접근하지 못했습니다.'}
+function filteredNews(){
+ const q=searchQuery.normalize('NFKC').toLocaleLowerCase('ko-KR').trim().split(/\s+/).filter(Boolean);
+ return (data?.searchIndex??[]).filter(x=>{
+  if(searchTopic!=='전체'&&x.topic!==searchTopic||searchRegion!=='전체'&&!x.regions.includes(searchRegion)||searchFresh&&x.status!=='ok')return false;
+  const hay=(x.title+' '+x.source+' '+x.topic+' '+x.regions.join(' ')).normalize('NFKC').toLocaleLowerCase('ko-KR');
+  return q.every(t=>hay.includes(t));
+ });
+}
+function updateSearch(){
+ const el=document.getElementById('search-results');
+ if(el)el.innerHTML=searchResults();
+}
+function setSearchQuery(v){searchQuery=String(v).slice(0,100);searchLimit=20;updateSearch()}
+function setSearchTopic(v){if(searchTopics.includes(v)){searchTopic=v;searchLimit=20;updateSearch()}}
+function setSearchRegion(v){if(searchRegions.includes(v)){searchRegion=v;searchLimit=20;updateSearch()}}
+function setSearchFresh(v){searchFresh=Boolean(v);searchLimit=20;updateSearch()}
+function moreSearch(){searchLimit+=20;updateSearch()}
+function toggleBookmark(id){
+ if(!/^[a-f0-9]{24}$/.test(id))return;
+ const exists=bookmarks.some(x=>x.id===id);
+ let next=bookmarks.filter(x=>x.id!==id);
+ if(!exists){
+  if(next.length>=100){bookmarkError='최대 100건까지 저장할 수 있습니다.';refreshBookmarks();return}
+  const x=(data?.searchIndex??[]).find(r=>r.id===id);
+  if(!x)return;
+  const saved={id:x.id,title:x.title,source:x.source,url:x.url,publishedAt:x.publishedAt,savedAt:new Date().toISOString()};
+  if(!validBookmark(saved))return;
+  next=[saved,...next];
+ }
+ try{localStorage.setItem('joan-bookmarks-v1',JSON.stringify(next));bookmarks=next;bookmarkError=''}catch(e){bookmarkError='기기 저장 공간 오류로 변경하지 못했습니다.'}
+ refreshBookmarks();
+}
+function refreshBookmarks(){
+ if(current==='뉴스')updateSearch();
+ else if(current==='보관함'){const el=document.getElementById('bookmark-panel');if(el)el.innerHTML=bookmarkSection()}
+}
+function searchResults(){
+ const rows=filteredNews();
+ return '<p class="status">검색 결과 '+rows.length+'건 · 최대 '+Math.min(searchLimit,rows.length)+'건 표시</p>'+
+ (bookmarkError?'<p class="up">'+esc(bookmarkError)+'</p>':'')+
+ (rows.length?rows.slice(0,searchLimit).map(x=>'<article class="news search-result"><span class="tag">'+esc(x.topic)+'</span> <span class="status">'+esc(x.regions.join(' · '))+'</span><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+newsAge(x)+'</p>'+
+ '<button class="refresh" aria-pressed="'+bookmarks.some(b=>b.id===x.id)+'" onclick="toggleBookmark(\''+x.id+'\')">'+(bookmarks.some(b=>b.id===x.id)?'저장 해제':'기사 저장')+'</button></article>').join(''):'<p>조건에 맞는 수집 기사 없음</p>')+
+ (rows.length>searchLimit?'<button class="refresh" onclick="moreSearch()">20건 더 보기</button>':'');
+}
+function searchSection(){
+ const opts=(values,selected)=>values.map(t=>'<option'+(t===selected?' selected':'')+'>'+esc(t)+'</option>').join('');
+ return '<section><h2>수집 뉴스 검색</h2><p class="status">최근 7일 보존 제목(출처당 최대 150건). 전체 인터넷 검색이 아니며, 국가 분류는 제목에 언급된 지역만 뜻합니다.</p>'+
+ '<div class="search-controls"><input type="search" aria-label="뉴스 검색어" placeholder="제목·출처·주제 검색" maxlength="100" value="'+esc(searchQuery)+'" oninput="setSearchQuery(this.value)">'+
+ '<select aria-label="주제 선택" onchange="setSearchTopic(this.value)">'+opts(searchTopics,searchTopic)+'</select>'+
+ '<select aria-label="언급 지역 선택" onchange="setSearchRegion(this.value)">'+opts(searchRegions,searchRegion)+'</select></div>'+
+ '<label><input type="checkbox" '+(searchFresh?'checked':'')+' onchange="setSearchFresh(this.checked)"> 정상 수집 최근 24시간만</label>'+
+ '<div id="search-results">'+searchResults()+'</div></section>';
+}
+function bookmarkSection(){
+ return '<section><h2>저장한 기사 · '+bookmarks.length+'/100</h2><p class="status">이 기기에 제목·출처·원문 링크만 저장합니다. 원문 보존이나 사실검증은 아닙니다.</p>'+
+ (bookmarkError?'<p class="up">'+esc(bookmarkError)+'</p>':'')+
+ (bookmarks.length?bookmarks.map(x=>'<article class="news"><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+'</p><button class="refresh" onclick="toggleBookmark(\''+x.id+'\')">저장 해제</button></article>').join(''):'<p>뉴스 검색 화면에서 기사를 저장하세요.</p>')+'</section>';
 }
 function newsAge(x){return x.status==='previous'?(x.cacheReason==='source_error'?' · 출처 장애 시 보존 기사':x.cacheReason==='older'?' · 24시간 초과 보관 기사':' · 이전 기사'):'';}
 function insightView(x,compact=false){
@@ -318,10 +390,11 @@ function render(){
  sectors.map(x=>'<article class="news"><b>'+esc(x.context.industry)+'</b><p>'+esc(x.context.industryContext)+'</p>'+safeLink(x.url,x.title)+'</article>').join('')+'</section>';
  }
  if(current==='보관함'){
+ html='<div id="bookmark-panel">'+bookmarkSection()+'</div>'+html;
  html+='<section><h2>최근 브리핑 기록</h2>'+(data?.briefingHistory??[]).map(b=>'<details><summary>'+esc(b.day)+'</summary>'+b.news.map(n=>'<p>'+safeLink(n.url,n.title)+'</p>').join('')+'</details>').join('')+'</section>';
  }
  if(current==='뉴스'){
- html+=storySection()+topicSection();
+ html+=searchSection()+storySection()+topicSection();
  html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
  }
  if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+newsAge(x)+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상 · 최근 24시간 수집 '+(h.count??0)+'건':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
@@ -348,6 +421,7 @@ function validSnapshot(d){
  if(!optionalObjects(d[key]))return false;
  }
  if(d.koreaIndicators&&!d.koreaIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
+ if(d.searchIndex!=null&&(!Array.isArray(d.searchIndex)||d.searchIndex.length>1200||d.searchIndex.some(x=>!x||typeof x.title!=='string'||typeof x.source!=='string'||typeof x.id!=='string'||!/^[a-f0-9]{24}$/.test(x.id)||!safeLink(x.url,'원문')||!Array.isArray(x.regions)||!x.regions.length||!x.regions.every(r=>searchRegions.includes(r))||!searchTopics.includes(x.topic)||!['ok','previous'].includes(x.status)||!Number.isFinite(Date.parse(x.publishedAt)))||new Set(d.searchIndex.map(x=>x.id)).size!==d.searchIndex.length))return false;
  if(d.news.some(n=>n.insight!=null&&(!Array.isArray(n.insight.observations)||n.insight.observations.length>3||!n.insight.observations.every(r=>r&&Number.isFinite(r.value)&&typeof r.period==='string'&&typeof r.url==='string'))))return false;
  if(d.macroIndicators&&!d.macroIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;
