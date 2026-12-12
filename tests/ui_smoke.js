@@ -73,3 +73,10 @@ assert.ok(go('macroCompare(macroSample)').includes('시장 예상치 미확보')
 assert.ok(go('macroCompare(macroSample)').includes('실업률 비교'));
 assert.ok(go('macroCompare(macroSample)').includes('2026-11'));
 console.log('Macro comparison and explicit missing consensus regression OK');
+
+ctx.koreaSample=[{name:"한국 성장률",value:1.2,period:"2025",previousPeriod:"2024",previousValue:2.1,delta:-.9,history:[{period:"2025",value:1.2}],status:"ok",url:"https://data.worldbank.org/",license:"CC BY 4.0"}];
+go('data={...data,koreaIndicators:koreaSample};changeTab("홈")');
+assert.ok(els.get('content').innerHTML.includes('한국 성장률'));
+assert.ok(els.get('content').innerHTML.includes('연간 자료입니다'));
+assert.ok(els.get('content').innerHTML.includes('국가통계포털 KOSIS'));
+console.log('Korea annual structure and source labeling regression OK');

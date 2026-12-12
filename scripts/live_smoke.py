@@ -5,6 +5,12 @@ from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 assert d["version"]=="1.0"
+assert len(d["koreaIndicators"])==3
+assert len({m["code"] for m in d["koreaIndicators"]})==3
+assert any(m["status"]=="ok" for m in d["koreaIndicators"]), "No live Korea annual indicators"
+for m in d["koreaIndicators"]:
+    assert m["frequency"]=="annual" and m["license"]=="CC BY 4.0"
+    print("KOREA",m["code"],m["status"],m["period"],m["value"],m["previousValue"],"history",len(m["history"]))
 assert len(d["macroIndicators"])==3
 assert len({x["code"] for x in d["macroIndicators"]})==3
 for m in d["macroIndicators"]:
