@@ -80,3 +80,20 @@ class TestCalendar(unittest.TestCase):
         new=c.combine_calendars(old,{"BLS":("error","Timeout")},later)
         self.assertEqual(new["economicCalendar"],[])
         self.assertEqual(new["calendarHealth"]["BLS"]["count"],0)
+
+    def test_bls_manual_contingency_and_expiry(self):
+        now=datetime(2026,12,13,12,tzinfo=c.KST)
+        d=c.combine_calendars({},{"BLS":("error","HTTPError")},now)
+        self.assertEqual(d["calendarHealth"]["BLS"]["status"],"error")
+        self.assertIsNone(d["calendarHealth"]["BLS"]["lastSuccess"])
+        self.assertTrue(any(x["scheduledAt"]=="2027-01-08T22:30:00+09:00" for x in d["economicCalendar"]))
+        self.assertTrue(all(x["status"]=="previous" and x["manualAsOf"]=="2026-12-13" for x in d["economicCalendar"]))
+        expired=c.combine_calendars(d,{"BLS":("error","HTTPError")},now+timedelta(days=7))
+        self.assertEqual(expired["economicCalendar"],[])
+    def test_live_replaces_manual(self):
+        now=datetime(2026,12,13,12,tzinfo=c.KST)
+        old=c.combine_calendars({},{"BLS":("error","HTTPError")},now)
+        new=c.combine_calendars(old,{"BLS":("ok",c.parse_bls(ics()))},now)
+        self.assertEqual(len(new["economicCalendar"]),1)
+        self.assertNotIn("manualAsOf",new["economicCalendar"][0])
+        self.assertEqual(new["calendarChanges"],[])
