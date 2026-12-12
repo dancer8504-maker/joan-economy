@@ -4,12 +4,16 @@ if __package__:
     from .briefing import select, glossary
     from .stories import story_engine, story_map, canonical, topic_watch
     from .companies import catalog, company_links
+    from .evidence import fetch_fomc, combine_evidence, classify
+    from .quality import validate, diagnostics
     from .calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from .trends import points, merge_history, trend_stats, same_series
 else:
     from briefing import select, glossary
     from stories import story_engine, story_map, canonical, topic_watch
     from companies import catalog, company_links
+    from evidence import fetch_fomc, combine_evidence, classify
+    from quality import validate, diagnostics
     from calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from trends import points, merge_history, trend_stats, same_series
 import io
@@ -65,8 +69,14 @@ def download(url):
     if urlsplit(url).scheme != "https":
         raise ValueError("HTTPS required")
     req = urllib.request.Request(url, headers={"User-Agent":"JOAN-Economy/0.2 (personal noncommercial reader)"})
-    with urllib.request.urlopen(req, timeout=15) as res:
-        raw = res.read(4_000_001)
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as res:
+                raw = res.read(4_000_001)
+            break
+        except (TimeoutError, OSError) as e:
+            if attempt or getattr(e,"code",None) in (400,401,403,404,429):
+                raise
     if len(raw) > 4_000_000:
         raise ValueError("response too large")
     return raw
@@ -416,7 +426,7 @@ def combine(previous, market_results, news_results, now):
         top.append(n)
         if len(top)==5:
             break
-    out.update({"version":"0.7","attentionCandidates":attention_candidates(all_news,now),"companyCatalog":catalog(),"companyLinks":company_links(top),"stories":stories,"topicWatch":topic_watch(all_news,now),"updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
+    out.update({"version":"1.0","attentionCandidates":attention_candidates(all_news,now),"companyCatalog":catalog(),"companyLinks":company_links(top),"stories":stories,"topicWatch":topic_watch(all_news,now),"updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
         "summary":f"시장지표 정상 {sum(m['status']=='ok' for m in markets)}/12 · 뉴스 출처 정상 {sum(h['status']=='ok' for h in health.values())}/{len(health)}. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
         "markets":markets,"news":top,"glossary":glossary(),"selectionMethod":"최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
         "internationalNews":other[:10],"newsBySource":cache,"newsHealth":health})
@@ -456,6 +466,11 @@ def main(path=Path("data/latest.json")):
     result=combine(previous,markets,news,now)
     calendar=run_jobs({s:(lambda s=s:fetch_calendar(s,now,download)) for s in CALENDAR_SOURCES})
     result.update(combine_calendars(previous,calendar,now))
+    evidence=run_jobs({'FOMC':lambda:fetch_fomc(now,download)})['FOMC']
+    result.update(combine_evidence(previous,evidence,now))
+    classify(result['news'],result['primaryEvidence'])
+    result['systemHealth']=diagnostics(result,previous,now)
+    validate(result,now)
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp")
     temp.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
