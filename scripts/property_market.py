@@ -1,0 +1,147 @@
+"""Optional MOLIT reported-sale aggregates. No individual property records or credentials published."""
+from datetime import date,datetime,timedelta
+from decimal import Decimal,InvalidOperation
+from statistics import median
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlencode
+from urllib.request import Request,build_opener,HTTPRedirectHandler
+import xml.etree.ElementTree as ET
+import re
+
+REGIONS={"31110":"울산 중구","31140":"울산 남구","31170":"울산 동구","31200":"울산 북구","31710":"울산 울주군"}
+TYPES={"apt":("아파트","RTMSDataSvcAptTrade","15126469"),"land":("토지","RTMSDataSvcLandTrade","15126466"),"industrial":("공장·창고 등","RTMSDataSvcInduTrade","15126470")}
+BASE="https://apis.data.go.kr/1613000/"
+PAGE_SIZE=1000
+MAX_PAGES=5
+MIN_SAMPLE=5
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):
+        return None
+def months(today):
+    # At least 30 days after the end of each comparison month; not a final count.
+    end=today.replace(day=1)-timedelta(days=1)
+    while (today-end).days<30:
+        end=end.replace(day=1)-timedelta(days=1)
+    prev=end.replace(day=1)-timedelta(days=1)
+    return [prev.strftime("%Y%m"),end.strftime("%Y%m")]
+def meta(code,kind,month):
+    label,_,ident=TYPES[kind]
+    return {"regionCode":code,"region":REGIONS[code],"kind":kind,"label":label,"month":month,
+            "source":"국토교통부 실거래 신고자료","url":"https://www.data.go.kr/data/"+ident+"/openapi.do"}
+def keys(today):
+    return [(code,kind,month) for code in REGIONS for kind in TYPES for month in months(today)]
+def fetch_page(key,code,kind,month,page):
+    svc=TYPES[kind][1]
+    url=BASE+svc+"/get"+svc+"?"+urlencode({"serviceKey":key,"LAWD_CD":code,"DEAL_YMD":month,"pageNo":page,"numOfRows":PAGE_SIZE})
+    # Never follow a redirect carrying credentials; do not emit the request URL or response.
+    with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"JOAN-Economy/1.8.2.4","Accept":"application/xml"}),timeout=8) as r:
+        raw=r.read(4_000_001)
+    if len(raw)>4_000_000:raise ValueError("oversize")
+    return raw
+def parse_page(raw,page):
+    upper=raw.upper().replace(b"\x00",b"")
+    if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:raise ValueError("unsafe XML")
+    root=ET.fromstring(raw)
+    if root.tag!="response" or root.findtext("./header/resultCode","").strip() not in ("00","000"):raise ValueError("API result")
+    body=root.find("body")
+    if body is None:raise ValueError("missing body")
+    total=int(body.findtext("totalCount","-1"))
+    actual=int(body.findtext("pageNo","-1"))
+    size=int(body.findtext("numOfRows","-1"))
+    items=body.findall("./items/item")
+    if not 0<=total<=PAGE_SIZE*MAX_PAGES or actual!=page or size!=PAGE_SIZE or len(items)!=min(PAGE_SIZE,max(0,total-(page-1)*PAGE_SIZE)):
+        raise ValueError("pagination mismatch")
+    return total,items
+def value(item,tag):
+    return item.findtext(tag,"").strip()
+def positive(text):
+    if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?",text):return None
+    try:
+        v=Decimal(text.replace(",",""))
+        return v if 0<v<=Decimal("1e12") else None
+    except InvalidOperation:return None
+def aggregate(items,code,kind,month):
+    count=cancelled=invalid_price=0
+    prices=[]
+    for item in items:
+        y,m,d=(int(value(item,k)) for k in ("dealYear","dealMonth","dealDay"))
+        day=date(y,m,d)
+        if day.strftime("%Y%m")!=month or value(item,"sggCd")!=code:raise ValueError("wrong region/month")
+        if value(item,"cdealType") or value(item,"cdealDay"):
+            cancelled+=1
+            continue
+        count+=1
+        if kind=="apt":
+            amount=positive(value(item,"dealAmount"))
+            area=positive(value(item,"excluUseAr"))
+            if amount is None or area is None:
+                invalid_price+=1
+            else:prices.append(amount/area)
+    return {"reportedCount":count,"cancelledCount":cancelled,"sampleCount":len(prices),"invalidPriceCount":invalid_price,
+            "medianManwonM2":round(float(median(prices)),2) if kind=="apt" and len(prices)>=MIN_SAMPLE and invalid_price==0 else None}
+def query(key,code,kind,month,fetch=fetch_page):
+    total,items=parse_page(fetch(key,code,kind,month,1),1)
+    # Repeated whole pages indicate an unstable or ignored pagination parameter.
+    signatures={tuple(ET.tostring(x) for x in items)}
+    for page in range(2,(total+PAGE_SIZE-1)//PAGE_SIZE+1):
+        n,part=parse_page(fetch(key,code,kind,month,page),page)
+        sig=tuple(ET.tostring(x) for x in part)
+        if n!=total or sig in signatures:raise ValueError("unstable pagination")
+        signatures.add(sig);items+=part
+    if len(items)!=total:raise ValueError("incomplete response")
+    return aggregate(items,code,kind,month)
+def valid_row(row,now):
+    try:
+        code,kind,month=(row[k] for k in ("regionCode","kind","month"))
+        if any(row[k]!=v for k,v in meta(code,kind,month).items()):return False
+        if (code,kind,month) not in keys(now.date()):return False
+        status=row["status"]
+        cols=("reportedCount","cancelledCount","sampleCount","invalidPriceCount")
+        v=row["medianManwonM2"]
+        if status in ("unconfigured","error"):
+            return all(row[k] is None for k in cols) and v is None and row["observedAt"] is None
+        if status not in ("ok","previous"):return False
+        stamp=datetime.fromisoformat(row["observedAt"])
+        if stamp.tzinfo is None or stamp>now:return False
+        if not all(type(row[k]) is int and 0<=row[k]<=PAGE_SIZE*MAX_PAGES for k in cols):return False
+        count,cancel,sample,invalid=(row[k] for k in cols)
+        if count+cancel>PAGE_SIZE*MAX_PAGES:return False
+        if kind=="apt":
+            if sample+invalid!=count:return False
+            if sample>=MIN_SAMPLE and invalid==0:
+                return type(v) in (float,int) and 0<v<=1e12
+            return v is None
+        return sample==invalid==0 and v is None
+    except (KeyError,TypeError,ValueError,OverflowError):return False
+def validate(snapshot,now):
+    rows=snapshot["rows"]
+    if snapshot.get("version")!=1 or snapshot.get("scope")!="울산 5개 구·군 시범" or not isinstance(rows,list):
+        raise ValueError("property schema")
+    if [(r.get("regionCode"),r.get("kind"),r.get("month")) for r in rows]!=keys(now.date()) or not all(valid_row(r,now) for r in rows):
+        raise ValueError("property rows")
+    if snapshot.get("attemptDay")!=now.date().isoformat() and snapshot.get("attemptDay") is not None:
+        raise ValueError("property attempt day")
+def collect(previous,now,key,fetch=fetch_page):
+    wanted=keys(now.date())
+    prior=previous.get("propertyMarket",{})
+    if not isinstance(prior,dict):prior={}
+    old={(r.get("regionCode"),r.get("kind"),r.get("month")):r for r in prior.get("rows",[]) if isinstance(r,dict) and valid_row(r,now)}
+    def blank(k,status):
+        return dict(meta(*k),status=status,observedAt=None,reportedCount=None,cancelledCount=None,sampleCount=None,invalidPriceCount=None,medianManwonM2=None)
+    day=now.date().isoformat()
+    if not key:
+        rows=[blank(k,"unconfigured") for k in wanted];attempt=None
+    elif prior.get("attemptDay")==day and set(old)==set(wanted) and all(r["status"]!="unconfigured" for r in old.values()):
+        rows=[old[k] for k in wanted];attempt=day
+    else:
+        def one(k):
+            try:
+                return dict(meta(*k),status="ok",observedAt=now.isoformat(),**query(key,*k,fetch=fetch))
+            except Exception:
+                prev=old.get(k)
+                return dict(prev,status="previous") if prev and prev["status"] in ("ok","previous") else blank(k,"error")
+        with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(one,wanted))
+        attempt=day
+    out={"version":1,"scope":"울산 5개 구·군 시범","attemptDay":attempt,"rows":rows}
+    validate(out,now)
+    return out

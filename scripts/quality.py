@@ -6,10 +6,12 @@ if __package__:
     from .insight import validate_insights
     from .search_index import validate_index
     from .learning import validate_learning
+    from .property_market import validate as validate_property
 else:
     from insight import validate_insights
     from search_index import validate_index
     from learning import validate_learning
+    from property_market import validate as validate_property
 
 def need(condition,message):
     if not condition: raise ValueError(message)
@@ -37,6 +39,7 @@ def validate(d,now):
     validate_insights(d)
     validate_index(d,now)
     validate_learning(d)
+    if 'propertyMarket' in d:validate_property(d['propertyMarket'],now)
     news=d["news"]
     need(len(news)<=5 and len({n["url"] for n in news})==len(news),"duplicate news")
     for n in news:

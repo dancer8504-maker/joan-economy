@@ -195,3 +195,7 @@ assert.throws(()=>go('estateCalc({...estateFixture,annual:""})'));
 go('chooseInvestment("종목 탐색")');assert.ok(els.get('content').innerHTML.includes('실제 데이터 미입력'));
 go('chooseInvestment("부동산")');assert.ok(els.get('content').innerHTML.includes('토지이음'));
 console.log('Investment: local universe screening, missing/stale/duplicate handling, cost and rate stress regression OK');
+
+go('chooseInvestment("부동산")');assert.ok(els.get('content').innerHTML.includes('지역별 실거래 동향'));
+assert.ok(go('propertyDashboard()').includes('울산 5개 구·군 시범'));
+console.log('Property dashboard: explicitly limited scope and no fabricated observation OK');

@@ -1,0 +1,45 @@
+import unittest
+from datetime import datetime,date,timedelta,timezone
+from scripts.property_market import months,collect,query,validate
+NOW=datetime(2026,12,12,12,tzinfo=timezone(timedelta(hours=9)))
+def xml(code,month,kind="apt",n=6,cancel=False):
+    rows=[]
+    for i in range(n):
+        rows.append(f"<item><sggCd>{code}</sggCd><dealYear>{month[:4]}</dealYear><dealMonth>{month[4:]}</dealMonth><dealDay>{i+1}</dealDay><dealAmount>40,000</dealAmount><excluUseAr>80</excluUseAr><cdealType>{'O' if cancel and i==0 else ''}</cdealType></item>")
+    return f"<response><header><resultCode>000</resultCode></header><body><pageNo>1</pageNo><numOfRows>1000</numOfRows><totalCount>{n}</totalCount><items>{''.join(rows)}</items></body></response>".encode()
+class Property(unittest.TestCase):
+    def test_months(self):
+        self.assertEqual(months(NOW.date()),["202609","202610"])
+        self.assertEqual(months(date(2027,1,1)),["202610","202611"])
+    def test_no_key(self):
+        d=collect({},NOW,"",lambda *a:self.fail("network"))
+        self.assertEqual(len(d["rows"]),30)
+        self.assertTrue(all(r["status"]=="unconfigured" and r["reportedCount"] is None for r in d["rows"]))
+    def test_sample(self):
+        r=query("key","31200","apt","202610",lambda k,c,t,m,p:xml(c,m,cancel=True))
+        self.assertEqual(r["reportedCount"],5)
+        self.assertEqual(r["cancelledCount"],1)
+        self.assertEqual(r["medianManwonM2"],500)
+    def test_small_sample(self):
+        self.assertIsNone(query("key","31200","apt","202610",lambda k,c,t,m,p:xml(c,m,n=4))["medianManwonM2"])
+    def test_land_counts_only(self):
+        self.assertIsNone(query("key","31200","land","202610",lambda k,c,t,m,p:xml(c,m))["medianManwonM2"])
+    def test_incomplete_or_wrong_region(self):
+        for raw in (xml("31200","202610").replace(b"<totalCount>6",b"<totalCount>7"),xml("31110","202610")):
+            with self.assertRaises(ValueError):query("key","31200","apt","202610",lambda *a:raw)
+    def test_empty(self):
+        r=query("key","31200","apt","202610",lambda k,c,t,m,p:xml(c,m,n=0))
+        self.assertEqual(r["reportedCount"],0)
+        self.assertIsNone(r["medianManwonM2"])
+    def test_cache_and_previous(self):
+        a=collect({},NOW,"key",lambda k,c,t,m,p:xml(c,m))
+        self.assertTrue(all(r["status"]=="ok" for r in a["rows"]))
+        self.assertEqual(a,collect({"propertyMarket":a},NOW+timedelta(hours=1),"key",lambda *a:self.fail("cache")))
+        def fail(*a):raise OSError("secret URL not published")
+        b=collect({"propertyMarket":a},NOW+timedelta(days=1),"key",fail)
+        self.assertTrue(all(r["status"]=="previous" for r in b["rows"]))
+        self.assertNotIn("secret",str(b))
+    def test_validation(self):
+        a=collect({},NOW,"")
+        a["rows"][0]["reportedCount"]=0
+        with self.assertRaises(ValueError):validate(a,NOW)
