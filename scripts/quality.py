@@ -54,10 +54,20 @@ def validate(d,now):
         if m.get("revision"):
             r=m["revision"]
             need(any(x["period"]==r["period"] and x["value"]==r["after"] for x in history),"macro revision mismatch")
+    for m in d.get("koreaIndicators",[]):
+        need(safe(m["url"]) and m["license"]=="CC BY 4.0" and m["frequency"]=="annual","annual source")
+        h=m["history"];periods=[r["period"] for r in h]
+        need(len(h)<=10 and periods==sorted(set(periods)),"annual history")
+        need(all(x.isdigit() and len(x)==4 and int(x)<now.year for x in periods),"annual period")
+        need(all(type(r["value"]) in (int,float) and math.isfinite(r["value"]) for r in h),"annual value")
+        if m["value"] is not None:
+            need(bool(h) and h[-1]["period"]==m["period"] and h[-1]["value"]==m["value"],"annual mismatch")
+        if m["delta"] is not None:
+            need(m["previousPeriod"]==str(int(m["period"])-1) and m["previousValue"] is not None and math.isclose(m["delta"],m["value"]-m["previousValue"],abs_tol=1e-9),"annual delta")
 def diagnostics(d,previous,now):
     old=previous.get("systemHealth",{}).get("sources",{})
     current={}
-    for prefix,key in (("뉴스","newsHealth"),("일정","calendarHealth"),("공식 월간통계","macroHealth")):
+    for prefix,key in (("뉴스","newsHealth"),("일정","calendarHealth"),("공식 월간통계","macroHealth"),("한국 연간통계","koreaHealth")):
         for name,v in d.get(key,{}).items(): current[prefix+" · "+name]=v["status"]
     for m in d["markets"]: current["시장 · "+m["name"]]=m["status"]
     current["공식 원문 · FOMC"]=d["evidenceHealth"]["status"]

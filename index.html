@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #17
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.3</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.4</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -226,6 +226,17 @@ function macroCompare(x){
  (x.revision?'<p class="status">같은 기준 월 저장값 변경: '+esc(x.revision.period)+' '+fmt(x.revision.before)+' → '+fmt(x.revision.after)+' '+esc(x.unit)+' (정정 공지 여부 미확인)</p>':'')+
  (hist.length?'<details><summary>최근 최대 12개월 공식 관측값</summary><div class="history-values"><table>'+hist.slice().reverse().map(r=>'<tr><td>'+esc(r.period)+'</td><td>'+fmt(r.value)+' '+esc(x.unit)+'</td></tr>').join('')+'</table></div></details>':'');
 }
+function koreaSection(){
+ const rows=data?.koreaIndicators??[];
+ const val=v=>v==null?'미확보':fmt(v)+'%';
+ return '<section><h2>한국 경제 구조 · 연간 통계</h2><p class="status">연간 자료입니다. 현재 월간 경기나 실시간 수치가 아닙니다. 출처별 기준 연도가 다를 수 있습니다.</p>'+
+ (rows.length?rows.map(x=>'<article class="news"><b>'+esc(x.name)+'</b><p><strong>'+val(x.value)+'</strong> · '+esc(x.period??'미확보')+'년</p>'+
+ '<p class="status">'+esc(x.kind)+' · '+esc(({ok:'수집 정상',delayed:'기준 연도 지연',previous:'수집 실패 · 이전 자료',unavailable:'미수집'})[x.status]??'미확인')+'</p>'+
+ '<p>이전 연도 '+esc(x.previousPeriod??'미확보')+' · '+val(x.previousValue)+' · 차이 '+(x.delta==null?'비교 불가':(x.delta>0?'+':'')+fmt(x.delta)+'%p')+'</p><p>'+esc(x.meaning)+'</p>'+
+ '<p class="status">'+esc(x.source)+' · '+esc(x.provider)+' · '+esc(x.license)+' · 조회 '+esc(x.accessedOn??'미확인')+'</p>'+safeLink(x.url,'WDI 공식 지표 및 이용조건')+
+ ((x.history??[]).length?'<details><summary>최근 최대 10년 연간 관측값</summary><div class="history-values"><table>'+x.history.slice().reverse().map(r=>'<tr><td>'+esc(r.period)+'</td><td>'+val(r.value)+'</td></tr>').join('')+'</table></div></details>':'')+'</article>').join(''):'<p>한국 연간 통계 수신 대기</p>')+
+ '<details><summary>한국 최신 월간 통계 직접 확인</summary><p>자동 수집 미연결 · 공식 사이트에서 최신 월간 자료를 확인할 수 있습니다.</p><p>'+safeLink('https://ecos.bok.or.kr/','한국은행 ECOS')+'</p><p>'+safeLink('https://kosis.kr/','국가통계포털 KOSIS')+'</p><p>'+safeLink('https://www.index.go.kr/','e-나라지표')+'</p></details></section>';
+}
 function macroSection(){
  const rows=data?.macroIndicators??[];
  return '<section><h2>미국 물가·고용 공식 통계</h2><p class="status">BLS 월간 시계열 · 실제 발표일과 예상값 아님 · 기준 월과 산식에 주의 · 이전 수치는 수정될 수 있습니다.</p>'+
@@ -267,7 +278,7 @@ function render(){
  <strong>${fmt(m?.value)} ${esc(m?.unit??'')}</strong>
  <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small><p class="status">${esc(m?.kind??'관측 유형 미확인')}</p>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
  }).join('')+'</div></section>';
- html+=macroSection()+primarySection()+systemSection();
+ html+=koreaSection()+macroSection()+primarySection()+systemSection();
 
  }else{
  const config={
@@ -289,7 +300,7 @@ function render(){
  html+='</section>';
  if(current==='일정')html=calendarSection()+macroSection();
  if(current==='국내주식'){
- html+=companySection();
+ html+=koreaSection()+companySection();
  const sectors=(data?.news??[]).filter(x=>x.context?.industry);
  html+='<section><h2>뉴스로 보는 국내 관련 산업</h2><p class="status">일반적인 영향 경로이며 종목 추천이나 주가 전망이 아닙니다.</p>'+
  sectors.map(x=>'<article class="news"><b>'+esc(x.context.industry)+'</b><p>'+esc(x.context.industryContext)+'</p>'+safeLink(x.url,x.title)+'</article>').join('')+'</section>';
@@ -321,9 +332,10 @@ function validSnapshot(d){
  (m.history??[]).some(x=>!finiteDate(x.date)||!Number.isFinite(x.value))))return false;
  if(new Set(d.markets.map(m=>m.name)).size!==d.markets.length)return false;
  if(typeof d.version==='string'&&d.version.startsWith('1.')&&d.markets.length!==12)return false;
- for(const key of ['macroIndicators','primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
+ for(const key of ['koreaIndicators','macroIndicators','primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
  if(!optionalObjects(d[key]))return false;
  }
+ if(d.koreaIndicators&&!d.koreaIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.macroIndicators&&!d.macroIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;
  if(d.companyCatalog&&!d.companyCatalog.every(c=>typeof c.code==='string'&&/^\d{6}$/.test(c.code)))return false;

@@ -7,6 +7,7 @@ if __package__:
     from .evidence import fetch_fomc, combine_evidence, classify
     from .quality import validate, diagnostics
     from .macro import SERIES as MACRO_SERIES, fetch as fetch_macro, combine_macro
+    from .korea_macro import SERIES as KOREA_SERIES, fetch as fetch_korea, combine as combine_korea
     from .calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from .trends import points, merge_history, trend_stats, same_series
 else:
@@ -16,6 +17,7 @@ else:
     from evidence import fetch_fomc, combine_evidence, classify
     from quality import validate, diagnostics
     from macro import SERIES as MACRO_SERIES, fetch as fetch_macro, combine_macro
+    from korea_macro import SERIES as KOREA_SERIES, fetch as fetch_korea, combine as combine_korea
     from calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from trends import points, merge_history, trend_stats, same_series
 import io
@@ -479,6 +481,11 @@ def main(path=Path("data/latest.json")):
     classify(result['news'],result['primaryEvidence'])
     macro=run_jobs({c:(lambda c=c:fetch_macro(c,now,download)) for c in MACRO_SERIES})
     result.update(combine_macro(previous,macro,now))
+    korea_results={}
+    for code in KOREA_SERIES:
+        # Serialize requests to the same public API to reduce contention.
+        korea_results.update(run_jobs({code:lambda c=code:fetch_korea(c,now,download)}))
+    result.update(combine_korea(previous,korea_results,now))
     result['systemHealth']=diagnostics(result,previous,now)
     validate(result,now)
     path.parent.mkdir(parents=True,exist_ok=True)
