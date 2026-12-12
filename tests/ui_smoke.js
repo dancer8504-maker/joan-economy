@@ -176,3 +176,22 @@ go('chooseNews("검색")');assert.ok(els.get('content').innerHTML.includes('수�
 go('chooseStudy("용어·퀴즈")');assert.ok(els.get('content').innerHTML.includes('learn-section'));
 go('changeTab("더보기")');assert.ok(els.get('content').innerHTML.includes('보관함'));
 console.log('Compact home, five primary destinations, market drill-down and independent learning OK');
+
+ctx.investFixture=''+go('INVEST_HEADER.join("\\t")')+'\n'+[
+ ['123456','가상 A','코스닥','제조','정상','2026-12-11','2026-09-30','2026-11-14',120,100,12,8,10,8,50,100,100,'https://example.org/a'],
+ ['234567','가상 B','코스피','제조','정상','2026-12-11','2026-09-30','2026-11-14',100,100,2,2,-1,-1,200,100,100,'https://example.org/b'],
+ ['345678','가상 C','코스닥','제조','미확인','2026-12-11','2026-09-30','2026-11-14',120,100,12,8,10,8,50,100,100,'https://example.org/c']
+].map(x=>x.join('\t')).join('\n');
+const ir=JSON.parse(go('JSON.stringify(stockScreen(parseStockInput(investFixture,"2026-12-12")))'));
+assert.equal(ir.total,3);assert.equal(ir.eligible,2);assert.equal(ir.candidates.length,1);assert.equal(ir.candidates[0].passed,6);assert.equal(ir.excluded.length,1);
+assert.throws(()=>go('parseStockInput(investFixture+"\\n"+investFixture.split("\\n")[1],"2026-12-12")'),/중복/);
+assert.equal(go('stockScreen(parseStockInput(investFixture,"2027-01-01")).eligible'),0);
+ctx.missingFixture=ctx.investFixture.replace('\t120\t100\t12\t','\t\t100\t12\t');
+assert.equal(go('stockScreen(parseStockInput(missingFixture,"2026-12-12")).eligible'),1);
+ctx.estateFixture={price:"20000",area:"100",loan:"10000",rate:"4",rent:"100",cost:"1000",annual:"200",vacancy:"10"};
+const er=JSON.parse(go('JSON.stringify(estateCalc(estateFixture))'));
+assert.equal(er.equity,11000);assert.equal(er.cash,480);assert.equal(er.stress,280);
+assert.throws(()=>go('estateCalc({...estateFixture,annual:""})'));
+go('chooseInvestment("종목 탐색")');assert.ok(els.get('content').innerHTML.includes('실제 데이터 미입력'));
+go('chooseInvestment("부동산")');assert.ok(els.get('content').innerHTML.includes('토지이음'));
+console.log('Investment: local universe screening, missing/stale/duplicate handling, cost and rate stress regression OK');
