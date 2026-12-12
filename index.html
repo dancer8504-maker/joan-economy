@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #17
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.2</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.3</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -216,12 +216,22 @@ function legacyAttentionSection(){
  return '<section><h2>긴급 확인 후보</h2><p class="status">최근 4시간 수집된 제목의 긴급 표현입니다. 사실 확인·푸시 알림이 아닙니다. 서버는 4시간 간격으로 갱신됩니다.</p>'+
  (rows.length?rows.map(x=>'<article class="news"><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+' · '+esc(x.method)+'</p></article>').join(''):'<p>감지된 표현 없음 · 긴급뉴스가 없다는 보장은 아님</p>')+'</section>';
 }
+function macroCompare(x){
+ const val=v=>v==null?'미확보':fmt(v)+' '+esc(x.unit);
+ const delta=x.delta==null?'비교 불가':(x.delta>0?'+':'')+fmt(x.delta)+' '+esc(x.deltaUnit);
+ const hist=Array.isArray(x.history)?x.history:[];
+ return '<div class="periods"><span class="tag">실제 '+val(x.value)+'</span><span class="tag">이전 '+val(x.previousValue)+'</span><span class="tag">시장 예상치 미확보</span></div>'+
+ '<p><b>이전 월 대비 '+delta+'</b></p><p>'+esc(x.interpretation??'비교 설명 수신 대기')+'</p>'+
+ '<p class="status">예상치 대비 차이는 계산하지 않습니다. 시장 방향·금리 결정 예측 아님.</p>'+
+ (x.revision?'<p class="status">같은 기준 월 저장값 변경: '+esc(x.revision.period)+' '+fmt(x.revision.before)+' → '+fmt(x.revision.after)+' '+esc(x.unit)+' (정정 공지 여부 미확인)</p>':'')+
+ (hist.length?'<details><summary>최근 최대 12개월 공식 관측값</summary><div class="history-values"><table>'+hist.slice().reverse().map(r=>'<tr><td>'+esc(r.period)+'</td><td>'+fmt(r.value)+' '+esc(x.unit)+'</td></tr>').join('')+'</table></div></details>':'');
+}
 function macroSection(){
  const rows=data?.macroIndicators??[];
  return '<section><h2>미국 물가·고용 공식 통계</h2><p class="status">BLS 월간 시계열 · 실제 발표일과 예상값 아님 · 기준 월과 산식에 주의 · 이전 수치는 수정될 수 있습니다.</p>'+
  (rows.length?rows.map(x=>'<article class="news"><b>'+esc(x.name)+'</b><p><strong>'+fmt(x.value)+' '+esc(x.unit)+'</strong> · '+esc(x.period??'기준 월 미확인')+'</p>'+
  '<p class="status">'+esc(x.kind)+' · '+esc(({ok:'수집 정상',delayed:'기준 월 지연',previous:'수집 실패 · 이전 자료',unavailable:'미수집'})[x.status]??'미확인')+(x.preliminary?' · 잠정값 포함':'')+'</p>'+
- '<p>이전 월 '+esc(x.previousPeriod??'미확인')+' · '+fmt(x.previousValue)+' '+esc(x.unit)+'</p><p>'+esc(x.meaning)+'</p>'+safeLink(x.url,'BLS 공식 통계')+'</article>').join(''):'<p>공식 월간 통계 수신 대기</p>')+'</section>';
+ '<p>이전 월 '+esc(x.previousPeriod??'미확인')+'</p>'+macroCompare(x)+'<p>'+esc(x.meaning)+'</p>'+safeLink(x.url,'BLS 공식 통계')+'</article>').join(''):'<p>공식 월간 통계 수신 대기</p>')+'</section>';
 }
 function primarySection(){
  const rows=data?.primaryEvidence??[];
@@ -277,7 +287,7 @@ function render(){
  <p>${esc(x.description)}</p>${safeLink(x.url,'원문 보기')} ${x.status==='previous'?' · 이전 기사':''}${x.verification?'<p class="status">'+esc(x.verification)+'</p>':''}${(x.related??[]).map(y=>'<p class="status">'+esc(y.source)+' · '+safeLink(y.url,y.title)+'</p>').join('')}</article>`
  ).join(''):'<p>검증된 데이터 수신 대기</p>';
  html+='</section>';
- if(current==='일정')html=calendarSection();
+ if(current==='일정')html=calendarSection()+macroSection();
  if(current==='국내주식'){
  html+=companySection();
  const sectors=(data?.news??[]).filter(x=>x.context?.industry);
@@ -314,6 +324,7 @@ function validSnapshot(d){
  for(const key of ['macroIndicators','primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
  if(!optionalObjects(d[key]))return false;
  }
+ if(d.macroIndicators&&!d.macroIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;
  if(d.companyCatalog&&!d.companyCatalog.every(c=>typeof c.code==='string'&&/^\d{6}$/.test(c.code)))return false;
  if(d.topicWatch&&!d.topicWatch.every(g=>objects(g.articles)))return false;

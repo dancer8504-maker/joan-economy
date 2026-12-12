@@ -42,6 +42,18 @@ def validate(d,now):
             need(m["period"]<now.strftime("%Y-%m"),"future macro month")
         if m["previousValue"] is not None:
             need(type(m["previousValue"]) in (int,float) and math.isfinite(m["previousValue"]),"macro previous")
+        need(m.get("expectedValue") is None,"unverified expectation")
+        history=m.get("history",[])
+        periods=[r["period"] for r in history]
+        need(len(periods)<=12 and periods==sorted(set(periods)),"macro history")
+        need(all(r["period"]<now.strftime("%Y-%m") and type(r["value"]) in (int,float) and math.isfinite(r["value"]) for r in history),"macro history values")
+        if history:
+            need(history[-1]["period"]==m["period"] and history[-1]["value"]==m["value"],"macro history mismatch")
+        if m.get("delta") is not None:
+            need(m["value"] is not None and m["previousValue"] is not None and math.isclose(m["delta"],m["value"]-m["previousValue"],abs_tol=1e-9),"macro delta")
+        if m.get("revision"):
+            r=m["revision"]
+            need(any(x["period"]==r["period"] and x["value"]==r["after"] for x in history),"macro revision mismatch")
 def diagnostics(d,previous,now):
     old=previous.get("systemHealth",{}).get("sources",{})
     current={}

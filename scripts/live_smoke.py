@@ -8,7 +8,9 @@ assert d["version"]=="1.0"
 assert len(d["macroIndicators"])==3
 assert len({x["code"] for x in d["macroIndicators"]})==3
 for m in d["macroIndicators"]:
-    print("MACRO",m["code"],m["status"],m["period"],m["value"],m["previousValue"])
+    assert m["expectedValue"] is None
+    assert len(m.get("history",[]))<=12
+    print("MACRO",m["code"],m["status"],m["period"],m["value"],m["previousValue"],"delta",m["delta"],"history",len(m.get("history",[])))
 assert any(x["status"]=="ok" for x in d["macroIndicators"]), "No live official monthly observations"
 assert d["evidenceHealth"]["status"]=="ok", "Primary source extraction failed"
 assert d["primaryEvidence"], "No official FOMC statement"
