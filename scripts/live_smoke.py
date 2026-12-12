@@ -10,7 +10,7 @@ assert len({m["code"] for m in d["koreaIndicators"]})==3
 assert any(m["status"]=="ok" for m in d["koreaIndicators"]), "No live Korea annual indicators"
 for m in d["koreaIndicators"]:
     assert m["frequency"]=="annual" and m["license"]=="CC BY 4.0"
-    print("KOREA",m["code"],m["status"],m["period"],m["value"],m["previousValue"],"history",len(m["history"]))
+    print("KOREA",m["code"],m["status"],m["period"],m["value"],m["previousValue"],"history",len(m["history"]),d["koreaHealth"][m["code"]]["error"])
 assert len(d["macroIndicators"])==3
 assert len({x["code"] for x in d["macroIndicators"]})==3
 for m in d["macroIndicators"]:
@@ -54,6 +54,7 @@ for g in d["topicWatch"]:
 print("TOPIC_WATCH",len(d["topicWatch"]),"articles",sum(g["articleCount"] for g in d["topicWatch"]))
 assert len(d["markets"])==12
 assert len({m["name"] for m in d["markets"]})==12
+assert all(m["status"]=="unconfigured" for m in d["markets"] if m["name"] in ("코스피","코스닥")), "Unlicensed Korean market adapter regression"
 for m in d["markets"]:
     rows=m.get("history",[])
     assert len(rows)<=90
