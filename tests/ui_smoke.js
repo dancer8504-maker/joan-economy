@@ -253,3 +253,6 @@ go('data={...data,dartRisk:null}');
 assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'unverified');
 assert.equal(go('dartFiltered(dartFixture).length'),0);
 go('filterDart("quality","all")');
+
+go('data={...data,dartCashflow:null,dartRisk:{...riskFixture,events:[{code:dartFixture.rows[0].code,receipt:kstToday().replaceAll("-","")+"000001",filed:kstToday(),title:"유상증자",flags:["자금조달·희석 확인"],note:""}]}}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'reviewRisk');
