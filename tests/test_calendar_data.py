@@ -52,8 +52,27 @@ class TestCalendar(unittest.TestCase):
     def test_bls_fallback(self):
         def get(url):
             if url==c.BLS: raise OSError("unavailable")
+            if "/2026/12_" in url:
+                return b"<table><tr><td>Tuesday, December 15, 2026</td><td>08:30 AM</td><td>Producer Price Index December release</td></tr></table>"
+            if "/2027/01_" in url:
+                return b"<table><tr><td>Friday, January 8, 2027</td><td>08:30 AM</td><td>Employment Situation January release</td></tr></table>"
+            raise AssertionError(url)
+        self.assertEqual(len(c.fetch_calendar("BLS",NOW,get)),2)
+
+    def test_bls_fallback_partial_fails(self):
+        def get(url):
+            if "/2026/12_" in url:
+                return b"<table><tr><td>Tuesday, December 15, 2026</td><td>08:30 AM</td><td>Producer Price Index</td></tr></table>"
+            raise OSError("unavailable")
+        with self.assertRaises(OSError):
+            c.fetch_calendar("BLS",NOW,get)
+
+    def test_bls_fallback_wrong_month_fails(self):
+        def get(url):
+            if url==c.BLS: raise OSError("unavailable")
             return b"<table><tr><td>Tuesday, December 15, 2026</td><td>08:30 AM</td><td>Producer Price Index</td></tr></table>"
-        self.assertEqual(len(c.fetch_calendar("BLS",NOW,get)),1)
+        with self.assertRaises(ValueError):
+            c.fetch_calendar("BLS",NOW,get)
 
     def test_outage_expired_rows_removed(self):
         old=c.combine_calendars({},{"BLS":("ok",c.parse_bls(ics()))},NOW)
