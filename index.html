@@ -743,23 +743,25 @@ function investmentResults(){
  (d.candidates.length>investmentLimit?'<button class="refresh" onclick="moreInvestment()">20개 더 보기</button>':'')+
  '<details><summary>제외 종목 '+d.excluded.length+'개 · 미충족 '+d.others+'개</summary>'+d.excluded.slice(0,50).map(r=>'<p>'+esc(r.name)+' · '+esc(r.excluded.join(' / '))+'</p>').join('')+(d.excluded.length>50?'<p>제외 사유 처음 50건만 표시</p>':'')+'</details>';
 }
-let dartQuery='',dartMarket='전체',dartSort='growth',dartLimit=10;
-const dartSorts={growth:'매출 증가율 높은 순',margin:'영업이익률 높은 순',opGrowth:'영업이익 증가율 높은 순',leverage:'부채비율 낮은 순',code:'종목코드 순'};
+let dartQuery='',dartMarket='전체',dartSort='growth',dartLimit=10,dartQuality='all';
+const dartSorts={growth:'매출 증가율 높은 순',margin:'영업이익률 높은 순',opGrowth:'영업이익 증가율 높은 순',leverage:'부채비율 낮은 순',netEquity:'순이익/기말자본 높은 순',code:'종목코드 순'};
+function dartRatios(r){return {netEquity:r.equity>0?100*r.net/r.equity:null,netMargin:r.sales>0?100*r.net/r.sales:null,opMarginChange:r.sales>0&&r.priorSales>0?100*(r.op/r.sales-r.priorOp/r.priorSales):null};}
+function dartQualityMatch(r){const x=dartRatios(r);return dartQuality==='all'||(dartQuality==='improving'&&x.opMarginChange!==null&&x.opMarginChange>0)||(dartQuality==='lowDebt'&&r.leverage<=50)||(dartQuality==='both'&&x.opMarginChange!==null&&x.opMarginChange>0&&r.leverage<=50);}
 function dartCurrent(d){
  return d?.status==='ok'&&Array.isArray(d.rows)&&Number.isFinite(exactDay(d.attemptDay))&&exactDay(kstToday())-exactDay(d.attemptDay)<=8*dayMs&&exactDay(kstToday())>=exactDay(d.attemptDay);
 }
 function dartFiltered(d){
  const q=dartQuery.trim().normalize('NFKC').toLocaleLowerCase('ko-KR');
- return (d?.rows??[]).filter(r=>(dartMarket==='전체'||r.market===dartMarket)&&(!q||(r.name+' '+r.code).normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q))).sort((a,b)=>{
+ return (d?.rows??[]).filter(r=>(dartMarket==='전체'||r.market===dartMarket)&&dartQualityMatch(r)&&(!q||(r.name+' '+r.code).normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q))).sort((a,b)=>{
   const key=dartSort;
-  return (key==='code'?a.code.localeCompare(b.code):key==='leverage'?a[key]-b[key]:b[key]-a[key])||a.code.localeCompare(b.code);
+  return (key==='code'?a.code.localeCompare(b.code):key==='leverage'?a[key]-b[key]:key==='netEquity'?(dartRatios(b).netEquity??-Infinity)-(dartRatios(a).netEquity??-Infinity):b[key]-a[key])||a.code.localeCompare(b.code);
  });
 }
 function dartRowsView(d){
  if(!dartCurrent(d))return '';
  const list=dartFiltered(d);
  return '<p class="status">검색 결과 '+invNum(list.length)+'개 · '+esc(dartSorts[dartSort])+' (투자 순위 아님)</p>'+
- (list.length?list.slice(0,dartLimit).map(r=>'<article class="news"><span class="tag">'+esc(r.market)+' · '+esc(r.basis==='CFS'?'연결':'별도')+'</span><h3>'+esc(r.name)+' · '+esc(r.code)+'</h3><p>매출 성장 '+invNum(r.growth)+'% · 영업이익률 '+invNum(r.margin)+'% · 영업이익 성장 '+invNum(r.opGrowth)+'% · 부채비율 '+invNum(r.leverage)+'%</p><details data-panel-key="dart-'+r.code+'"><summary>재무 근거 · 반대 근거</summary><p>매출 '+invNum(r.sales/1e8)+'억원 (전년 '+invNum(r.priorSales/1e8)+') · 영업이익 '+invNum(r.op/1e8)+'억원 (전년 '+invNum(r.priorOp/1e8)+') · 순이익 '+invNum(r.net/1e8)+'억원</p><p>부채 '+invNum(r.debt/1e8)+'억원 · 자본 '+invNum(r.equity/1e8)+'억원</p><p class="up">가격 적정성, 현금흐름, 거래상태, 업종 특성, 일회성 이익 및 최근 위험 공시 미검증. 수치가 양호해도 손실 가능.</p><p class="status">공시 접수 '+esc(r.filed)+' · '+safeLink('https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+r.receipt,'실제 정기공시 원문')+'</p></details></article>').join(''):'<p>해당 조건에 맞는 기업 없음</p>')+
+ (list.length?list.slice(0,dartLimit).map(r=>'<article class="news"><span class="tag">'+esc(r.market)+' · '+esc(r.basis==='CFS'?'연결':'별도')+'</span><h3>'+esc(r.name)+' · '+esc(r.code)+'</h3><p>매출 성장 '+invNum(r.growth)+'% · 영업이익률 '+invNum(r.margin)+'% · 영업이익 성장 '+invNum(r.opGrowth)+'% · 부채비율 '+invNum(r.leverage)+'%</p><details data-panel-key="dart-'+r.code+'"><summary>재무 근거 · 반대 근거</summary><p>매출 '+invNum(r.sales/1e8)+'억원 (전년 '+invNum(r.priorSales/1e8)+') · 영업이익 '+invNum(r.op/1e8)+'억원 (전년 '+invNum(r.priorOp/1e8)+') · 순이익 '+invNum(r.net/1e8)+'억원</p><p>부채 '+invNum(r.debt/1e8)+'억원 · 자본 '+invNum(r.equity/1e8)+'억원</p><p>순이익률 '+invNum(dartRatios(r).netMargin)+'% · 순이익/기말자본 '+invNum(dartRatios(r).netEquity)+'% (기간 수치, 연환산 ROE 아님) · 영업이익률 전년 대비 '+invNum(dartRatios(r).opMarginChange)+'%p</p><p class="up">가격 적정성, 현금흐름, 거래상태, 업종 특성, 일회성 이익 및 최근 위험 공시 미검증. 수치가 양호해도 손실 가능.</p><p class="status">공시 접수 '+esc(r.filed)+' · '+safeLink('https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+r.receipt,'실제 정기공시 원문')+'</p></details></article>').join(''):'<p>해당 조건에 맞는 기업 없음</p>')+
  (list.length>dartLimit?'<button class="refresh" onclick="moreDart()">10개 더 보기</button>':'');
 }
 function refreshDart(){const el=document.getElementById('dart-results');if(el)replacePreserving(el,dartRowsView(data?.dartScreen))}
@@ -767,6 +769,7 @@ function filterDart(k,v){
  if(k==='query')dartQuery=String(v).slice(0,100);
  else if(k==='market'&&['전체','코스피','코스닥'].includes(v))dartMarket=v;
  else if(k==='sort'&&Object.hasOwn(dartSorts,v))dartSort=v;
+ else if(k==='quality'&&['all','improving','lowDebt','both'].includes(v))dartQuality=v;
  else return;
  dartLimit=10;refreshDart();
 }
@@ -778,7 +781,7 @@ function dartScreenView(){
  return '<section><h2>자동 재무조건 탐색</h2><p class="status">코스피·코스닥 정기공시 기업군 기준 · 전체 현재 거래종목과 일치하지 않을 수 있음 · 시세·현금흐름·업종·거래정지 미검증. 투자 추천·수익률 순위가 아닙니다.</p>'+
  (current?'<div class="grid"><div class="metric"><small>분석 대상 기업</small><strong>'+invNum(d.filings)+'</strong></div><div class="metric"><small>재무조건 충족</small><strong>'+invNum(d.qualified)+'</strong></div></div><p class="status">평가 '+invNum(d.evaluated)+'개 / '+invNum(d.filings)+'개 ('+invNum(100*d.evaluated/d.filings)+'%) · 미평가 '+invNum(d.filings-d.evaluated)+'개 · 기준 '+esc(d.period)+' · 수집 '+esc(d.attemptDay)+'</p>'+
  (d.version===2?'<details><summary>시장별 평가 범위</summary>'+['코스피','코스닥'].map(m=>{const x=d.marketCoverage[m];return '<p>'+m+' · 평가 '+invNum(x.evaluated)+' / '+invNum(x.filings)+'개 · 충족 '+invNum(x.qualified)+'개</p>'}).join('')+'</details>':'<p class="status">이전 형식: 일부 후보만 표시</p>')+
- '<div class="search-controls"><input type="search" aria-label="재무 후보 검색" placeholder="기업명 또는 종목코드" value="'+esc(dartQuery)+'" oninput="filterDart(\'query\',this.value)"><select aria-label="재무 후보 시장" onchange="filterDart(\'market\',this.value)">'+['전체','코스피','코스닥'].map(m=>option(m,dartMarket,m)).join('')+'</select><select aria-label="재무 후보 정렬" onchange="filterDart(\'sort\',this.value)">'+Object.entries(dartSorts).map(([k,l])=>option(k,dartSort,l)).join('')+'</select></div><div id="dart-results">'+dartRowsView(d)+'</div>':'<p class="status">'+esc(notice)+' · 실제 자동 후보 없음</p><p>'+safeLink('https://github.com/dancer8504-maker/joan-economy/actions/workflows/dart-update.yml','공식 수집 작업 상태 확인')+'</p>')+
+ '<div class="search-controls"><input type="search" aria-label="재무 후보 검색" placeholder="기업명 또는 종목코드" value="'+esc(dartQuery)+'" oninput="filterDart(\'query\',this.value)"><select aria-label="재무 후보 시장" onchange="filterDart(\'market\',this.value)">'+['전체','코스피','코스닥'].map(m=>option(m,dartMarket,m)).join('')+'</select><select aria-label="재무 후보 정렬" onchange="filterDart(\'sort\',this.value)">'+Object.entries(dartSorts).map(([k,l])=>option(k,dartSort,l)).join('')+'</select><select aria-label="재무 추가 조건" onchange="filterDart(\'quality\',this.value)">'+[['all','추가 조건 없음'],['improving','영업이익률 개선'],['lowDebt','부채비율 50% 이하'],['both','두 조건 모두']].map(([k,l])=>option(k,dartQuality,l)).join('')+'</select></div><div id="dart-results">'+dartRowsView(d)+'</div>':'<p class="status">'+esc(notice)+' · 실제 자동 후보 없음</p><p>'+safeLink('https://github.com/dancer8504-maker/joan-economy/actions/workflows/dart-update.yml','공식 수집 작업 상태 확인')+'</p>')+
  '<details><summary>분석 기준과 연결 방법</summary><p>매출 성장 5% 이상, 영업이익률 5% 이상, 영업이익 성장 10% 이상, 부채비율 100% 이하, 영업이익·순이익 흑자. 임의 연구 기준이며 과거 수익률 검증 전입니다. 회계기준·기간·공시번호가 맞지 않거나 자료 누락 시 제외합니다. 공시번호와 접수일이 불일치한 기업은 분석 대상에서 격리합니다. '+safeLink('https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS002&apiId=2019017','공식 API 명세')+'</p><p>주식 분석은 뉴스와 별도로 하루 한 번 확인하며 성공한 자료는 7일 간격으로 재수집합니다. '+safeLink('https://opendart.fss.or.kr/uss/umt/EgovMberInsertView.do','무료 인증키 신청')+' · 인증키는 GitHub Actions Secret에만 등록합니다.</p></details></section>';
 }
 function stockLab(){
