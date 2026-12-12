@@ -90,7 +90,7 @@ def main():
             details["basis_"+basis]+=1
             for a in set(ACCOUNTS.values())-ac:details["missing_"+basis+"_"+a]+=1
     print("DIAGNOSTIC",dict(details),"ACCOUNT_LABELS",dict(names),flush=True)
-    return 0 if valid else 3
+    return 0 if len(valid)>=len(group)/2 else 3
 if __name__=="__main__":
     try:rc=main()
     except Exception as e:print("PROBE_ERROR",type(e).__name__,flush=True);rc=4

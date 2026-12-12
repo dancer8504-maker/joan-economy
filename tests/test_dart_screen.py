@@ -42,3 +42,22 @@ class Dart(unittest.TestCase):
             if p["corp_cls"]!="K" or not p["bgn_de"]<="20261114"<=p["end_de"]:return {"status":"013"}
             return {"status":"000","total_count":"1","total_page":"1","page_no":"1","list":[{"corp_code":F["corp"],"stock_code":F["code"],"corp_name":F["name"],"corp_cls":"K","rcept_no":F["receipt"],"rcept_dt":"20261114","report_nm":"분기보고서 (2026.09)","rm":""}]}
         self.assertEqual(cohort(get,END,"A003","분기보고서",NOW.date()),[F])
+
+    def test_exact_account_aliases(self):
+        rows=fixture()
+        for x in rows:
+            if x["account_nm"] in ("당기순이익","영업이익"):x["account_nm"]+="(손실)"
+        self.assertTrue(candidate(extract(rows,F,END,"11014")))
+        rows.append(dict(rows[-1],thstrm_add_amount="9"))
+        self.assertIsNone(extract(rows,F,END,"11014"))
+    def test_no_ambiguous_net_fallback(self):
+        rows=fixture()
+        rows[-1]["account_nm"]="지배기업 소유주지분 순이익"
+        self.assertIsNone(extract(rows,F,END,"11014"))
+    def test_quarantine_inconsistent_receipt(self):
+        a={"corp_code":F["corp"],"stock_code":F["code"],"corp_name":F["name"],"corp_cls":"K","rcept_no":F["receipt"],"rcept_dt":"20261114","report_nm":"분기보고서 (2026.09)","rm":""}
+        b=dict(a,corp_code="00987654",stock_code="654321",rcept_no="20261115000456")
+        def get(endpoint,p):
+            if p["corp_cls"]!="K" or not p["bgn_de"]<="20261114"<=p["end_de"]:return {"status":"013"}
+            return {"status":"000","total_count":"2","total_page":"1","page_no":"1","list":[a,b]}
+        self.assertEqual(cohort(get,END,"A003","분기보고서",NOW.date()),[F])

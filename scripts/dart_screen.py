@@ -17,7 +17,7 @@ MAX_COHORT=5000
 TOP=20
 MARKETS={"Y":"코스피","K":"코스닥"}
 REPORTS={3:("11013","A003","분기보고서",60),6:("11012","A002","반기보고서",60),9:("11014","A003","분기보고서",60),12:("11011","A001","사업보고서",100)}
-ACCOUNTS={("BS","부채총계"):"debt",("BS","자본총계"):"equity",("IS","매출액"):"sales",("IS","영업이익"):"op",("IS","당기순이익"):"net"}
+ACCOUNTS={("BS","부채총계"):"debt",("BS","자본총계"):"equity",("IS","매출액"):"sales",("IS","영업이익"):"op",("IS","당기순이익"):"net",("IS","당기순이익(손실)"):"net",("IS","영업이익(손실)"):"op"}
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
 class SourceError(ValueError):pass
@@ -57,7 +57,7 @@ def items(d):
     return d["list"]
 def cohort(get,end,detail,report,today):
     # Query final periodic filings in bounded date windows, not a historical KRX listing.
-    found={};stock_to_corp={}
+    found={};stock_to_corp={};quarantined=set()
     start=end+timedelta(days=1)
     while start<=today:
         stop=min(today,start+timedelta(days=59))
@@ -77,7 +77,14 @@ def cohort(get,end,detail,report,today):
                     if not re.fullmatch(r"\d{14}",receipt) or receipt in receipts:raise SourceError("duplicate or invalid filing")
                     receipts.add(receipt)
                     dt=parse_day(r["rcept_dt"])
-                    if not start<=dt<=stop or receipt[:8]!=ymd(dt) or r.get("corp_cls")!=market:raise SourceError("filing scope")
+                    if not start<=dt<=stop or r.get("corp_cls")!=market:raise SourceError("filing scope")
+                    # An inconsistent receipt/date pair is an individual-company uncertainty.
+                    # Never substitute an earlier filing for a quarantined company.
+                    if receipt[:8]!=ymd(dt):
+                        corp=r.get("corp_code","")
+                        if not re.fullmatch(r"\d{8}",corp):raise SourceError("filing scope")
+                        quarantined.add(corp)
+                        continue
                     title=r.get("report_nm","")
                     if not re.fullmatch(r"(?:\[기재정정\]|\[첨부정정\]|\[첨부추가\])?\s*"+report+r"\s*\("+end.strftime("%Y.%m").replace(".","\\.")+r"\)\s*",title):continue
                     if any(s in r.get("rm","") for s in ("철","정")):continue
@@ -95,7 +102,7 @@ def cohort(get,end,detail,report,today):
             else:raise SourceError("page cap")
         start=stop+timedelta(days=1)
     if not 0<len(found)<=MAX_COHORT:raise SourceError("empty or oversized cohort")
-    return sorted(found.values(),key=lambda r:r["corp"])
+    return sorted((r for k,r in found.items() if k not in quarantined),key=lambda r:r["corp"])
 def money(v):
     if not isinstance(v,str) or not re.fullmatch(r"-?(?:\d+|\d{1,3}(?:,\d{3})+)",v.strip()):raise ValueError("amount")
     n=int(v.replace(",",""))
