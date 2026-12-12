@@ -5,6 +5,11 @@ from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 assert d["version"]=="1.0"
+assert len(d["macroIndicators"])==3
+assert len({x["code"] for x in d["macroIndicators"]})==3
+for m in d["macroIndicators"]:
+    print("MACRO",m["code"],m["status"],m["period"],m["value"],m["previousValue"])
+assert any(x["status"]=="ok" for x in d["macroIndicators"]), "No live official monthly observations"
 assert d["evidenceHealth"]["status"]=="ok", "Primary source extraction failed"
 assert d["primaryEvidence"], "No official FOMC statement"
 assert all(0<=x["lower"]<=x["upper"]<=25 for x in d["primaryEvidence"])
