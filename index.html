@@ -156,10 +156,16 @@ html[data-font="large"] .market-row strong{font-size:21px}
 html[data-font="xl"] .market-row strong{font-size:23px}
 html[data-font="large"] .subnav button,html[data-font="xl"] .subnav button{font-size:15px}
 @media(max-width:360px){.market-row summary{gap:5px}.header-inner{gap:7px}.brandmark{width:30px;height:30px}.icon-button{width:44px}}
+
+#investment-input{width:100%;min-height:130px;resize:vertical;white-space:pre;overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--tile);color:var(--text);padding:10px;font-size:14px}
+.investment-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.investment-fields label{min-width:0;font-size:13px;color:var(--muted)}
+.investment-fields input{display:block;width:100%;min-width:0;border:1px solid var(--border);border-radius:10px;background:var(--tile);color:var(--text);padding:10px;font-size:16px;margin-top:5px}
+.property-links p{padding:8px 0;border-bottom:1px solid var(--border)}
 </style>
 </head>
 <body>
-<header><div class="header-inner"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg></div><div class="brand"><h1>JOAN ECONOMY</h1><span class="version">경제를 읽는 습관 · v1.8.2.2</span></div>
+<header><div class="header-inner"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg></div><div class="brand"><h1>JOAN ECONOMY</h1><span class="version">경제를 읽는 습관 · v1.8.2.3</span></div>
 <button class="icon-button" onclick="loadData();loadBreaking()" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 10a7 7 0 0 1 12-5l3 3M19 14a7 7 0 0 1-12 5l-3-3"/></svg></button>
 <button class="icon-button" onclick="toggleSettings()" aria-controls="settings-panel" id="settings-toggle" aria-expanded="false" aria-label="설정 및 백업" title="설정 및 백업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg></button></div></header>
 <main><div class="sync-line"><p id="status" role="status">데이터 연결 확인 중</p><button id="install" class="refresh" hidden>앱 설치</button></div>
@@ -185,9 +191,10 @@ const markets=[
 '미국 10년 국채금리','WTI','브렌트유','금'
 ];
 const safeLink=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}catch(e){return ''}};
-const tabs=['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함'];
+const tabs=['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함','투자'];
 const navTabs=['홈','뉴스','시장','공부','더보기'];
 let newsView='핵심',studyView='오늘',marketView='시장지표';
+let investmentView='종목 탐색';
 let current='홈', data=null, period=30;
 let watch=new Set(); let onlyWatch=false, watchError='';
 try{const w=JSON.parse(localStorage.getItem('joan-watch-v1')||'[]');if(Array.isArray(w))watch=new Set(w.filter(x=>typeof x==='string'&&/^\d{6}$/.test(x)).slice(0,100))}catch(e){watchError='관심종목 저장소에 접근하지 못했습니다.'}
@@ -608,7 +615,7 @@ function pageTitle(kicker,title,desc){return '<div class="page-heading"><p class
 function sectionHead(title,button,action){return '<div class="section-head"><h2>'+esc(title)+'</h2>'+(button?'<button class="text-button" onclick="'+action+'">'+esc(button)+' ›</button>':'')+'</div>'}
 function actionTile(title,desc,route,ico){return '<button class="action" onclick="changeTab(\''+route+'\')">'+icon(ico??route)+esc(title)+'<small>'+esc(desc)+'</small></button>'}
 function chooseNews(v){if(['핵심','속보','검색','관련 보도','해외'].includes(v)){newsView=v;changeTab('뉴스')}}
-function chooseMarket(v){if(v==='국내 기업'){changeTab('국내주식');return}if(['시장지표','경제통계'].includes(v)){marketView=v;changeTab('시장')}}
+function chooseMarket(v){if(v==='투자'){changeTab('투자');return}if(v==='국내 기업'){changeTab('국내주식');return}if(['시장지표','경제통계'].includes(v)){marketView=v;changeTab('시장')}}
 function chooseStudy(v){if(['오늘','용어·퀴즈'].includes(v)){studyView=v;changeTab('공부')}}
 function subNav(values,selected,fn){return '<div class="subnav" role="group" aria-label="보기 선택">'+values.map(v=>'<button aria-pressed="'+(selected===v)+'" onclick="'+fn+'(\''+v+'\')">'+esc(v)+'</button>').join('')+'</div>'}
 function homeAlert(){
@@ -645,8 +652,123 @@ function replacePreserving(el,html){
  for(const [k,d] of keys(collect()))if(open.has(k))d.open=true;
  if(focus){const next=[...(el.querySelectorAll?.('input,select,textarea')??[])].find(e=>(focus.id&&e.id===focus.id)||(!focus.id&&focus.label&&e.getAttribute('aria-label')===focus.label));if(next){next.focus({preventScroll:true});try{if(focus.start!=null)next.setSelectionRange(focus.start,focus.end)}catch(e){}}}
 }
+// Private, browser-only investment research. No server storage, no network requests, no fabricated securities.
+const INVEST_HEADER=['종목코드','종목명','시장','업종','위험상태','시세기준일','재무기준일','공시일','매출TTM','전년매출TTM','영업이익TTM','전년영업이익TTM','영업현금흐름TTM','순이익TTM','부채','자본','시가총액','재무출처URL'];
+let investmentRows=[],investmentReport=null,investmentError='',investmentInput='',investmentLimit=20;
+const dayMs=86400000;
+function exactDay(v){
+ if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return NaN;
+ const t=Date.parse(v+'T00:00:00Z');
+ return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t:NaN;
+}
+function kstToday(){return new Date(Date.now()+9*3600000).toISOString().slice(0,10)}
+function parseStockInput(raw,today=kstToday()){
+ if(typeof raw!=='string'||raw.length>3000000)throw Error('입력은 3MB 이하여야 합니다.');
+ const lines=raw.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(x=>x.trim());
+ if(lines.length<2||lines.length>5001)throw Error('헤더와 1~5,000행이 필요합니다.');
+ if(lines[0].split('\t').map(x=>x.trim()).join('\t')!==INVEST_HEADER.join('\t'))throw Error('헤더가 다릅니다. 양식을 그대로 사용하세요.');
+ const asOf=exactDay(today),seen=new Set(),rows=[];
+ if(!Number.isFinite(asOf))throw Error('기준일 오류');
+ for(let i=1;i<lines.length;i++){
+  const v=lines[i].split('\t').map(x=>x.trim());
+  if(v.length!==INVEST_HEADER.length)throw Error((i+1)+'행: 열 개수 오류');
+  const [code,name,market,sector,risk,priceDate,period,published,...tail]=v;
+  const source=tail.pop();
+  if(!/^\d{6}$/.test(code)||seen.has(code)||!name||name.length>100||!['코스피','코스닥'].includes(market)||!sector||sector.length>100||!['정상','위험','미확인'].includes(risk))throw Error((i+1)+'행: 종목·중복·시장·위험상태 오류');
+  seen.add(code);
+  const dates=[priceDate,period,published].map(exactDay);
+  if(dates.some(x=>!Number.isFinite(x)||x>asOf)||dates[1]>dates[2]||dates[2]>dates[0])throw Error((i+1)+'행: 시세·재무·공시일 순서 오류');
+  let nums=tail.map(x=>x===''?null:/^-?(?:\d+|\d+\.\d+)$/.test(x)&&Number.isFinite(Number(x))&&Math.abs(Number(x))<=1e16?Number(x):NaN);
+  if(nums.some(Number.isNaN))throw Error((i+1)+'행: 숫자 오류(쉼표 없이 억원 단위, 누락은 빈 칸)');
+  if(!safeLink(source,'원문'))throw Error((i+1)+'행: HTTPS 재무자료 출처 필요');
+  const [sales,priorSales,op,priorOp,ocf,net,debt,equity,cap]=nums;
+  rows.push({code,name,market,sector,risk,priceDate,period,published,source,sales,priorSales,op,priorOp,ocf,net,debt,equity,cap,asOf});
+ }
+ return rows;
+}
+function evaluateStock(r){
+ const missing=['sales','priorSales','op','priorOp','ocf','net','debt','equity','cap'].some(k=>!Number.isFinite(r[k]));
+ const excludes=[];
+ if(missing)excludes.push('필수 수치 누락');
+ if(r.risk!=='정상')excludes.push('거래·관리 위험 또는 미확인');
+ if(/금융|은행|보험|증권|리츠|스팩|SPAC|REIT/i.test(r.sector))excludes.push('별도 업종 평가 필요');
+ if(r.asOf-exactDay(r.priceDate)>7*dayMs||r.asOf-exactDay(r.period)>190*dayMs)excludes.push('시세 또는 재무 기준일 지연');
+ if(!missing&&(r.sales<=0||r.priorSales<=0||r.equity<=0||r.debt<0||r.cap<=0))excludes.push('비율 산출 불가 또는 비정상 입력');
+ if(excludes.length)return {...r,excluded:excludes};
+ const growth=100*(r.sales/r.priorSales-1),margin=100*r.op/r.sales,lev=100*r.debt/r.equity;
+ const opGrowth=r.priorOp>0?100*(r.op/r.priorOp-1):null;
+ const pe=r.net>0?r.cap/r.net:null;
+ const checks=[
+  {label:'매출 성장률 5% 이상',pass:growth>=5,value:growth,unit:'%'},
+  {label:'영업이익률 5% 이상',pass:margin>=5,value:margin,unit:'%'},
+  {label:'영업이익 증가율 10% 이상',pass:opGrowth!=null&&opGrowth>=10,value:opGrowth,unit:'%'},
+  {label:'영업현금흐름 양수',pass:r.ocf>0,value:r.ocf,unit:'억원'},
+  {label:'부채비율 100% 이하',pass:lev<=100,value:lev,unit:'%'},
+  {label:'흑자 및 PER 20배 이하',pass:pe!=null&&pe<=20,value:pe,unit:'배'}
+ ];
+ const alerts=[];
+ if(r.net<=0)alerts.push('순손실: PER 비교 불가');
+ if(r.op<=0)alerts.push('영업손실');
+ if(r.ocf<=0)alerts.push('영업현금흐름 비양수');
+ if(lev>100)alerts.push('부채비율 기준 초과');
+ if(r.priorOp<=0)alerts.push('전년 영업적자/0: 성장률 산출 제외');
+ if(pe!=null&&pe<=5)alerts.push('낮은 PER은 일회성 이익·사업 악화 가능성 점검 필요');
+ const passed=checks.filter(c=>c.pass).length;
+ return {...r,checks,alerts,passed,candidate:passed>=5&&r.op>0&&r.net>0&&r.ocf>0};
+}
+function stockScreen(rows){
+ const checked=rows.map(evaluateStock),eligible=checked.filter(x=>!x.excluded);
+ return {total:rows.length,eligible:eligible.length,excluded:checked.filter(x=>x.excluded),candidates:eligible.filter(x=>x.candidate).sort((a,b)=>b.passed-a.passed||a.code.localeCompare(b.code)),others:eligible.filter(x=>!x.candidate).length};
+}
+const invNum=(x)=>Number.isFinite(x)?x.toLocaleString('ko-KR',{maximumFractionDigits:2}):'산출 불가';
+function runInvestment(){
+ const el=document.getElementById('investment-input');
+ try{investmentInput=el.value;investmentRows=parseStockInput(investmentInput);investmentReport=stockScreen(investmentRows);investmentError='';investmentLimit=20}
+ catch(e){investmentRows=[];investmentReport=null;investmentError=e.message}
+ refreshInvestment();
+}
+function refreshInvestment(){const el=document.getElementById('investment-results');if(el)el.innerHTML=investmentResults()}
+function moreInvestment(){investmentLimit+=20;refreshInvestment()}
+function clearInvestment(){investmentRows=[];investmentReport=null;investmentInput='';investmentError='';const el=document.getElementById('investment-input');if(el)el.value='';refreshInvestment()}
+function copyInvestmentHeader(){const el=document.getElementById('investment-input');if(!el)return;if(!el.value.trim()){el.value=INVEST_HEADER.join('\t')+'\n';investmentInput=el.value;el.focus()}}
+function investmentResults(){
+ if(investmentError)return '<p class="up" role="status">'+esc(investmentError)+'</p>';
+ const d=investmentReport;
+ if(!d)return '<p class="status">실제 데이터 미입력 · 후보 없음. 대기업 목록을 전체 시장 분석으로 표시하지 않습니다.</p>';
+ return '<p><b>입력 '+d.total+'종목 · 평가 '+d.eligible+'종목 · 제외 '+d.excluded.length+'종목</b></p><p class="status">입력 자료 범위 내 비교만 가능 · 전체 상장종목 대비 포괄률 미확인 · 기준 5/6 이상 및 영업이익·순이익·영업현금흐름 양수. 수익률 검증된 모델이 아닙니다.</p>'+
+ '<h3>조건 충족 후보 '+d.candidates.length+'개</h3>'+
+ (d.candidates.length?d.candidates.slice(0,investmentLimit).map(r=>'<article class="news"><span class="tag">'+r.passed+'/6 조건 충족</span><h3>'+esc(r.name)+' · '+esc(r.code)+'</h3><p class="status">'+esc(r.market)+' · '+esc(r.sector)+' · 시세 '+esc(r.priceDate)+' · 재무 '+esc(r.period)+'</p><p>충족: '+r.checks.filter(x=>x.pass).map(x=>esc(x.label)).join(' · ')+'</p><details><summary>수치·반대 근거 확인</summary>'+r.checks.map(x=>'<p>'+esc(x.label)+' : '+invNum(x.value)+' '+esc(x.unit)+' · '+(x.pass?'충족':'미충족')+'</p>').join('')+(r.alerts.length?r.alerts.map(x=>'<p class="up">'+esc(x)+'</p>').join(''):'<p class="status">추가 위험: 경쟁·일회성 이익·유동성·공시 및 산업별 적정 가치 확인 필요</p>')+'<p class="status">공시일 '+esc(r.published)+' · 사용자가 입력한 자료, 독립 대조 미완료</p>'+safeLink(r.source,'입력 재무자료 원문')+' · '+safeLink('https://dart.fss.or.kr/dsab001/main.do?autoSearch=true&textCrpNm='+r.code,'DART 공시')+'</details></article>').join(''):'<p>조건을 충족한 후보 없음</p>')+
+ (d.candidates.length>investmentLimit?'<button class="refresh" onclick="moreInvestment()">20개 더 보기</button>':'')+
+ '<details><summary>제외 종목 '+d.excluded.length+'개 · 미충족 '+d.others+'개</summary>'+d.excluded.slice(0,50).map(r=>'<p>'+esc(r.name)+' · '+esc(r.excluded.join(' / '))+'</p>').join('')+(d.excluded.length>50?'<p>제외 사유 처음 50건만 표시</p>':'')+'</details>';
+}
+function stockLab(){
+ return '<section><h2>종목 탐색</h2><p>재무가 양호한 중소형주까지 같은 기준으로 비교하는 1차 연구 도구입니다. 현재 자동 시세·공시 연결 미설정입니다.</p><p class="status">매매 추천·목표주가·수익률 예측이 아닙니다. 업종별 특성, 유동성, 지배구조 및 회계 위험은 별도 검토가 필요합니다.</p><details><summary>자료 입력 · 엑셀 복사/붙여넣기</summary><p class="status">사용이 허용된 자료만 사용하세요. 동일한 연결/별도 재무 기준, 최근 12개월(TTM) 및 전년 같은 기간, 모든 금액 억원 단위. 종목코드는 6자리 텍스트. 위험상태는 공식 공시 확인 후 정상/위험/미확인. 금융·보험·증권·리츠·스팩 등은 별도 분석. 공개 서버 전송·저장 없음. 새로고침 시 입력은 사라집니다.</p><button class="refresh" onclick="copyInvestmentHeader()">빈 양식 넣기</button><textarea id="investment-input" aria-label="종목 자료 입력" spellcheck="false" placeholder="엑셀에서 헤더 포함 복사한 탭 구분 자료">'+esc(investmentInput)+'</textarea><div class="periods"><button onclick="runInvestment()">조건 평가</button><button onclick="clearInvestment()">입력 지우기</button></div></details><div id="investment-results">'+investmentResults()+'</div></section><section><h2>공식 자료 확인</h2><p>'+safeLink('https://opendart.fss.or.kr/intro/main.do','금융감독원 OpenDART · 재무공시')+'</p><p>'+safeLink('https://www.data.go.kr/data/15094775/openapi.do','공공데이터포털 · 상장종목정보')+'</p><p>'+safeLink('https://www.data.go.kr/data/15094808/openapi.do','공공데이터포털 · 주식시세정보')+'</p><p class="status">무료 API라도 시세의 변경·재배포 권리 제한이 있어 공개 앱 자동연결은 권한 확인 후 진행합니다.</p></section>';
+}
+let estateInput={price:'',area:'',loan:'',rate:'',rent:'',cost:'',annual:'',vacancy:''};
+function estateCalc(v){
+ const keys=['price','area','loan','rate','rent','cost','annual','vacancy'];
+ if(keys.some(k=>typeof v[k]!=='string'||v[k].trim()===''||!/^\d+(?:\.\d+)?$/.test(v[k].trim())))throw Error('모든 항목을 숫자로 입력하세요. 해당 비용이 없으면 0 입력.');
+ const a=Object.fromEntries(keys.map(k=>[k,Number(v[k])]));
+ if(keys.some(k=>!Number.isFinite(a[k])||a[k]>1e10)||a.price<=0||a.area<=0||a.loan>=a.price||a.rate>100||a.vacancy>100)throw Error('가격·면적은 양수, 대출은 매입가 미만, 이율·공실률은 0~100%로 입력하세요.');
+ const total=a.price+a.cost,equity=total-a.loan;
+ const noi=a.rent*12*(1-a.vacancy/100)-a.annual;
+ const interest=a.loan*a.rate/100,cash=noi-interest,stress=noi-a.loan*(a.rate+2)/100;
+ return {unit:a.price/a.area,total,equity,noi,interest,cash,stress,yield:100*noi/total,cashYield:100*cash/equity};
+}
+function setEstate(k,v){if(Object.hasOwn(estateInput,k))estateInput[k]=String(v)}
+function estateResults(){
+ try{const r=estateCalc(estateInput);return '<p><b>㎡당 매입가 '+invNum(r.unit)+'만원</b></p><p>총 취득투입 '+invNum(r.total)+'만원 · 자기자금 '+invNum(r.equity)+'만원</p><p>연 임대 운영수익(비용 차감, 이자 전) '+invNum(r.noi)+'만원</p><p>연 이자 '+invNum(r.interest)+'만원 · 세전 이자 후 현금흐름 '+invNum(r.cash)+'만원</p><p>금리 +2%p 시 연 현금흐름 '+invNum(r.stress)+'만원</p><p>총투입 대비 운영수익률 '+invNum(r.yield)+'% · 자기자금 대비 세전 이자 후 '+invNum(r.cashYield)+'%</p><p class="status">원금상환·보증금·소득세·매각세금·가격 변동 제외. 실제 매입 조건이 아닌 입력 가정 계산입니다.</p>'}
+ catch(e){return '<p class="status">'+esc(e.message)+'</p>'}
+}
+function calcEstate(){const el=document.getElementById('estate-results');if(el)el.innerHTML=estateResults()}
+function estateLab(){
+ const fields=[['price','매입가격 (만원)'],['area','면적 (㎡)'],['loan','대출금 (만원)'],['rate','연 금리 (%)'],['rent','월 임대료 (만원)'],['cost','취득 부대비용 합계 (만원)'],['annual','연 운영비 (만원)'],['vacancy','예상 공실률 (%)']];
+ return '<section><h2>부동산 정보</h2><p>아파트·토지·공장·창고의 거래가격과 이용제한은 물건별로 확인해야 합니다.</p><div class="property-links"><p>'+safeLink('https://rt.molit.go.kr/','실거래가 · 국토교통부')+'<br><small>아파트·토지·공장 등 신고 거래 확인</small></p><p>'+safeLink('https://www.reb.or.kr/r-one/portal/main/indexPage.do','주택·토지 가격 동향 · 한국부동산원')+'<br><small>지역별 가격지수·거래량</small></p><p>'+safeLink('https://www.eum.go.kr/web/am/visit.jsp','토지이음 · 용도지역 및 행위 제한')+'<br><small>토지의 활용 가능성과 제한 확인</small></p></div><p class="status">현재 앱 내 실거래가 자동수집 미연결 · 링크에서 직접 조회합니다. 호가·실거래가·지수는 서로 다른 자료입니다.</p></section><section><h2>매입·임대 비용 계산</h2><p class="status">실제 조사한 가격과 비용을 입력하세요. 저장·전송하지 않습니다.</p><div class="investment-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<input type="text" inputmode="decimal" aria-label="'+esc(label)+'" value="'+esc(estateInput[k])+'" oninput="setEstate(\''+k+'\',this.value)"></label>').join('')+'</div><button class="refresh" onclick="calcEstate()">계산하기</button><div id="estate-results">'+estateResults()+'</div><details><summary>매입 전 위험 확인</summary><p>등기·권리관계, 실제 거래 시점, 토지 이용규제, 도로접근성, 건축·개발 가능성, 공장 인허가·전력, 세금과 금융비용을 별도로 확인해야 합니다. 단순 계산으로 수익성이나 적정 가격을 확정하지 않습니다.</p></details></section>';
+}
+function chooseInvestment(v){if(['종목 탐색','부동산'].includes(v)){investmentView=v;changeTab('투자')}}
+function investmentSection(){return pageTitle('RESEARCH','투자 연구','수치와 출처로 확인하는 투자 후보')+subNav(['시장지표','경제통계','국내 기업','투자'],'투자','chooseMarket')+subNav(['종목 탐색','부동산'],investmentView,'chooseInvestment')+(investmentView==='부동산'?estateLab():stockLab())}
 function render(preserve=false){
- const active=current==='국내주식'?'시장':['일정','보관함'].includes(current)?'더보기':current;
+ const active=['국내주식','투자'].includes(current)?'시장':['일정','보관함'].includes(current)?'더보기':current;
  const nav=document.getElementById('nav'),navHtml=navTabs.map(t=>'<button class="'+(t===active?'active':'')+'"'+(t===active?' aria-current="page"':'')+' onclick="changeTab(\''+t+'\')">'+icon(t)+'<span>'+t+'</span></button>').join('');
  if(nav.innerHTML!==navHtml)nav.innerHTML=navHtml;
  let html='';
@@ -663,12 +785,14 @@ function render(preserve=false){
  else if(newsView==='관련 보도')html+=storySection()+topicSection();
  else html+='<section><h2>해외 원문 뉴스</h2>'+((data?.internationalNews??[]).length?data.internationalNews.map(compactNews).join(''):'<p>수집 대기</p>')+'</section>';
  }else if(current==='시장'){
- html=pageTitle('MARKETS','시장과 지표','관측값 · 기준일 · 공식 자료')+subNav(['시장지표','경제통계','국내 기업'],marketView,'chooseMarket')+(marketView==='경제통계'?koreaSection()+macroSection()+primarySection():marketSection());
+ html=pageTitle('MARKETS','시장과 지표','관측값 · 기준일 · 공식 자료')+subNav(['시장지표','경제통계','국내 기업','투자'],marketView,'chooseMarket')+(marketView==='경제통계'?koreaSection()+macroSection()+primarySection():marketSection());
  }else if(current==='국내주식'){
- html=pageTitle('MARKETS','시장과 지표','시세 미제공 · 기업 공부와 관심종목')+subNav(['시장지표','경제통계','국내 기업'],'국내 기업','chooseMarket')+companySection();
+ html=pageTitle('MARKETS','시장과 지표','시세 미제공 · 기업 공부와 관심종목')+subNav(['시장지표','경제통계','국내 기업','투자'],'국내 기업','chooseMarket')+'<section>'+sectionHead('전체 종목 탐색','열기',"chooseInvestment('종목 탐색')")+'<p class="status">대기업 목록과 별개로 입력한 코스피·코스닥 종목의 재무조건을 비교합니다.</p></section>'+companySection();
  const sectors=(data?.news??[]).filter(x=>x.context?.industry);
  html+='<section><h2>뉴스로 보는 국내 관련 산업</h2><p class="status">일반적인 영향 경로이며 종목 추천이나 주가 전망이 아닙니다.</p>'+sectors.map(x=>'<article class="news"><b>'+esc(x.context.industry)+'</b><p>'+esc(x.context.industryContext)+'</p>'+safeLink(x.url,x.title)+'</article>').join('')+'</section>';
  if((data?.stocks??[]).length)html+='<section><h2>기존 국내주식 자료</h2>'+data.stocks.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+'</article>').join('')+'</section>';
+ }else if(current==='투자'){
+ html=investmentSection();
  }else if(current==='공부'){
  html=pageTitle('SCHOOL','경제 공부','개념부터 실제 경제 판단까지')+subNav(['오늘','용어·퀴즈'],studyView,'chooseStudy')+(studyView==='오늘'?schoolSection():learningSection());
  }else if(current==='일정'){

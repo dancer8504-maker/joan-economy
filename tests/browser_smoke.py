@@ -103,6 +103,14 @@ try {
    chooseMarket('시장지표');
   }
  }
+ chooseInvestment('종목 탐색');
+ check(content.textContent.includes('실제 데이터 미입력'),'no invented picks');
+ check(content.querySelector('#investment-input'),'private input');
+ chooseInvestment('부동산');
+ check(content.textContent.includes('토지이음'),'official property source');
+ for(const [k,v] of Object.entries({price:'20000',area:'100',loan:'10000',rate:'4',rent:'100',cost:'1000',annual:'200',vacancy:'10'}))setEstate(k,v);
+ calcEstate();check(content.querySelector('#estate-results').textContent.includes('480만원'),'property cash flow');
+ for(const theme of ['light','dark'])for(const font of ['normal','xl']){setAppearance(theme,font);for(const v of ['종목 탐색','부동산']){chooseInvestment(v);check(document.documentElement.scrollWidth<=window.innerWidth+1,'investment overflow '+theme+' '+font+' '+v)}}
  changeTab('홈');
  setAppearance('light','normal');
  document.documentElement.setAttribute('data-browser-width',String(window.innerWidth));
