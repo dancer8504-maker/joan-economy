@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 13:38 KST",
+  "updatedAt": "2026-12-12 13:48 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:38:36.214738+09:00",
+      "fetchedAt": "2026-12-12T13:48:13.218122+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:38:36.214738+09:00",
+      "fetchedAt": "2026-12-12T13:48:13.218122+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:38:36.214738+09:00",
+      "fetchedAt": "2026-12-12T13:48:13.218122+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:38:36.214738+09:00",
+      "fetchedAt": "2026-12-12T13:48:13.218122+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:38:36.214738+09:00",
+      "fetchedAt": "2026-12-12T13:48:13.218122+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-12T13:38:36.214738+09:00",
+      "fetchedAt": "2026-12-12T13:48:13.218122+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2337,7 +2337,7 @@
         "owner": "BBC",
         "publishedAt": "2026-12-11T13:44:15+09:00",
         "language": "other",
-        "status": "ok"
+        "status": "previous"
       }
     ],
     "미국 연방준비제도": [
@@ -3359,6 +3359,16 @@
     ],
     "뉴시스 경제": [
       {
+        "title": "\"5년 버텼는데 더 힘들어진다\"…주담대 165조 금리 재산정에 영끌족 비상",
+        "description": "뉴시스 경제 | 12-12 13:40 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906244",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-12T13:40:00+09:00",
+        "language": "ko",
+        "status": "ok"
+      },
+      {
         "title": "한국 부동산 붕괴 경고 나왔다?…\"영끌족, 5억 빚 어떻게 갚나\"",
         "description": "뉴시스 경제 | 12-12 13:21 KST | 원문 제목",
         "url": "https://www.newsis.com/view/NISX20261212_0003906243",
@@ -3847,16 +3857,6 @@
         "publishedAt": "2026-12-11T15:09:37+09:00",
         "language": "ko",
         "status": "ok"
-      },
-      {
-        "title": "공정위, 소비자중심경영 118개사 지정…우수기업 등 13점 포상",
-        "description": "뉴시스 경제 | 12-11 15:09 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261211_0003905630",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-11T15:09:03+09:00",
-        "language": "ko",
-        "status": "ok"
       }
     ],
     "한국은행 경제통계": [],
@@ -3866,42 +3866,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 13,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "count": 12,
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 82,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 58,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "count": 57,
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00"
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00"
     }
   },
   "glossary": [
@@ -3950,7 +3950,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-12",
-      "updatedAt": "2026-12-12 13:38 KST",
+      "updatedAt": "2026-12-12 13:48 KST",
       "news": [
         {
           "title": "美 연준 월러 이사 \"트럼프 금리 인하 촉구 이메일, 읽고 삭제했다\"",
@@ -3991,6 +3991,33 @@
     }
   ],
   "stories": [
+    {
+      "id": "a706993c7f6f175cd36d",
+      "title": "\"5년 버텼는데 더 힘들어진다\"…주담대 165조 금리 재산정에 영끌족 비상",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-12T13:40:00+09:00",
+      "lastAt": "2026-12-12T13:40:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"5년 버텼는데 더 힘들어진다\"…주담대 165조 금리 재산정에 영끌족 비상",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906244",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-12T13:40:00+09:00",
+          "status": "ok",
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": true,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
     {
       "id": "fa2d207408f1f764d136",
       "title": "특정 질병 걸리면 '자동 산재'…비상 걸린 기업들",
@@ -5583,33 +5610,6 @@
       ],
       "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "c440ebe822a0db30008f",
-      "title": "[올댓차이나] 대만 증시, 美 반도체주 약세에 급반락 마감…5.31%↓",
-      "topic": "금융시장",
-      "firstAt": "2026-12-11T20:31:01+09:00",
-      "lastAt": "2026-12-11T20:31:01+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[올댓차이나] 대만 증시, 美 반도체주 약세에 급반락 마감…5.31%↓",
-          "url": "https://www.newsis.com/view/NISX20261211_0003906137",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-11T20:31:01+09:00",
-          "status": "ok",
-          "topic": "금융시장",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     }
   ],
   "topicWatch": [
@@ -5939,7 +5939,15 @@
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
     }
   ],
-  "attentionCandidates": [],
+  "attentionCandidates": [
+    {
+      "title": "\"5년 버텼는데 더 힘들어진다\"…주담대 165조 금리 재산정에 영끌족 비상",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906244",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-12T13:40:00+09:00",
+      "method": "최근 4시간 제목 표현 감지 · 긴급 사실 및 영향 미확인"
+    }
+  ],
   "calendarBySource": {
     "BLS": [],
     "BEA": [
@@ -6152,13 +6160,13 @@
     "BEA": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00",
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-12T13:38:36.214738+09:00",
+      "lastSuccess": "2026-12-12T13:48:13.218122+09:00",
       "error": null
     }
   },
@@ -6411,11 +6419,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-12T13:38:36.214738+09:00",
+    "lastSuccess": "2026-12-12T13:48:13.218122+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-12T13:38:36.214738+09:00",
+    "checkedAt": "2026-12-12T13:48:13.218122+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -6459,7 +6467,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "일정 · BEA": {
