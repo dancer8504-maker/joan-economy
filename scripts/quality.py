@@ -35,10 +35,17 @@ def validate(d,now):
     for e in d.get("primaryEvidence",[]):
         need(safe(e["url"]) and date.fromisoformat(e["date"])<=now.date() and 0<=e["lower"]<=e["upper"]<=25,"invalid primary record")
     need(len(d.get("companyCatalog",[]))==7,"company catalog")
+    for m in d.get("macroIndicators",[]):
+        need(safe(m["url"]),"macro source")
+        if m["value"] is not None:
+            need(type(m["value"]) in (int,float) and math.isfinite(m["value"]),"macro value")
+            need(m["period"]<now.strftime("%Y-%m"),"future macro month")
+        if m["previousValue"] is not None:
+            need(type(m["previousValue"]) in (int,float) and math.isfinite(m["previousValue"]),"macro previous")
 def diagnostics(d,previous,now):
     old=previous.get("systemHealth",{}).get("sources",{})
     current={}
-    for prefix,key in (("뉴스","newsHealth"),("일정","calendarHealth")):
+    for prefix,key in (("뉴스","newsHealth"),("일정","calendarHealth"),("공식 월간통계","macroHealth")):
         for name,v in d.get(key,{}).items(): current[prefix+" · "+name]=v["status"]
     for m in d["markets"]: current["시장 · "+m["name"]]=m["status"]
     current["공식 원문 · FOMC"]=d["evidenceHealth"]["status"]

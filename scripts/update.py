@@ -6,6 +6,7 @@ if __package__:
     from .companies import catalog, company_links
     from .evidence import fetch_fomc, combine_evidence, classify
     from .quality import validate, diagnostics
+    from .macro import SERIES as MACRO_SERIES, fetch as fetch_macro, combine_macro
     from .calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from .trends import points, merge_history, trend_stats, same_series
 else:
@@ -14,6 +15,7 @@ else:
     from companies import catalog, company_links
     from evidence import fetch_fomc, combine_evidence, classify
     from quality import validate, diagnostics
+    from macro import SERIES as MACRO_SERIES, fetch as fetch_macro, combine_macro
     from calendar_data import SOURCES as CALENDAR_SOURCES, fetch_calendar, combine_calendars, attention_candidates
     from trends import points, merge_history, trend_stats, same_series
 import io
@@ -475,6 +477,8 @@ def main(path=Path("data/latest.json")):
     evidence=run_jobs({'FOMC':lambda:fetch_fomc(now,download)})['FOMC']
     result.update(combine_evidence(previous,evidence,now))
     classify(result['news'],result['primaryEvidence'])
+    macro=run_jobs({c:(lambda c=c:fetch_macro(c,now,download)) for c in MACRO_SERIES})
+    result.update(combine_macro(previous,macro,now))
     result['systemHealth']=diagnostics(result,previous,now)
     validate(result,now)
     path.parent.mkdir(parents=True,exist_ok=True)

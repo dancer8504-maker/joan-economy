@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #17
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.0.2</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.1</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -182,6 +182,13 @@ function attentionSection(){
  return '<section><h2>긴급 확인 후보</h2><p class="status">최근 4시간 수집된 제목의 긴급 표현입니다. 사실 확인·푸시 알림이 아닙니다. 서버는 4시간 간격으로 갱신됩니다.</p>'+
  (rows.length?rows.map(x=>'<article class="news"><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+' · '+esc(x.method)+'</p></article>').join(''):'<p>감지된 표현 없음 · 긴급뉴스가 없다는 보장은 아님</p>')+'</section>';
 }
+function macroSection(){
+ const rows=data?.macroIndicators??[];
+ return '<section><h2>미국 물가·고용 공식 통계</h2><p class="status">BLS 월간 시계열 · 실제 발표일과 예상값 아님 · 기준 월과 산식에 주의 · 이전 수치는 수정될 수 있습니다.</p>'+
+ (rows.length?rows.map(x=>'<article class="news"><b>'+esc(x.name)+'</b><p><strong>'+fmt(x.value)+' '+esc(x.unit)+'</strong> · '+esc(x.period??'기준 월 미확인')+'</p>'+
+ '<p class="status">'+esc(x.kind)+' · '+esc(({ok:'수집 정상',delayed:'기준 월 지연',previous:'수집 실패 · 이전 자료',unavailable:'미수집'})[x.status]??'미확인')+(x.preliminary?' · 잠정값 포함':'')+'</p>'+
+ '<p>이전 월 '+esc(x.previousPeriod??'미확인')+' · '+fmt(x.previousValue)+' '+esc(x.unit)+'</p><p>'+esc(x.meaning)+'</p>'+safeLink(x.url,'BLS 공식 통계')+'</article>').join(''):'<p>공식 월간 통계 수신 대기</p>')+'</section>';
+}
 function primarySection(){
  const rows=data?.primaryEvidence??[];
  return '<section><h2>공식 발표 원문 확인</h2><p class="status">기사 요약과 별개로 확인한 공식 자료입니다. 다른 기사 내용에 대한 사실검증 결과는 아닙니다.</p>'+
@@ -216,7 +223,7 @@ function render(){
  <strong>${fmt(m?.value)} ${esc(m?.unit??'')}</strong>
  <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small><p class="status">${esc(m?.kind??'관측 유형 미확인')}</p>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
  }).join('')+'</div></section>';
- html+=primarySection()+attentionSection()+systemSection();
+ html+=macroSection()+primarySection()+attentionSection()+systemSection();
 
  }else{
  const config={
@@ -270,7 +277,7 @@ function validSnapshot(d){
  (m.history??[]).some(x=>!finiteDate(x.date)||!Number.isFinite(x.value))))return false;
  if(new Set(d.markets.map(m=>m.name)).size!==d.markets.length)return false;
  if(typeof d.version==='string'&&d.version.startsWith('1.')&&d.markets.length!==12)return false;
- for(const key of ['primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
+ for(const key of ['macroIndicators','primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
  if(!optionalObjects(d[key]))return false;
  }
  if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;
