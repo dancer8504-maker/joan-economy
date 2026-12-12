@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #17
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.6</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.7</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -218,6 +218,60 @@ function bookmarkSection(){
  (bookmarkError?'<p class="up">'+esc(bookmarkError)+'</p>':'')+
  (bookmarks.length?bookmarks.map(x=>'<article class="news"><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+'</p><button class="refresh" onclick="toggleBookmark(\''+x.id+'\')">저장 해제</button></article>').join(''):'<p>뉴스 검색 화면에서 기사를 저장하세요.</p>')+'</section>';
 }
+let learnQuery='',learnTopic='전체',learnLimit=12,learned=new Set(),quizPassed=new Set(),quizIndex=0,quizFeedback='',quizAnswered=false,learnError='';
+const termId=x=>typeof x==='string'&&/^[a-f0-9]{24}$/.test(x);
+try{const s=JSON.parse(localStorage.getItem('joan-learning-v1')||'{}');learned=new Set((Array.isArray(s.learned)?s.learned:[]).filter(termId).slice(0,200));quizPassed=new Set((Array.isArray(s.quizPassed)?s.quizPassed:[]).filter(termId).slice(0,200))}catch(e){learnError='학습 기록을 읽지 못했습니다.'}
+function learningRows(){return (data?.glossary??[]).filter(x=>termId(x.id)&&typeof x.example==='string')}
+function saveLearning(nextLearned,nextPassed){
+ try{localStorage.setItem('joan-learning-v1',JSON.stringify({learned:[...nextLearned],quizPassed:[...nextPassed]}));learned=nextLearned;quizPassed=nextPassed;learnError='';return true}
+ catch(e){learnError='기기 저장 공간 오류로 학습 기록을 저장하지 못했습니다.';return false}
+}
+function toggleLearned(id){
+ if(!learningRows().some(x=>x.id===id))return;
+ const next=new Set(learned);if(next.has(id))next.delete(id);else next.add(id);
+ saveLearning(next,quizPassed);refreshLearning();
+}
+function learningMatches(){
+ const q=learnQuery.normalize('NFKC').toLocaleLowerCase('ko-KR').trim();
+ return learningRows().filter(x=>(learnTopic==='전체'||x.topic===learnTopic)&&(!q||(x.term+' '+x.definition+' '+x.example).normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q)));
+}
+function learningResults(){
+ const rows=learningMatches();
+ return '<p class="status">검색 '+rows.length+'건</p>'+rows.slice(0,learnLimit).map(x=>'<details><summary>'+esc(x.term)+(learned.has(x.id)?' · 학습 완료':'')+'</summary><p>'+esc(x.definition)+'</p><p><b>예시(설명용)</b> '+esc(x.example)+'</p><button class="refresh" aria-pressed="'+learned.has(x.id)+'" onclick="toggleLearned(\''+x.id+'\')">'+(learned.has(x.id)?'완료 취소':'학습 완료')+'</button></details>').join('')+(rows.length>learnLimit?'<button class="refresh" onclick="moreLearning()">12개 더 보기</button>':'')+(rows.length?'':'<p>검색 결과 없음</p>');
+}
+function refreshLearning(){const a=document.getElementById('learn-results'),b=document.getElementById('learn-progress'),c=document.getElementById('learn-quiz');if(a)a.innerHTML=learningResults();if(b)b.innerHTML=learningProgress();if(c)c.innerHTML=quizView()}
+function setLearnQuery(v){learnQuery=String(v).slice(0,100);learnLimit=12;refreshLearning()}
+function setLearnTopic(v){if(searchTopics.includes(v)){learnTopic=v;learnLimit=12;refreshLearning()}}
+function moreLearning(){learnLimit+=12;refreshLearning()}
+function learningProgress(){const rows=learningRows();return '<p>학습 완료 '+rows.filter(x=>learned.has(x.id)).length+'/'+rows.length+' · 퀴즈 정답 용어 '+rows.filter(x=>quizPassed.has(x.id)).length+'/'+rows.length+'</p>'+(learnError?'<p class="up">'+esc(learnError)+'</p>':'')}
+function quizData(){
+ const rows=learningRows();if(rows.length<3)return null;
+ const target=rows[quizIndex%rows.length];const others=rows.filter(x=>x.topic===target.topic&&x.id!==target.id);
+ if(others.length<2)return null;
+ const choices=[target,others[quizIndex%others.length],others[(quizIndex+1)%others.length]];
+ const shift=quizIndex%3;return {target,choices:choices.slice(shift).concat(choices.slice(0,shift))};
+}
+function quizView(){
+ const q=quizData();if(!q)return '<p>퀴즈 자료 수신 대기</p>';
+ return '<p><b>다음 설명에 해당하는 용어는?</b></p><p>'+esc(q.target.definition)+'</p><div class="periods">'+q.choices.map(x=>'<button '+(quizAnswered?'disabled':'')+' onclick="answerQuiz(\''+x.id+'\')">'+esc(x.term)+'</button>').join('')+'</div><p role="status">'+esc(quizFeedback||'정답을 선택하세요.')+'</p><button class="refresh" onclick="nextQuiz()">다음 문제</button>';
+}
+function answerQuiz(id){
+ const q=quizData();if(!q||quizAnswered||!q.choices.some(x=>x.id===id))return;
+ quizAnswered=true;const correct=id===q.target.id;
+ quizFeedback=(correct?'정답입니다. ':'정답은 '+q.target.term+'입니다. ')+q.target.example;
+ if(correct)saveLearning(learned,new Set([...quizPassed,id]));refreshLearning();
+}
+function nextQuiz(){quizIndex++;quizAnswered=false;quizFeedback='';refreshLearning()}
+function learningSection(){
+ const rows=learningRows();
+ if(!rows.length)return '<section id="learn-section"><h2>경제 공부</h2><p>신규 학습 자료 수신 대기 · 기존 용어 설명</p>'+(data?.glossary??[]).map(x=>'<details><summary>'+esc(x.term)+'</summary><p>'+esc(x.definition)+'</p></details>').join('')+'</section>';
+ return '<section id="learn-section"><h2>경제 공부 · '+rows.length+'개 용어</h2><p class="status">초보자용 일반 개념과 가상의 설명용 예시입니다. 뉴스 사실검증이나 투자 추천이 아닙니다. 기록은 이 기기에만 저장됩니다.</p><div id="learn-progress">'+learningProgress()+'</div><h3>경제 상식 퀴즈</h3><div id="learn-quiz">'+quizView()+'</div><h3>용어 검색</h3><div class="search-controls"><input type="search" aria-label="경제용어 검색" maxlength="100" placeholder="용어·설명 검색" value="'+esc(learnQuery)+'" oninput="setLearnQuery(this.value)"><select aria-label="경제용어 분야" onchange="setLearnTopic(this.value)">'+searchTopics.filter(x=>x!=='기타 경제').map(t=>'<option'+(learnTopic===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div><div id="learn-results">'+learningResults()+'</div></section>';
+}
+function newsLearning(x){
+ const ids=Array.isArray(x.learningTerms)?x.learningTerms:[];const rows=learningRows().filter(r=>ids.includes(r.id));
+ return rows.length?'<details><summary>관련 경제용어 '+rows.length+'개</summary>'+rows.map(r=>'<p><b>'+esc(r.term)+'</b> · '+esc(r.definition)+'<br><span class="status">예시: '+esc(r.example)+'</span></p>').join('')+'</details>':'';
+}
+function openLearning(){changeTab('뉴스');const el=document.getElementById('learn-section');if(el?.scrollIntoView)el.scrollIntoView({block:'start'})}
 function newsAge(x){return x.status==='previous'?(x.cacheReason==='source_error'?' · 출처 장애 시 보존 기사':x.cacheReason==='older'?' · 24시간 초과 보관 기사':' · 이전 기사'):'';}
 function insightView(x,compact=false){
  const a=x.insight;
@@ -239,7 +293,7 @@ function newsCard(x,i){
  (c.term?'<details><summary>쉬운 용어: '+esc(c.term)+'</summary>'+esc(c.definition)+'</details>':'')+
  (c.industry?'<details><summary>관련 산업 이해하기</summary>'+esc(c.industry)+' · '+esc(c.industryContext)+'</details>':'')+
  '<p class="status">'+esc(c.method)+'</p>':'')+
- insightView(x)+
+ insightView(x)+newsLearning(x)+
  (x.headlineType?'<p class="status">'+esc(x.headlineType)+'</p>':'')+
  (Array.isArray(x.primaryReferences)&&x.primaryReferences.length?'<details><summary>관련 공식 자료 · 기사 검증 아님</summary>'+x.primaryReferences.map(y=>'<p>'+safeLink(y.url,y.title)+' · '+esc(y.date)+'</p>').join('')+'<p class="status">'+esc(x.evidenceNotice)+'</p></details>':'')+
  safeLink(x.url,'원문 보기')+
@@ -354,7 +408,7 @@ function render(){
  let html='';
  if(current==='홈'){
  html=`<section><h2>오늘의 세계 경제</h2>
- <p>${esc(data?.summary??'브리핑 수신 대기')}</p></section><div id="breaking-panel">${attentionSection()}</div>${quickBrief()}
+ <p>${esc(data?.summary??'브리핑 수신 대기')}</p><button class="refresh" onclick="openLearning()">경제 공부 · 용어와 퀴즈</button></section><div id="breaking-panel">${attentionSection()}</div>${quickBrief()}
  <section><h2>세계 시장지표</h2><p class="status">실시간 시세 아님 · 휴장일과 누락일은 채우지 않습니다. 유가는 현물·뉴스는 다른 계약이나 시점일 수 있으며 직접 비교하지 않습니다. 기간은 각 지표의 마지막 관측일 기준입니다. 그래프는 지표별 상대 축이며 점은 실제 관측값입니다.</p><div class="periods">${[7,30,90].map(n=>`<button aria-pressed="${period===n}" onclick="setPeriod(${n})">${n}일</button>`).join("")}</div><div class="grid">`;
  html+=markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n);
@@ -395,7 +449,7 @@ function render(){
  }
  if(current==='뉴스'){
  html+=searchSection()+storySection()+topicSection();
- html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
+ html+=learningSection();
  }
  if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+newsAge(x)+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상 · 최근 24시간 수집 '+(h.count??0)+'건':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
  }
@@ -422,6 +476,8 @@ function validSnapshot(d){
  }
  if(d.koreaIndicators&&!d.koreaIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.searchIndex!=null&&(!Array.isArray(d.searchIndex)||d.searchIndex.length>1200||d.searchIndex.some(x=>!x||typeof x.title!=='string'||typeof x.source!=='string'||typeof x.id!=='string'||!/^[a-f0-9]{24}$/.test(x.id)||!safeLink(x.url,'원문')||!Array.isArray(x.regions)||!x.regions.length||!x.regions.every(r=>searchRegions.includes(r))||!searchTopics.includes(x.topic)||!['ok','previous'].includes(x.status)||!Number.isFinite(Date.parse(x.publishedAt)))||new Set(d.searchIndex.map(x=>x.id)).size!==d.searchIndex.length))return false;
+ if(d.glossary!=null&&(!Array.isArray(d.glossary)||d.glossary.length>200||d.glossary.some(x=>typeof x.term!=='string'||typeof x.definition!=='string'||(x.id!=null&&(!termId(x.id)||typeof x.example!=='string')))))return false;
+ if(d.news.some(n=>n.learningTerms!=null&&(!Array.isArray(n.learningTerms)||n.learningTerms.length>3||!n.learningTerms.every(id=>termId(id)&&(d.glossary??[]).some(x=>x.id===id)))))return false;
  if(d.news.some(n=>n.insight!=null&&(!Array.isArray(n.insight.observations)||n.insight.observations.length>3||!n.insight.observations.every(r=>r&&Number.isFinite(r.value)&&typeof r.period==='string'&&typeof r.url==='string'))))return false;
  if(d.macroIndicators&&!d.macroIndicators.every(x=>optionalObjects(x.history)&&(x.history??[]).every(r=>typeof r.period==='string'&&Number.isFinite(r.value))))return false;
  if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;

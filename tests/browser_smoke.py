@@ -42,6 +42,23 @@ try {
  check(JSON.parse(localStorage.getItem('joan-watch-v1')).includes('005930'),'watchlist');
  toggleWatch('005930');
  changeTab('홈');
+ check(content.textContent.includes('경제 공부 · 용어와 퀴즈'),'learning shortcut');
+ data={...data,glossary:[{id:'111111111111111111111111',term:'기준금리',topic:'금리·통화정책',definition:'정책금리',example:'가상 예시'},{id:'222222222222222222222222',term:'중앙은행',topic:'금리·통화정책',definition:'통화정책 기관',example:'기관 예시'},{id:'333333333333333333333333',term:'금리',topic:'금리·통화정책',definition:'이자 비율',example:'이자 예시'}]};
+ openLearning();
+ check(content.querySelector('#learn-section'),'learning section');
+ const input=content.querySelector('[aria-label="경제용어 검색"]');
+ input.value='중앙은행';
+ input.dispatchEvent(new Event('input'));
+ check(content.querySelector('#learn-results').textContent.includes('검색 1건'),'learning search');
+ content.querySelector('#learn-quiz button').click();
+ check(content.querySelector('#learn-quiz [role="status"]').textContent.includes('정답입니다'),'quiz answer');
+ check(JSON.parse(localStorage.getItem('joan-learning-v1')).quizPassed.length===1,'quiz persist');
+ content.querySelector('#learn-results button').click();
+ check(JSON.parse(localStorage.getItem('joan-learning-v1')).learned.length===1,'progress persist');
+ data={...data,glossary:[{term:'이전 용어',definition:'이전 설명'}]};
+ render();
+ check(content.querySelector('#learn-section').textContent.includes('이전 설명'),'legacy glossary');
+ changeTab('홈');
  document.documentElement.setAttribute('data-browser-smoke','PASS');
 } catch(e) {document.documentElement.setAttribute('data-browser-smoke','FAIL '+e.message)}
 </script>"""
@@ -66,6 +83,6 @@ with tempfile.TemporaryDirectory() as temp:
             print(result.stdout[:2000])
             print(result.stderr[-2000:])
             raise RuntimeError("Browser smoke failed")
-        print("REAL_BROWSER PASS: home, market slots, five tabs, chart period, local watchlist")
+        print("REAL_BROWSER PASS: home, market slots, five tabs, chart period, local watchlist, learning search, quiz and progress, legacy glossary")
     finally:
         server.shutdown()
