@@ -1,4 +1,4 @@
-# JOAN ECONOMY v0.2
+# JOAN ECONOMY v0.3
 개인 비영리 경제정보 PWA. 무료 소스, Python 표준 라이브러리.
 
 - 기존 5개 탭, 5분마다 화면 새로고침, 4시간마다 서버 수집(기존 일정) 유지.
@@ -8,3 +8,6 @@
 - ECB 환율은 EUR 기준 교차 계산으로 FRED 관측 시점과 다를 수 있다. EIA 유가는 주간 공개되는 일별 현물이며 실시간 선물이 아니다. 이용조건: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html , https://www.eia.gov/about/copyrights_reuse.php .
 - 실데이터 검증: PR의 live-smoke 작업은 임시 파일만 생성하고 실제 출처별 결과와 기준일을 기록한다. 배포 및 운영 데이터 수정 없음. 미설정 6개는 공식 링크로 직접 조회 가능.
 - 테스트: python3 -m unittest discover -s tests -v. 배포 시 PNG 아이콘 생성. Chrome 홈 화면 추가 / 설치.
+
+- v0.3: 제목 기반 주제 중요도·다양성 선별, 일반 경제원리 설명, 경제용어 8개, 관련 산업의 일반 영향 경로, 일별 브리핑 14일. 실제 뉴스 요약·번역·사실확인은 미구현이며 원문과 구분한다.
+- 루트에 PNG 아이콘을 저장하여 브랜치 기반 Pages 배포에서도 설치 파일 제공. main 코드 변경 시 자동 갱신 작업 실행. PR 실데이터 검증은 기존 스냅샷의 복사본에서 실행.
