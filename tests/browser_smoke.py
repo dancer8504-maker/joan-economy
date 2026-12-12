@@ -67,6 +67,20 @@ try {
  render();
  check(content.querySelector('#learn-section').textContent.includes('이전 설명'),'legacy glossary');
  changeTab('홈');
+ document.getElementById('settings-toggle').click();
+ check(!document.getElementById('settings-panel').hidden,'settings open');
+ setAppearance('dark','xl');
+ check(document.documentElement.getAttribute('data-theme')==='dark','theme');
+ check(document.documentElement.getAttribute('data-font')==='xl','font');
+ check(makeBackup(),'backup create');
+ const box=document.getElementById('backup-text'),back=JSON.parse(box.value);
+ back.watch=['005930'];box.value=JSON.stringify(back);
+ check(restoreBackup(),'backup restore');
+ check(JSON.parse(localStorage.getItem('joan-watch-v1')).includes('005930'),'restored watch');
+ back.version=99;box.value=JSON.stringify(back);
+ check(!restoreBackup(),'invalid backup rejected');
+ check(JSON.parse(localStorage.getItem('joan-watch-v1')).includes('005930'),'existing record retained');
+ setAppearance('light','normal');
  document.documentElement.setAttribute('data-browser-smoke','PASS');
 } catch(e) {document.documentElement.setAttribute('data-browser-smoke','FAIL '+e.message)}
 </script>"""
@@ -91,6 +105,6 @@ with tempfile.TemporaryDirectory() as temp:
             print(result.stdout[:2000])
             print(result.stderr[-2000:])
             raise RuntimeError("Browser smoke failed")
-        print("REAL_BROWSER PASS: home, market slots, five tabs, chart period, local watchlist, learning search, quiz and progress, legacy glossary")
+        print("REAL_BROWSER PASS: home, market slots, five tabs, chart period, local watchlist, learning search, quiz and progress, legacy glossary, appearance and backup merge")
     finally:
         server.shutdown()
