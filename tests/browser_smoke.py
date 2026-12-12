@@ -1,0 +1,64 @@
+"""Real Chromium smoke test against a temporary local copy. No production writes."""
+import functools
+import http.server
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import threading
+
+root=Path(__file__).resolve().parents[1]
+chrome=shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+if not chrome:
+    raise RuntimeError("Chromium browser not installed")
+snapshot=json.loads((root/"data/latest.json").read_text(encoding="utf-8"))
+payload=json.dumps(snapshot,ensure_ascii=False).replace("<","\\u003c")
+before="<script>localStorage.setItem('joan-last',JSON.stringify("+payload+"));</script>"
+after="""<script>
+try {
+ const check=(c,m)=>{if(!c)throw Error(m)};
+ const content=document.getElementById('content');
+ check(content.textContent.includes('5분 경제 브리핑'),'home');
+ check(content.querySelectorAll('.metric').length===12,'market slots');
+ const nav=[...document.querySelectorAll('#nav button')];
+ check(nav.length===5,'nav count');
+ for(const name of ['뉴스','국내주식','일정','보관함','홈']){
+   [...document.querySelectorAll('#nav button')].find(b=>b.textContent.trim()===name).click();
+   check(content.querySelector('section'),name);
+ }
+ setPeriod(90);
+ check(content.querySelector('[aria-pressed=true]').textContent.includes('90'),'period');
+ changeTab('국내주식');
+ toggleWatch('005930');
+ check(JSON.parse(localStorage.getItem('joan-watch-v1')).includes('005930'),'watchlist');
+ toggleWatch('005930');
+ changeTab('홈');
+ document.documentElement.setAttribute('data-browser-smoke','PASS');
+} catch(e) {document.documentElement.setAttribute('data-browser-smoke','FAIL '+e.message)}
+</script>"""
+with tempfile.TemporaryDirectory() as temp:
+    d=Path(temp)
+    for name in ("manifest.webmanifest","sw.js","icon-192.png","icon-512.png"):
+        shutil.copy(root/name,d/name)
+    (d/"data").mkdir()
+    shutil.copy(root/"data/latest.json",d/"data/latest.json")
+    html=(root/"index.html").read_text(encoding="utf-8")
+    html=html.replace("<script>",before+"<script>",1).replace("</body>",after+"</body>",1)
+    (d/"index.html").write_text(html,encoding="utf-8")
+    handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=temp)
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),handler)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        url=f"http://127.0.0.1:{server.server_port}/"
+        result=subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage",
+            "--disable-background-networking","--window-size=412,915","--virtual-time-budget=6000",
+            "--user-data-dir="+str(d/"profile"),"--dump-dom",url],capture_output=True,text=True,timeout=60)
+        if result.returncode or 'data-browser-smoke="PASS"' not in result.stdout:
+            print(result.stdout[:2000])
+            print(result.stderr[-2000:])
+            raise RuntimeError("Browser smoke failed")
+        print("REAL_BROWSER PASS: home, market slots, five tabs, chart period, local watchlist")
+    finally:
+        server.shutdown()

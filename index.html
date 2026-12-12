@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#10243c">
 <title>JOAN ECONOMY</title>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -50,7 +51,7 @@ details summary{cursor:pointer;font-weight:bold}
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.0</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.0.1</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -69,7 +70,7 @@ const markets=[
 '니케이 225','상하이종합','원/달러','달러/엔',
 '미국 10년 국채금리','WTI','브렌트유','금'
 ];
-const safeLink=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}catch(e){return ''}};
+const safeLink=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}catch(e){return ''}};
 const tabs=['홈','뉴스','국내주식','일정','보관함'];
 let current='홈', data=null, period=30;
 let watch=new Set(); let onlyWatch=false, watchError='';
@@ -190,6 +191,14 @@ function systemSection(){
  return '<section><h2>수집 상태</h2><p>수집 장애·지연 '+esc(h.degraded)+'개 · 권한/출처 미설정 '+esc(h.unconfigured)+'개</p><p class="status">'+esc(h.checkedAt)+' · '+esc(h.method)+'</p><details><summary>출처별 상태 및 연속 실패 횟수</summary>'+
  Object.entries(h.sources??{}).map(([k,v])=>'<p class="status">'+esc(k)+' · '+esc(({ok:'정상',error:'오류',delayed:'지연',unconfigured:'미설정'})[v.status]??v.status)+' · 연속 실패 '+esc(v.consecutiveFailures)+(v.recovered?' · 복구 확인':'')+'</p>').join('')+'</details></section>';
 }
+function quickBrief(){
+ const list=data?.news??[];
+ return '<section><h2>5분 경제 브리핑</h2><p class="status">최신 핵심 제목과 경제원리 · 기사 사실검증 완료를 뜻하지 않습니다.</p>'+
+ (list.length?list.map((x,i)=>'<article class="news"><span class="tag">'+esc(x.context?.topic??'경제')+'</span><h3>'+(i+1)+'. '+esc(x.title)+'</h3>'+
+ '<p class="status">'+esc(x.source??'출처 미확인')+(x.status==='previous'?' · 이전 기사':'')+'</p>'+
+ (x.context?.why?'<p>'+esc(x.context.why)+'</p>':'')+safeLink(x.url,'원문 보기')+'</article>').join(''):'<p>뉴스 자료 수신 대기</p>')+
+ '<p><button class="refresh" onclick="changeTab(\'뉴스\')">뉴스·용어 해설 더 보기</button></p></section>';
+}
 function render(){
  document.getElementById('nav').innerHTML=tabs.map(t=>
  `<button class="${t===current?'active':''}"
@@ -197,7 +206,7 @@ function render(){
  let html='';
  if(current==='홈'){
  html=`<section><h2>오늘의 세계 경제</h2>
- <p>${esc(data?.summary??'검증된 브리핑 수신 대기')}</p></section>
+ <p>${esc(data?.summary??'브리핑 수신 대기')}</p></section>${quickBrief()}
  <section><h2>세계 시장지표</h2><p class="status">실시간 시세 아님 · 휴장일과 누락일은 채우지 않습니다. 그래프는 지표별 상대 축이며 점은 실제 관측값입니다.</p><div class="periods">${[7,30,90].map(n=>`<button aria-pressed="${period===n}" onclick="setPeriod(${n})">${n}일</button>`).join("")}</div><div class="grid">`;
  html+=markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n);
@@ -206,8 +215,7 @@ function render(){
  <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
  }).join('')+'</div></section>';
  html+=primarySection()+attentionSection()+systemSection();
- const list=data?.news??[];
- if(list.length)html+='<section><h2>핵심 경제뉴스 '+list.length+'건</h2><p class="status">'+esc(data?.selectionMethod??'최근 기사')+'</p>'+list.map(newsCard).join('')+'</section>';
+
  }else{
  const config={
  '뉴스':['핵심 경제뉴스 · 최대 5건','news'],
@@ -246,16 +254,30 @@ function render(){
 }
 function changeTab(t){current=t;render()}
 function validSnapshot(d){
- if(!d||typeof d.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(d.updatedAt)||!Number.isFinite(Date.parse(d.updatedAt.replace(' KST','+09:00').replace(' ','T')))||!Array.isArray(d.markets)||!Array.isArray(d.news))return false;
- if(!d.markets.every(m=>m&&typeof m.name==='string'&&(m.value==null||Number.isFinite(m.value))&&(!m.history||Array.isArray(m.history))))return false;
- if(!d.news.every(n=>n&&typeof n.title==='string'))return false;
+ const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ const objects=x=>Array.isArray(x)&&x.every(object);
+ const optionalObjects=x=>x==null||objects(x);
+ const titled=x=>object(x)&&typeof x.title==='string';
+ const finiteDate=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
+ if(!object(d)||typeof d.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(d.updatedAt)||!finiteDate(d.updatedAt.replace(' KST','+09:00').replace(' ','T')))return false;
+ if(!objects(d.markets)||!Array.isArray(d.news)||!d.news.every(titled))return false;
+ if(d.markets.some(m=>!markets.includes(m.name)||(m.value!=null&&!Number.isFinite(m.value))||!optionalObjects(m.history)||
+ (m.history??[]).some(x=>!finiteDate(x.date)||!Number.isFinite(x.value))))return false;
+ if(new Set(d.markets.map(m=>m.name)).size!==d.markets.length)return false;
+ if(typeof d.version==='string'&&d.version.startsWith('1.')&&d.markets.length!==12)return false;
  for(const key of ['primaryEvidence','economicCalendar','calendarChanges','calendarLinks','attentionCandidates','stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
- if(d[key]!=null&&(!Array.isArray(d[key])||!d[key].every(x=>x&&typeof x==='object')))return false;
+ if(!optionalObjects(d[key]))return false;
  }
- if(d.economicCalendar&&!d.economicCalendar.every(x=>typeof x.scheduledAt==='string'&&Number.isFinite(Date.parse(x.scheduledAt))))return false;
+ if(d.economicCalendar&&!d.economicCalendar.every(x=>finiteDate(x.scheduledAt)))return false;
  if(d.companyCatalog&&!d.companyCatalog.every(c=>typeof c.code==='string'&&/^\d{6}$/.test(c.code)))return false;
- if(d.topicWatch&&!d.topicWatch.every(g=>Array.isArray(g.articles)))return false;
- if(d.briefingHistory&&!d.briefingHistory.every(b=>Array.isArray(b.news)))return false;
+ if(d.topicWatch&&!d.topicWatch.every(g=>objects(g.articles)))return false;
+ if(d.stories&&!d.stories.every(g=>objects(g.articles)&&(!g.flags||Array.isArray(g.flags))))return false;
+ if(d.briefingHistory&&!d.briefingHistory.every(b=>objects(b.news)))return false;
+ if(![...d.news,...(d.stocks??[]),...(d.events??[]),...(d.archive??[])].every(n=>optionalObjects(n.related)&&optionalObjects(n.primaryReferences)))return false;
+ for(const key of ['newsHealth','calendarHealth']){
+ if(d[key]!=null&&(!object(d[key])||!Object.values(d[key]).every(object)))return false;
+ }
+ if(d.systemHealth!=null&&(!object(d.systemHealth)||!object(d.systemHealth.sources)||!Object.values(d.systemHealth.sources).every(object)))return false;
  return true;
 }
 async function loadData(){
@@ -267,7 +289,9 @@ async function loadData(){
  if(!validSnapshot(next))
  throw Error('데이터 형식 오류');
  if(data?.updatedAt>next.updatedAt)throw Error('이전 스냅샷');
+ const prior=data;
  data=next;
+ try{render()}catch(e){data=prior;throw Error('화면 생성 실패')}
  try{localStorage.setItem('joan-last',JSON.stringify(data))}catch(e){}
  const stamp=Date.parse(data.updatedAt.replace(' KST','+09:00').replace(' ','T'));
  status.textContent=(Number.isFinite(stamp)&&Date.now()-stamp>8*3600000?'자료 갱신 지연 · ':'최근 자료 갱신: ')+data.updatedAt;
