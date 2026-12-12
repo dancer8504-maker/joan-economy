@@ -36,12 +36,21 @@ details{margin:10px 0;line-height:1.65}
 details summary{cursor:pointer;font-weight:bold}
 .metric strong{overflow-wrap:anywhere}
 .metric a{display:block;margin-top:5px;font-size:12px}
+.chart{width:100%;height:auto;display:block;background:#fff;border-radius:7px;margin:6px 0}
+.up{color:#b42318}.down{color:#1757a5}.flat{color:#475569}
+.periods{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.periods button{border:1px solid #cad5e1;background:#fff;color:#17263b;border-radius:7px;padding:8px 12px}
+.periods button[aria-pressed="true"]{background:#10243c;color:white}
+.history-values{max-height:160px;overflow:auto;font-size:12px}
+.history-values table{width:100%;border-collapse:collapse}
+.history-values td{padding:3px 2px;border-bottom:1px solid #eee}
+@media(max-width:350px){.grid{grid-template-columns:1fr}}
 .refresh{border:0;background:#1763c6;color:white;border-radius:8px;padding:10px 16px}
 </style>
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v0.3</small></h1>
+<h1>JOAN ECONOMY <small class="version">v0.4</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -62,11 +71,35 @@ const markets=[
 ];
 const safeLink=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}catch(e){return ''}};
 const tabs=['홈','뉴스','국내주식','일정','보관함'];
-let current='홈', data=null;
+let current='홈', data=null, period=30;
 const esc=v=>String(v??'미확인').replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;',
 '"':'&quot;',"'":'&#39;'
 }[c]));
+const fmt=v=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('ko-KR',{maximumFractionDigits:4}):'—';
+function historyPoints(m,days){
+ if(!m||m.status==='unconfigured'||!m.date)return [];
+ const end=Date.parse(m.date+'T00:00:00Z');
+ return (Array.isArray(m.history)?m.history:[]).filter(p=>{
+ const d=Date.parse(p.date+'T00:00:00Z');
+ return Number.isFinite(d)&&Number.isFinite(p.value)&&d<=end&&d>=end-(days-1)*86400000;
+ }).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function trendView(m){
+ const rows=historyPoints(m,period),t=m?.trends?.[String(period)];
+ if(rows.length<2)return '<p class="status">추세 관측값 '+rows.length+'개 · 그래프 표시 대기</p>';
+ const min=Math.min(...rows.map(x=>x.value)),max=Math.max(...rows.map(x=>x.value));
+ const span=max-min, start=Date.parse(rows[0].date),end=Date.parse(rows[rows.length-1].date);
+ const coords=rows.map(p=>[8+(Date.parse(p.date)-start)/Math.max(end-start,1)*144,span?8+(max-p.value)/span*52:34]);
+ const line=coords.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ');
+ const change=t?.change,cls=change>0?'up':change<0?'down':'flat';
+ const label=Number.isFinite(change)?(change>0?'+':'')+fmt(change)+(t.changeUnit??''):'비교 불가';
+ return '<svg class="chart" viewBox="0 0 160 68" role="img" aria-label="동일 출처 실제 관측값 추세"><polyline fill="none" stroke="#64748b" stroke-width="1.5" points="'+line+'"/>'+
+ coords.map(p=>'<circle fill="#1763c6" cx="'+p[0].toFixed(2)+'" cy="'+p[1].toFixed(2)+'" r="1.8"/>').join('')+'</svg>'+
+ '<small class="'+cls+'"><b>'+period+'일 범위 '+esc(label)+'</b></small><br><small>'+esc(rows[0].date)+' ~ '+esc(rows[rows.length-1].date)+' · '+rows.length+'개</small>'+
+ '<details><summary class="status">관측값 보기 (최저 '+fmt(min)+' / 최고 '+fmt(max)+')</summary><div class="history-values"><table>'+rows.slice().reverse().map(p=>'<tr><td>'+esc(p.date)+'</td><td>'+fmt(p.value)+'</td></tr>').join('')+'</table></div></details>';
+}
+function setPeriod(n){if([7,30,90].includes(n)){period=n;render()}}
 function newsCard(x,i){
  const c=x.context;
  const meta=(x.status==='previous'?' · 이전 기사':'');
@@ -88,12 +121,12 @@ function render(){
  if(current==='홈'){
  html=`<section><h2>오늘의 세계 경제</h2>
  <p>${esc(data?.summary??'검증된 브리핑 수신 대기')}</p></section>
- <section><h2>세계 시장지표</h2><div class="grid">`;
+ <section><h2>세계 시장지표</h2><p class="status">실시간 시세 아님 · 휴장일과 누락일은 채우지 않습니다. 그래프는 지표별 상대 축이며 점은 실제 관측값입니다.</p><div class="periods">${[7,30,90].map(n=>`<button aria-pressed="${period===n}" onclick="setPeriod(${n})">${n}일</button>`).join("")}</div><div class="grid">`;
  html+=markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n);
  return `<div class="metric"><small>${esc(n)}</small>
- <strong>${esc(m?.value??'—')} ${esc(m?.unit??'')}</strong>
- <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'출처')}</div>`;
+ <strong>${fmt(m?.value)} ${esc(m?.unit??'')}</strong>
+ <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
  }).join('')+'</div></section>';
  const list=data?.news??[];
  if(list.length)html+='<section><h2>핵심 경제뉴스 '+list.length+'건</h2><p class="status">'+esc(data?.selectionMethod??'최근 기사')+'</p>'+list.map(newsCard).join('')+'</section>';
