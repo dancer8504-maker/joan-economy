@@ -84,6 +84,7 @@ jobs:
           JOAN_KRX_PERMISSION: ${{ vars.JOAN_KRX_PERMISSION }}
           JOAN_LICENSED_FRED: ${{ vars.JOAN_LICENSED_FRED }}
           JOAN_SHANGHAI_CSV: ${{ secrets.JOAN_SHANGHAI_CSV }}
+          JOAN_MOLIT_KEY: ${{ secrets.JOAN_MOLIT_KEY }}
         run: python3 scripts/update.py
 
       - name: Collect breaking feed
