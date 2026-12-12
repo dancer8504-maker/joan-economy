@@ -1,27 +1,21 @@
-import csv,io,re,zipfile
-from urllib.request import Request,urlopen
+import re,html,http.cookiejar
+from urllib.request import Request,build_opener,HTTPCookieProcessor
 from urllib.parse import urlencode
-from collections import Counter
 BASE="https://opendart.fss.or.kr"
-def get(path,limit):
-    with urlopen(Request(BASE+path,headers={"User-Agent":"Mozilla/5.0 JOAN research","Referer":BASE+"/disclosureinfo/fnltt/dwld/main.do"}),timeout=30) as r:
-        if not r.geturl().startswith(BASE+"/"):raise ValueError("redirect")
-        data=r.read(limit+1)
-        if len(data)>limit:raise ValueError("size")
-        return data
-html=get("/disclosureinfo/fnltt/dwld/list.do",2_000_000).decode("utf-8")
-files=dict(re.findall(r"download_ext002\('2026','TQ',\s*'(BS|PL|CF)',\s*'(2026_3Q_\w+_\d{14}\.zip)'\)",html))
-print("FILES",files)
-assert set(files)=={"BS","PL","CF"}
-for role,name in files.items():
-    raw=get("/cmm/downloadFnlttZip.do?"+urlencode({"fl_nm":name}),50_000_000)
-    print("ZIP",role,len(raw),raw[:4])
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        print("MEMBERS",[(i.filename,i.file_size) for i in z.infolist()])
-        for i in z.infolist():
-            if not i.filename.lower().endswith(".txt"):continue
-            with z.open(i) as f:
-                head=f.readline().decode("cp949","replace").strip()
-                print("HEADER",role,i.filename,head)
-                for j in range(2):
-                    print("SAMPLE",f.readline().decode("cp949","replace").strip()[:600])
+opener=build_opener(HTTPCookieProcessor(http.cookiejar.CookieJar()))
+def get(path):
+    with opener.open(Request(BASE+path,headers={"User-Agent":"Mozilla/5.0","Referer":BASE+"/disclosureinfo/fnltt/dwld/main.do"}),timeout=20) as r:
+        raw=r.read(3_000_001)
+        print("HTTP",r.status,r.headers.get("Content-Type"),r.headers.get("Content-Length"),raw[:4])
+        return raw
+main=get("/disclosureinfo/fnltt/dwld/main.do").decode("utf-8","replace")
+i=main.find("function download_ext002")
+print("FUNCTION",main[i:i+2000])
+page=get("/disclosureinfo/fnltt/dwld/list.do").decode("utf-8","replace")
+m=re.search(r"download_ext002\('2026','TQ',\s*'BS',\s*'(2026_3Q_BS_\d{14}\.zip)'\)",page)
+assert m
+raw=get("/cmm/downloadFnlttZip.do?"+urlencode({"fl_nm":m[1]}))
+if not raw.startswith(b"PK"):
+    print("RESPONSE",raw[:2000].decode("utf-8","replace"))
+else:
+    print("ZIP_HEADER_OK")
