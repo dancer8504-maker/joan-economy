@@ -22,8 +22,18 @@ class Property(unittest.TestCase):
         self.assertEqual(r["medianManwonM2"],500)
     def test_small_sample(self):
         self.assertIsNone(query("key","31200","apt","202610",lambda k,c,t,m,p:xml(c,m,n=4))["medianManwonM2"])
-    def test_land_counts_only(self):
-        self.assertIsNone(query("key","31200","land","202610",lambda k,c,t,m,p:xml(c,m))["medianManwonM2"])
+    def test_land_industrial_amounts(self):
+        for kind in ("land","industrial"):
+            r=query("key","31200",kind,"202610",lambda k,c,t,m,p:xml(c,m,cancel=True))
+            self.assertIsNone(r["medianManwonM2"])
+            self.assertEqual(r["medianDealManwon"],40000)
+            self.assertEqual(r["amountSampleCount"],5)
+    def test_amount_missing_and_small_sample(self):
+        for kind in ("apt","land","industrial"):
+            r=query("key","31200",kind,"202610",lambda k,c,t,m,p:xml(c,m).replace(b"40,000",b"invalid",1))
+            self.assertEqual(r["invalidAmountCount"],1)
+            self.assertIsNone(r["medianDealManwon"])
+            self.assertIsNone(query("key","31200",kind,"202610",lambda k,c,t,m,p:xml(c,m,n=4))["medianDealManwon"])
     def test_incomplete_or_wrong_region(self):
         for raw in (xml("31200","202610").replace(b"<totalCount>6",b"<totalCount>7"),xml("31110","202610")):
             with self.assertRaises(ValueError):query("key","31200","apt","202610",lambda *a:raw)

@@ -63,6 +63,8 @@ def positive(text):
 def aggregate(items,code,kind,month):
     count=cancelled=invalid_price=0
     prices=[]
+    amounts=[]
+    invalid_amount=0
     for item in items:
         y,m,d=(int(value(item,k)) for k in ("dealYear","dealMonth","dealDay"))
         day=date(y,m,d)
@@ -71,13 +73,17 @@ def aggregate(items,code,kind,month):
             cancelled+=1
             continue
         count+=1
+        amount=positive(value(item,"dealAmount"))
+        if amount is None:invalid_amount+=1
+        else:amounts.append(amount)
         if kind=="apt":
-            amount=positive(value(item,"dealAmount"))
             area=positive(value(item,"excluUseAr"))
             if amount is None or area is None:
                 invalid_price+=1
             else:prices.append(amount/area)
     return {"reportedCount":count,"cancelledCount":cancelled,"sampleCount":len(prices),"invalidPriceCount":invalid_price,
+            "amountSampleCount":len(amounts),"invalidAmountCount":invalid_amount,
+            "medianDealManwon":round(float(median(amounts)),2) if len(amounts)>=MIN_SAMPLE and invalid_amount==0 else None,
             "medianManwonM2":round(float(median(prices)),2) if kind=="apt" and len(prices)>=MIN_SAMPLE and invalid_price==0 else None}
 def query(key,code,kind,month,fetch=fetch_page):
     total,items=parse_page(fetch(key,code,kind,month,1),1)
@@ -96,15 +102,20 @@ def valid_row(row,now):
         if any(row[k]!=v for k,v in meta(code,kind,month).items()):return False
         if (code,kind,month) not in keys(now.date()):return False
         status=row["status"]
-        cols=("reportedCount","cancelledCount","sampleCount","invalidPriceCount")
+        cols=("reportedCount","cancelledCount","sampleCount","invalidPriceCount","amountSampleCount","invalidAmountCount")
         v=row["medianManwonM2"]
+        amount=row["medianDealManwon"]
         if status in ("unconfigured","error"):
-            return all(row[k] is None for k in cols) and v is None and row["observedAt"] is None
+            return all(row[k] is None for k in cols) and v is None and amount is None and row["observedAt"] is None
         if status not in ("ok","previous"):return False
         stamp=datetime.fromisoformat(row["observedAt"])
         if stamp.tzinfo is None or stamp>now:return False
         if not all(type(row[k]) is int and 0<=row[k]<=PAGE_SIZE*MAX_PAGES for k in cols):return False
-        count,cancel,sample,invalid=(row[k] for k in cols)
+        count,cancel,sample,invalid,amount_n,amount_invalid=(row[k] for k in cols)
+        if amount_n+amount_invalid!=count:return False
+        if amount_n>=MIN_SAMPLE and amount_invalid==0:
+            if not (type(amount) in (float,int) and 0<amount<=1e12):return False
+        elif amount is not None:return False
         if count+cancel>PAGE_SIZE*MAX_PAGES:return False
         if kind=="apt":
             if sample+invalid!=count:return False
@@ -127,7 +138,7 @@ def collect(previous,now,key,fetch=fetch_page):
     if not isinstance(prior,dict):prior={}
     old={(r.get("regionCode"),r.get("kind"),r.get("month")):r for r in prior.get("rows",[]) if isinstance(r,dict) and valid_row(r,now)}
     def blank(k,status):
-        return dict(meta(*k),status=status,observedAt=None,reportedCount=None,cancelledCount=None,sampleCount=None,invalidPriceCount=None,medianManwonM2=None)
+        return dict(meta(*k),status=status,observedAt=None,reportedCount=None,cancelledCount=None,sampleCount=None,invalidPriceCount=None,amountSampleCount=None,invalidAmountCount=None,medianDealManwon=None,medianManwonM2=None)
     day=now.date().isoformat()
     if not key:
         rows=[blank(k,"unconfigured") for k in wanted];attempt=None
