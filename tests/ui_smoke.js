@@ -219,3 +219,9 @@ go('filterDart("market","코스닥")');assert.equal(go('dartFiltered(dartFixture
 go('filterDart("query","000012")');assert.equal(go('dartFiltered(dartFixture).length'),1);
 go('filterDart("query","");filterDart("market","전체");filterDart("sort","code")');assert.equal(go('dartFiltered(dartFixture)[0].code'),"000001");
 console.log("DART complete result, market filters, search and pagination OK");
+
+// Additional DART financial ratios and filters
+assert.equal(go('dartRatios({sales:100,priorSales:100,op:12,priorOp:8,net:8,equity:100}).netEquity'),8);
+assert.equal(go('Math.round(dartRatios({sales:100,priorSales:100,op:12,priorOp:8,net:8,equity:100}).opMarginChange)'),4);
+go('filterDart("quality","both")');assert.equal(go('dartFiltered(dartFixture).length'),12);
+go('filterDart("quality","all")');
