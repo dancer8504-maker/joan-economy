@@ -3,8 +3,9 @@ from scripts.learning import catalog,enrich,validate_learning
 class Learning(unittest.TestCase):
     def test_catalog(self):
         rows=catalog()
-        self.assertEqual(len(rows),104)
-        self.assertEqual(len({r["id"] for r in rows}),104)
+        self.assertEqual(len(rows),186)
+        self.assertEqual(sum(r["core"] for r in rows),96)
+        self.assertEqual(len({r["id"] for r in rows}),186)
         self.assertEqual(len({r["topic"] for r in rows}),8)
         self.assertTrue(all(r["example"] and r["definition"] for r in rows))
     def test_links(self):

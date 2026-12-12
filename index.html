@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #17
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.7</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.7.1</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -218,7 +218,7 @@ function bookmarkSection(){
  (bookmarkError?'<p class="up">'+esc(bookmarkError)+'</p>':'')+
  (bookmarks.length?bookmarks.map(x=>'<article class="news"><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+'</p><button class="refresh" onclick="toggleBookmark(\''+x.id+'\')">저장 해제</button></article>').join(''):'<p>뉴스 검색 화면에서 기사를 저장하세요.</p>')+'</section>';
 }
-let learnQuery='',learnTopic='전체',learnLimit=12,learned=new Set(),quizPassed=new Set(),quizIndex=0,quizFeedback='',quizAnswered=false,learnError='';
+let learnCore=true;let learnQuery='',learnTopic='전체',learnLimit=12,learned=new Set(),quizPassed=new Set(),quizIndex=0,quizFeedback='',quizAnswered=false,learnError='';
 const termId=x=>typeof x==='string'&&/^[a-f0-9]{24}$/.test(x);
 try{const s=JSON.parse(localStorage.getItem('joan-learning-v1')||'{}');learned=new Set((Array.isArray(s.learned)?s.learned:[]).filter(termId).slice(0,200));quizPassed=new Set((Array.isArray(s.quizPassed)?s.quizPassed:[]).filter(termId).slice(0,200))}catch(e){learnError='학습 기록을 읽지 못했습니다.'}
 function learningRows(){return (data?.glossary??[]).filter(x=>termId(x.id)&&typeof x.example==='string')}
@@ -231,9 +231,11 @@ function toggleLearned(id){
  const next=new Set(learned);if(next.has(id))next.delete(id);else next.add(id);
  saveLearning(next,quizPassed);refreshLearning();
 }
+function learningPool(){const rows=learningRows();return learnCore&&rows.some(x=>x.core===true)?rows.filter(x=>x.core===true):rows}
+function setLearnCore(v){learnCore=Boolean(v);learnLimit=12;quizIndex=0;quizAnswered=false;quizFeedback='';render()}
 function learningMatches(){
  const q=learnQuery.normalize('NFKC').toLocaleLowerCase('ko-KR').trim();
- return learningRows().filter(x=>(learnTopic==='전체'||x.topic===learnTopic)&&(!q||(x.term+' '+x.definition+' '+x.example).normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q)));
+ return learningPool().filter(x=>(learnTopic==='전체'||x.topic===learnTopic)&&(!q||(x.term+' '+x.definition+' '+x.example).normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q)));
 }
 function learningResults(){
  const rows=learningMatches();
@@ -243,9 +245,9 @@ function refreshLearning(){const a=document.getElementById('learn-results'),b=do
 function setLearnQuery(v){learnQuery=String(v).slice(0,100);learnLimit=12;refreshLearning()}
 function setLearnTopic(v){if(searchTopics.includes(v)){learnTopic=v;learnLimit=12;refreshLearning()}}
 function moreLearning(){learnLimit+=12;refreshLearning()}
-function learningProgress(){const rows=learningRows();return '<p>학습 완료 '+rows.filter(x=>learned.has(x.id)).length+'/'+rows.length+' · 퀴즈 정답 용어 '+rows.filter(x=>quizPassed.has(x.id)).length+'/'+rows.length+'</p>'+(learnError?'<p class="up">'+esc(learnError)+'</p>':'')}
+function learningProgress(){const rows=learningPool();return '<p>학습 완료 '+rows.filter(x=>learned.has(x.id)).length+'/'+rows.length+' · 퀴즈 정답 용어 '+rows.filter(x=>quizPassed.has(x.id)).length+'/'+rows.length+'</p>'+(learnError?'<p class="up">'+esc(learnError)+'</p>':'')}
 function quizData(){
- const rows=learningRows();if(rows.length<3)return null;
+ const rows=learningPool();if(rows.length<3)return null;
  const target=rows[quizIndex%rows.length];const others=rows.filter(x=>x.topic===target.topic&&x.id!==target.id);
  if(others.length<2)return null;
  const choices=[target,others[quizIndex%others.length],others[(quizIndex+1)%others.length]];
@@ -265,7 +267,7 @@ function nextQuiz(){quizIndex++;quizAnswered=false;quizFeedback='';refreshLearni
 function learningSection(){
  const rows=learningRows();
  if(!rows.length)return '<section id="learn-section"><h2>경제 공부</h2><p>신규 학습 자료 수신 대기 · 기존 용어 설명</p>'+(data?.glossary??[]).map(x=>'<details><summary>'+esc(x.term)+'</summary><p>'+esc(x.definition)+'</p></details>').join('')+'</section>';
- return '<section id="learn-section"><h2>경제 공부 · '+rows.length+'개 용어</h2><p class="status">초보자용 일반 개념과 가상의 설명용 예시입니다. 뉴스 사실검증이나 투자 추천이 아닙니다. 기록은 이 기기에만 저장됩니다.</p><div id="learn-progress">'+learningProgress()+'</div><h3>경제 상식 퀴즈</h3><div id="learn-quiz">'+quizView()+'</div><h3>용어 검색</h3><div class="search-controls"><input type="search" aria-label="경제용어 검색" maxlength="100" placeholder="용어·설명 검색" value="'+esc(learnQuery)+'" oninput="setLearnQuery(this.value)"><select aria-label="경제용어 분야" onchange="setLearnTopic(this.value)">'+searchTopics.filter(x=>x!=='기타 경제').map(t=>'<option'+(learnTopic===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div><div id="learn-results">'+learningResults()+'</div></section>';
+ return '<section id="learn-section"><h2>경제 공부 · '+rows.length+'개 용어</h2><div class="periods"><button aria-pressed="'+learnCore+'" onclick="setLearnCore(true)">필수 '+rows.filter(x=>x.core).length+'개</button><button aria-pressed="'+(!learnCore)+'" onclick="setLearnCore(false)">전체 '+rows.length+'개</button></div><p class="status">'+esc(data?.learningGuide?.note??'필수 과정 자료 수신 대기')+' · '+safeLink('https://www.bok.or.kr/portal/bbs/B0000249/view.do?menuNo=200765&nttId=10096081','한국은행 경제금융용어 800선')+'</p><p class="status">초보자용 일반 개념과 가상의 설명용 예시입니다. 뉴스 사실검증이나 투자 추천이 아닙니다. 기록은 이 기기에만 저장됩니다.</p><div id="learn-progress">'+learningProgress()+'</div><h3>경제 상식 퀴즈</h3><div id="learn-quiz">'+quizView()+'</div><h3>용어 검색</h3><div class="search-controls"><input type="search" aria-label="경제용어 검색" maxlength="100" placeholder="용어·설명 검색" value="'+esc(learnQuery)+'" oninput="setLearnQuery(this.value)"><select aria-label="경제용어 분야" onchange="setLearnTopic(this.value)">'+searchTopics.filter(x=>x!=='기타 경제').map(t=>'<option'+(learnTopic===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div><div id="learn-results">'+learningResults()+'</div></section>';
 }
 function newsLearning(x){
  const ids=Array.isArray(x.learningTerms)?x.learningTerms:[];const rows=learningRows().filter(r=>ids.includes(r.id));

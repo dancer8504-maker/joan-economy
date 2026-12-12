@@ -110,3 +110,9 @@ go('nextQuiz()');assert.equal(go('quizAnswered'),false);
 go('toggleLearned("111111111111111111111111")');
 assert.equal(JSON.parse(store.get('joan-learning-v1')).learned.length,0);
 console.log('Learning search, quiz and local progress regression OK');
+
+go('data={...data,glossary:learningSample.map((x,i)=>({...x,core:i<2}))};learnCore=true;learnQuery="";learnTopic="전체"');
+assert.equal(go('learningPool().length'),2);
+go('setLearnCore(false)');assert.equal(go('learningPool().length'),3);
+go('setLearnCore(true)');
+console.log('Core-first learning scope and all-terms switch OK');

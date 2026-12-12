@@ -5,7 +5,9 @@ from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 assert d["version"]=="1.0"
-assert len(d["glossary"])==104
+assert len(d["glossary"])==186
+assert sum(r["core"] for r in d["glossary"])==96
+print("CORE_LEARNING",d["learningGuide"]["coreCount"])
 assert all(x["example"] for x in d["glossary"])
 assert all("learningTerms" in n for n in d["news"])
 print("LEARNING",len(d["glossary"]),"news links",sum(len(n["learningTerms"]) for n in d["news"]))
