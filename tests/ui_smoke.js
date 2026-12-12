@@ -150,3 +150,15 @@ assert.throws(()=>go('mergeBackup(extraBackup)'),/이전 기록 복구 완료/);
 ctx.localStorage.setItem=write;
 assert.equal(store.get('joan-watch-v1'),beforeRollback);
 console.log('Backup simulated write failure rollback OK');
+
+ctx.monitorFixture={version:1,trackingSince:"2026-12-12T12:00:00Z",records:[
+ {kind:"breaking",event:"schedule",runId:"101",attempt:"1",startedAt:"2026-12-12T12:08:00Z",finishedAt:"2026-12-12T12:08:20Z",healthy:8,total:8},
+ {kind:"full",event:"push",runId:"102",attempt:"1",startedAt:"2026-12-12T12:23:00Z",finishedAt:"2026-12-12T12:23:20Z",healthy:8,total:8},
+ {kind:"breaking",event:"schedule",runId:"103",attempt:"1",startedAt:"2026-12-12T12:38:00Z",finishedAt:"2026-12-12T12:38:20Z",healthy:0,total:8},
+ {kind:"full",event:"schedule",runId:"104",attempt:"1",startedAt:"2026-12-12T12:53:00Z",finishedAt:"2026-12-12T12:53:20Z",healthy:8,total:8}
+]};
+const ms=JSON.parse(go('JSON.stringify(monitorStats(monitorFixture,Date.parse("2026-12-12T13:07:00Z")))'));
+assert.equal(ms.expected,4);assert.equal(ms.covered,2);assert.equal(ms.dedicated,1);assert.equal(ms.empty,2);assert.equal(ms.longestMinutes,30);
+assert.equal(go('monitorStats(monitorFixture,Date.parse("2026-12-12T11:00:00Z"))'),null);
+assert.equal(go('monitorStats({...monitorFixture,records:[{}]})'),null);
+console.log('Operations monitor: observed interval coverage, manual exclusion, partial failure and clock skew OK');

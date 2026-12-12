@@ -90,7 +90,7 @@ html[data-font="xl"] .grid{grid-template-columns:1fr}
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.8.1</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.8.2</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -440,13 +440,49 @@ async function loadBreaking(){
  }
  if(current==='홈'){const panel=document.getElementById('breaking-panel');if(panel)panel.innerHTML=attentionSection()}
 }
+// Coverage is based on observed collection completion windows, never invented nominal run times.
+function validMonitor(m){
+ const time=t=>typeof t==='string'&&Number.isFinite(Date.parse(t));
+ return m&&m.version===1&&time(m.trackingSince)&&Array.isArray(m.records)&&m.records.length<=1000&&m.records.every(r=>r&&['full','breaking','test'].includes(r.kind)&&['schedule','push','workflow_dispatch','pull_request','local'].includes(r.event)&&/^\d{1,24}$/.test(r.runId)&&/^\d{1,8}$/.test(r.attempt)&&time(r.startedAt)&&time(r.finishedAt)&&Date.parse(r.startedAt)<=Date.parse(r.finishedAt)&&Date.parse(r.finishedAt)>=Date.parse(m.trackingSince)&&Number.isInteger(r.healthy)&&Number.isInteger(r.total)&&r.healthy>=0&&r.healthy<=r.total&&r.total<=100);
+}
+function monitorStats(m,now=Date.now()){
+ if(!validMonitor(m)||!Number.isFinite(now)||Date.parse(m.trackingSince)>now)return null;
+ const step=15*60000,offset=7*60000;
+ // Complete intervals only; exclude the initial partially observed interval and current interval.
+ const start=Math.max(Math.ceil((Date.parse(m.trackingSince)-offset)/step),Math.floor((now-offset)/step)-192);
+ const end=Math.floor((now-offset)/step);
+ const slots=new Set(),dedicated=new Set();
+ const production=m.records.filter(r=>['full','breaking'].includes(r.kind)&&['schedule','push','workflow_dispatch'].includes(r.event)&&Date.parse(r.finishedAt)<=now);
+ const usable=production.filter(r=>r.healthy>=2).sort((a,b)=>Date.parse(b.finishedAt)-Date.parse(a.finishedAt));
+ for(const r of usable){
+  if(r.event!=='schedule')continue;
+  const i=Math.floor((Date.parse(r.finishedAt)-offset)/step);
+  if(i>=start&&i<end){slots.add(i);if(r.kind==='breaking')dedicated.add(i)}
+ }
+ let gap=0,longest=0;
+ for(let i=start;i<end;i++){gap=slots.has(i)?0:gap+1;longest=Math.max(longest,gap)}
+ return {expected:Math.max(0,end-start),covered:slots.size,dedicated:dedicated.size,empty:Math.max(0,end-start-slots.size),longestMinutes:longest*15,
+   lastUsable:usable[0]?.finishedAt??null,lastDedicated:usable.find(r=>r.event==='schedule'&&r.kind==='breaking')?.finishedAt??null,
+   latest:production.sort((a,b)=>Date.parse(b.finishedAt)-Date.parse(a.finishedAt)).slice(0,10)};
+}
+function monitorSection(d){
+ const s=monitorStats(d?.monitor);
+ if(!s)return '<p class="status">실행 이력 기록 시작 대기 · 과거 예약 실행률은 추정하지 않습니다.</p>';
+ return '<details><summary>자동 수집 운영 점검</summary><p class="status">최근 최대 48시간의 완료된 15분 구간 · 매시 07/22/37/52분 기준 · 정상 출처 2개 이상인 예약 수집 완료를 집계합니다. 수동 실행·코드 업데이트는 제외합니다.</p>'+
+ '<p>수집 확인 구간 '+s.covered+'/'+s.expected+' · 확인되지 않은 구간 '+s.empty+' · 전용 속보 수집 구간 '+s.dedicated+'</p>'+
+ '<p>최장 연속 미확인 구간 '+s.longestMinutes+'분 · '+(s.expected?'구간 확인율 '+(100*s.covered/s.expected).toFixed(1)+'%':'집계 시작 대기')+'</p>'+
+ '<p>최근 유효 수집 '+esc(s.lastUsable??'기록 없음')+'<br>최근 예약 전용 수집 '+esc(s.lastDedicated??'기록 없음')+'</p>'+
+ '<p class="status">확인율은 실제 완료 구간 비율이며 예약 작업 성공률이나 배포 성공률이 아닙니다. 원인 미확인 공백은 예약 누락으로 단정하지 않습니다. 시간은 기기 시계의 영향을 받습니다.</p>'+
+ s.latest.map(r=>'<p class="status">'+esc(r.finishedAt)+' · '+esc(r.kind==='full'?'전체+속보':'속보 전용')+' · '+esc(r.event==='schedule'?'예약':r.event==='push'?'코드 변경':'수동')+' · '+r.healthy+'/'+r.total+' 출처 · '+safeLink('https://github.com/dancer8504-maker/joan-economy/actions/runs/'+r.runId,'실행 기록')+'</p>').join('')+'</details>';
+}
 function attentionSection(){
  const d=breaking;
  const age=d?Date.now()-Date.parse(d.checkedAt):Infinity;
  const stale=breakingError||age>45*60000||age< -5*60000;
+ const poor=d&&d.healthy<2;const partial=d&&d.healthy<d.total;
  const rows=(d?.items??[]).filter(x=>(breakingTopic==='전체'||x.category===breakingTopic)&&Date.parse(x.publishedAt)>=Math.max(Date.parse(d.checkedAt),Date.now())-24*3600000);
  return '<section><h2>중대 경제뉴스 확인 후보</h2><p class="status">15분 간격 수집 예정 · 제목 규칙 기반 · 사실 및 시장 영향 미검증 · 실시간 푸시 아님</p>'+
- '<p class="'+(stale?'up':'status')+'">'+(d?esc(d.checkedAt)+' · 출처 '+d.healthy+'/'+d.total+(stale?' · 갱신 지연/연결 실패 가능':' · 마지막 수신 정상'):'전용 피드 수신 대기')+'</p>'+
+ '<p class="'+(stale||poor||partial?'up':'status')+'">'+(d?esc(d.checkedAt)+' · 출처 '+d.healthy+'/'+d.total+(Number.isFinite(age)&&age>=0?' · '+Math.floor(age/60000)+'분 전':'')+(stale?' · 갱신 지연/연결 실패 가능':' · 데이터 수신')+(poor?' · 유효 출처 부족':partial?' · 일부 출처 장애':''):'전용 피드 수신 대기')+'</p>'+monitorSection(d)+
  '<div class="periods">'+breakingTopics.map(t=>'<button aria-pressed="'+(t===breakingTopic)+'" onclick="chooseBreakingTopic(\''+t+'\')">'+t+'</button>').join('')+'</div>'+
  (rows.length?rows.slice(0,12).map(x=>'<article class="news"><span class="tag">'+esc(x.category)+'</span> <span class="status">'+esc(x.level)+(x.status==='previous'?' · 이전 관측':'')+'</span><p>'+safeLink(x.url,x.title)+'</p><p class="status">'+esc(x.source)+' · '+esc(x.publishedAt)+'</p></article>').join(''):'<p>표시할 후보 없음 · 중대뉴스가 없다는 보장은 아닙니다.</p>')+'</section>';
 }

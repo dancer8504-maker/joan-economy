@@ -6,9 +6,11 @@ from hashlib import sha256
 if __package__:
     from .update import FEEDS, KST, read_feed, run_jobs
     from .stories import canonical
+    from .ops_monitor import record as record_collection
 else:
     from update import FEEDS, KST, read_feed, run_jobs
     from stories import canonical
+    from ops_monitor import record as record_collection
 
 RULES=[
  ("금리",r"기준금리|정책금리|FOMC statement|federal funds rate",r"인상|인하|동결|결정|statement|raises?|lowers?|maintains?|cuts?"),
@@ -72,6 +74,9 @@ def main(path):
     # Fixed, existing feed URLs only; no new scraping or paid service.
     jobs={s:(lambda s=s,v=v:read_feed(s,v,now)) for s,v in FEEDS.items()}
     result=collect(previous,run_jobs(jobs),now)
+    monitor=record_collection(previous,result,now,datetime.now(KST),os.environ)
+    if monitor is not None:result['monitor']=monitor
+    elif 'monitor' in previous:result['monitor']=previous['monitor']
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
