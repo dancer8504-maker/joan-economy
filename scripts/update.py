@@ -9,6 +9,7 @@ if __package__:
     from .property_market import collect as collect_property
     from .rone import collect as collect_rone
     from .dart_screen import snapshot_for_update as cached_dart
+    from .dart_risk import collect as collect_dart_risk, validate as validate_dart_risk
     from .insight import analyze as analyze_insights
     from .search_index import build as build_search
     from .learning import enrich as enrich_learning
@@ -25,6 +26,7 @@ else:
     from property_market import collect as collect_property
     from rone import collect as collect_rone
     from dart_screen import snapshot_for_update as cached_dart
+    from dart_risk import collect as collect_dart_risk, validate as validate_dart_risk
     from insight import analyze as analyze_insights
     from search_index import build as build_search
     from learning import enrich as enrich_learning
@@ -504,6 +506,8 @@ def main(path=Path("data/latest.json")):
     result['propertyMarket']=collect_property(previous,now,os.environ.get('JOAN_MOLIT_KEY','').strip())
     result['rone']=collect_rone(previous,now)
     result['dartScreen']=cached_dart(previous,now,os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
+    result['dartRisk']=collect_dart_risk(result['dartScreen'],previous.get('dartRisk') or {},now,os.environ.get('JOAN_DART_KEY','').strip(),os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
+    validate_dart_risk(result['dartRisk'])
     result['systemHealth']=diagnostics(result,previous,now)
     validate(result,now)
     path.parent.mkdir(parents=True,exist_ok=True)
