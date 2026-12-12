@@ -34,13 +34,14 @@ def ymd(d):return d.strftime("%Y%m%d")
 def parse_day(s):
     if not isinstance(s,str) or not re.fullmatch(r"\d{8}",s):raise ValueError("date")
     return date(int(s[:4]),int(s[4:6]),int(s[6:]))
-def client(key, *, max_seconds=None, timeout=8):
+def client(key, *, max_seconds=None, timeout=8,max_calls=LIMIT):
+    if not 1<=max_calls<=5000:raise ValueError('request cap')
     calls=0;start=time.monotonic();lock=Lock()
     budget=MAX_SECONDS if max_seconds is None else max_seconds
     def get(endpoint,params):
         nonlocal calls
         with lock:
-            if endpoint not in ("list.json","fnlttMultiAcnt.json") or calls>=LIMIT or time.monotonic()-start>budget:raise SourceError("request budget")
+            if endpoint not in ("list.json","fnlttMultiAcnt.json","fnlttSinglAcntAll.json") or calls>=max_calls or time.monotonic()-start>budget:raise SourceError("request budget")
             calls+=1
         url=BASE+endpoint+"?"+urlencode({"crtfc_key":key,**params})
         try:

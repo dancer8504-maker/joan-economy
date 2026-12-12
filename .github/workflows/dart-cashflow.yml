@@ -1,0 +1,100 @@
+name: JOAN DART Cash Flow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/dart_screen.py'
+      - 'scripts/dart_cashflow.py'
+      - 'scripts/dart_cashflow_job.py'
+      - '.github/workflows/dart-cashflow.yml'
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: joan-dart-cashflow
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main' && vars.JOAN_DART_PUBLICATION == 'confirmed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    outputs:
+      ready: ${{ steps.scan.outputs.ready }}
+      source_sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: python3 -m unittest discover -s tests -p 'test_dart_cashflow.py'
+      - id: scan
+        env:
+          JOAN_DART_KEY: ${{ secrets.JOAN_DART_KEY }}
+          JOAN_DART_PUBLICATION: ${{ vars.JOAN_DART_PUBLICATION }}
+        run: python3 scripts/dart_cashflow_job.py scan data/latest.json /tmp/joan-cashflow-result.json
+      - uses: actions/upload-artifact@v4
+        if: steps.scan.outputs.ready == 'true'
+        with:
+          name: dart-cashflow-result
+          path: /tmp/joan-cashflow-result.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: scan
+    if: github.ref == 'refs/heads/main' && vars.JOAN_DART_PUBLICATION == 'confirmed' && needs.scan.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: joan-economy-main
+      queue: max
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify compatible collector
+        env:
+          SOURCE_SHA: ${{ needs.scan.outputs.source_sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git diff --quiet "$SOURCE_SHA" HEAD -- scripts/dart_screen.py scripts/dart_job.py scripts/dart_cashflow.py scripts/dart_cashflow_job.py .github/workflows/dart-cashflow.yml
+      - uses: actions/download-artifact@v4
+        with:
+          name: dart-cashflow-result
+          path: /tmp/dart-result
+      - name: Merge validated cash flow only
+        env:
+          JOAN_DART_ENABLED: ${{ secrets.JOAN_DART_KEY != '' && vars.JOAN_DART_PUBLICATION == 'confirmed' }}
+        run: python3 scripts/dart_cashflow_job.py merge data/latest.json /tmp/dart-result/joan-cashflow-result.json
+      - name: Save research result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update DART cash flow research"
+            git push origin main
+          fi
+      - name: Prepare website
+        run: |
+          mkdir -p public/data
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png public/
+          cp data/latest.json data/breaking.json public/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -236,3 +236,23 @@ assert.equal(go('dartRiskCurrent(riskFixture,dartFixture)'),true);
 assert.equal(go('dartRiskCurrent({...riskFixture,codes:[]},dartFixture)'),false);
 go('data={...data,dartScreen:dartFixture,dartRisk:riskFixture}');
 assert.ok(go('dartDisclosureView(dartFixture.rows[0])').includes('0건은 안전 판정 아님'));
+
+ctx.cashFixture={version:1,period:ctx.dartFixture.period,cohortDay:ctx.dartFixture.attemptDay,attemptDay:ctx.dartFixture.attemptDay,status:'ok',rows:ctx.dartFixture.rows.map(r=>({code:r.code,receipt:r.receipt,basis:r.basis,status:'ok',ocf:-100,ppe:null,intangibles:null,currentAssets:50,currentLiabilities:100}))};
+assert.equal(go('validDartCashflow(cashFixture)'),true);
+go('data={...data,dartScreen:dartFixture,dartCashflow:cashFixture}');
+assert.ok(go('dartCashflowView(dartFixture.rows[0])').includes('영업현금흐름 비양수'));
+assert.ok(go('dartCashflowView(dartFixture.rows[0])').includes('미확인'));
+assert.equal(go('dartCashflowRow({...dartFixture.rows[0],receipt:"20261212000001"})'),null);
+
+go('data={...data,dartRisk:riskFixture,dartCashflow:cashFixture}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'reviewRisk');
+go('data={...data,dartCashflow:{...cashFixture,rows:cashFixture.rows.map(r=>({...r,ocf:100,currentAssets:200}))}}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'priority');
+go('filterDart("quality","priority")');assert.equal(go('dartFiltered(dartFixture).length'),12);
+go('data={...data,dartRisk:null}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'unverified');
+assert.equal(go('dartFiltered(dartFixture).length'),0);
+go('filterDart("quality","all")');
+
+go('data={...data,dartCashflow:null,dartRisk:{...riskFixture,events:[{code:dartFixture.rows[0].code,receipt:kstToday().replaceAll("-","")+"000001",filed:kstToday(),title:"유상증자",flags:["자금조달·희석 확인"],note:""}]}}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'reviewRisk');
