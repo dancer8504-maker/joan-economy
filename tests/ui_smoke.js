@@ -204,3 +204,6 @@ go('chooseInvestment("부동산")');
 assert.ok(els.get('content').innerHTML.includes('전국 부동산 지표'));
 assert.ok(els.get('content').innerHTML.includes('한국부동산원 R-ONE'));
 console.log('National property indicator dashboard and source labeling OK');
+
+go('chooseInvestment("종목 탐색")');assert.ok(els.get('content').innerHTML.includes('자동 재무조건 탐색'));assert.ok(els.get('content').innerHTML.includes('실제 자동 후보 없음'));
+console.log('DART unconfigured research view: no invented automatic picks');
