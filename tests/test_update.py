@@ -91,4 +91,20 @@ class TestUpdate(unittest.TestCase):
         r=u.combine({"markets":[{"name":"코스피","value":3000,"date":"2026-12-11"}]},jobs,{},NOW)
         self.assertIsNone(r["markets"][0]["value"])
 
+    def test_dtd_utf16_rejected(self):
+        raw='<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE rss [<!ENTITY x "bad">]><rss><channel/></rss>'.encode("utf-16")
+        with self.assertRaisesRegex(ValueError,"DOCTYPE"):
+            u.read_feed("BBC 경제",u.FEEDS["BBC 경제"],NOW,lambda _:raw)
+    def test_partial_feed(self):
+        raw=b'<rss><channel><item><title>Bad</title></item><item><title>Good</title><link>https://example.org/a</link><pubDate>Sat, 12 Dec 2026 01:00:00 GMT</pubDate></item></channel></rss>'
+        self.assertEqual(len(u.read_feed("BBC 경제",u.FEEDS["BBC 경제"],NOW,lambda _:raw)),1)
+    def test_cross_source_thousands(self):
+        a={"owner":"a","language":"ko","title":"원 달러 환율 1,335원 돌파 발표"}
+        b=dict(a,owner="b",title="원 달러 환율 1335원 돌파 발표")
+        self.assertTrue(u.related(a,b))
+    def test_older_cache_label(self):
+        item={"source":"BBC 경제","title":"Oil prices rise","url":"https://bbc.co.uk/a","publishedAt":"2026-12-10T09:00:00+09:00"}
+        jobs={n:("error","TimeoutError") for n in u.NAMES}
+        r=u.combine({"news":[item]},jobs,{"BBC 경제":("ok",[])},NOW)
+        self.assertEqual(r["news"][0]["cacheReason"],"older")
 if __name__=="__main__": unittest.main()

@@ -19,11 +19,15 @@ TRACK={"utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid
 def canonical(url):
     try:
         u=urlsplit(url)
-        if u.scheme!="https" or not u.hostname:
+        if u.scheme!="https" or not u.hostname or u.username is not None or u.password is not None:
             return ""
         return urlunsplit(("https",u.netloc.lower(),u.path or "/",urlencode(sorted((k,v) for k,v in parse_qsl(u.query,keep_blank_values=True) if k.lower() not in TRACK)), ""))
     except (ValueError,TypeError):
         return ""
+
+def numeric_tokens(title):
+    # Only remove conventional thousands separators, never decimal punctuation.
+    return [re.sub(r"(?<=\d),(?=\d{3}(?:,|\.|$))","",x) for x in re.findall(r"\d+(?:[.,]\d+)*",unicodedata.normalize("NFKC",title))]
 
 def norm(title):
     return re.sub(r"[\W_]+","",unicodedata.normalize("NFKC",title).casefold())
@@ -43,7 +47,7 @@ def similar(a,b):
     if abs(stamp(a)-stamp(b))>timedelta(hours=48):
         return False
     x,y=a["title"],b["title"]
-    if len(norm(x))>=12 and norm(x)==norm(y):
+    if len(norm(x))>=12 and norm(x)==norm(y) and numeric_tokens(x)==numeric_tokens(y):
         return True
     if a["topic"]=="기타 경제" or a["topic"]!=b["topic"]:
         return False
@@ -75,7 +79,7 @@ def story_engine(items,previous,now):
             dt=stamp(row)
             if not url or not row["title"] or not cutoff<=dt<=now:
                 continue
-            item={k:row[k] for k in ("title","url","source","owner","language","publishedAt","status") if k in row}
+            item={k:row[k] for k in ("title","url","source","owner","language","publishedAt","status","cacheReason") if k in row}
             item.update({"url":url,"topic":context(row)["topic"]})
             prior=valid.get(url)
             if prior is None or (item.get("status")=="ok",dt)>(prior.get("status")=="ok",stamp(prior)):
@@ -112,7 +116,7 @@ def story_engine(items,previous,now):
             "newCount":sum(a["newlyObserved"] for a in articles),"flags":flags,"articles":articles,
             "attention":bool(fresh and any(RISK.search(a["title"]) for a in fresh)),
             "method":"제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"})
-    result.sort(key=lambda g:(g["freshCount"]>0,g["attention"],g["articleCount"]>1,g["lastAt"]),reverse=True)
+    result.sort(key=lambda g:(g["attention"] or g["articleCount"]>1,g["freshCount"]>0,g["attention"],g["articleCount"]>1,g["lastAt"]),reverse=True)
     return result[:60]
 
 def story_map(stories):

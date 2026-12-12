@@ -43,3 +43,17 @@ for(const corrupt of [
 go('data=sample;changeTab("홈")');
 assert.ok(els.get('content').innerHTML.indexOf('5분 경제 브리핑')<els.get('content').innerHTML.indexOf('세계 시장지표'));
 console.log('Snapshot corruption and briefing order regression OK');
+
+(async()=>{
+  await go('loadData()');
+  ctx.original=structuredClone(old);
+  store.set('joan-last',JSON.stringify(ctx.original));
+  go('data={updatedAt:"broken"}');
+  await go('loadData()');
+  assert.equal(go('data.updatedAt'),old.updatedAt);
+  ctx.fetch=async()=>({ok:true,json:async()=>({...structuredClone(old),updatedAt:"2020-01-01 09:00 KST"})});
+  await go('loadData()');
+  assert.equal(go('data.updatedAt'),old.updatedAt);
+  assert.ok(go('snapshotTime({updatedAt:"2026-12-12 10:00 KST"})>snapshotTime({updatedAt:"2026-12-12 09:00 KST"})'));
+  console.log('Audit regression: corrupt memory fallback, older response rejection, timestamp comparison OK');
+})().catch(e=>{console.error(e);process.exitCode=1});

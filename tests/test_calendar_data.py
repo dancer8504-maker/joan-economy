@@ -54,3 +54,10 @@ class TestCalendar(unittest.TestCase):
             if url==c.BLS: raise OSError("unavailable")
             return b"<table><tr><td>Tuesday, December 15, 2026</td><td>08:30 AM</td><td>Producer Price Index</td></tr></table>"
         self.assertEqual(len(c.fetch_calendar("BLS",NOW,get)),1)
+
+    def test_outage_expired_rows_removed(self):
+        old=c.combine_calendars({},{"BLS":("ok",c.parse_bls(ics()))},NOW)
+        later=NOW+timedelta(days=12)
+        new=c.combine_calendars(old,{"BLS":("error","Timeout")},later)
+        self.assertEqual(new["economicCalendar"],[])
+        self.assertEqual(new["calendarHealth"]["BLS"]["count"],0)

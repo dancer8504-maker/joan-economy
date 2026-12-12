@@ -55,3 +55,17 @@ class TestStories(unittest.TestCase):
         self.assertEqual(len(groups),1)
         self.assertEqual(groups[0]["articleCount"],2)
         self.assertIn("서로 다른 사건",groups[0]["method"])
+
+    def test_numeric_tokens(self):
+        from scripts.stories import numeric_tokens
+        self.assertEqual(numeric_tokens("환율 1,335.5"),numeric_tokens("환율 1335.5"))
+        self.assertNotEqual(numeric_tokens("금리 3.25"),numeric_tokens("금리 325"))
+    def test_multi_before_fresh_singletons(self):
+        t="한국은행 기준금리 동결 결정 발표"
+        rows=[n(t,"https://a.org/old",hour=30,status="previous"),n(t,"https://b.org/old","B",hour=31,status="previous")]
+        rows += [n("서로 다른 기사 번호 "+str(i)+" 고유 제목","https://a.org/"+str(i)) for i in range(70)]
+        groups=story_engine(rows,[],NOW)
+        self.assertEqual(groups[0]["articleCount"],2)
+        self.assertEqual(len(groups),60)
+    def test_credentials_rejected(self):
+        self.assertEqual(canonical("https://user:secret@example.org/a"),"")

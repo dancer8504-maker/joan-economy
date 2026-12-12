@@ -2,7 +2,7 @@
 import csv
 if __package__:
     from .briefing import select, glossary
-    from .stories import story_engine, story_map, canonical, topic_watch
+    from .stories import story_engine, story_map, canonical, topic_watch, numeric_tokens
     from .companies import catalog, company_links
     from .evidence import fetch_fomc, combine_evidence, classify
     from .quality import validate, diagnostics
@@ -10,7 +10,7 @@ if __package__:
     from .trends import points, merge_history, trend_stats, same_series
 else:
     from briefing import select, glossary
-    from stories import story_engine, story_map, canonical, topic_watch
+    from stories import story_engine, story_map, canonical, topic_watch, numeric_tokens
     from companies import catalog, company_links
     from evidence import fetch_fomc, combine_evidence, classify
     from quality import validate, diagnostics
@@ -270,7 +270,7 @@ def parse_time(raw):
 def read_feed(source, spec, now, get=download):
     url, owner = spec
     raw = get(url)
-    if b"<!DOCTYPE" in raw.upper():
+    if b"<!DOCTYPE" in raw.replace(b"\x00",b"").upper():
         raise ValueError("DOCTYPE rejected")
     root = ET.fromstring(raw)
     local = lambda t: t.rsplit("}",1)[-1]
@@ -292,7 +292,7 @@ def read_feed(source, spec, now, get=download):
             link = next((x.get("href","") for x in item if local(x.tag)=="link" and x.get("rel","alternate")=="alternate"),"")
         try:
             d = parse_time(val("pubDate","published","updated","date"))
-            if not title or urlsplit(link).scheme != "https" or not urlsplit(link).hostname:
+            if not title or not canonical(link):
                 continue
             parsed += 1
             if not now-timedelta(hours=24) <= d <= now:
@@ -314,7 +314,7 @@ def related(a,b):
     if a.get("owner")==b.get("owner") or a.get("language")!=b.get("language"):
         return False
     x,y=a["title"],b["title"]
-    if re.findall(r"\d+(?:[.,]\d+)*",x)!=re.findall(r"\d+(?:[.,]\d+)*",y):
+    if numeric_tokens(x)!=numeric_tokens(y):
         return False
     ax,by=set(re.findall(r"[가-힣]{2,}|[a-zA-Z]{3,}",x.lower())),set(re.findall(r"[가-힣]{2,}|[a-zA-Z]{3,}",y.lower()))
     return (len(title_key(x))>=12 and title_key(x)==title_key(y)) or (len(ax&by)>=4 and len(ax&by)/len(ax|by)>=0.75)
@@ -374,7 +374,7 @@ def combine(previous, market_results, news_results, now):
             # Preserve recent items when a valid feed temporarily publishes no new items.
             old_items=cache.get(source,[])
             merged={n["url"]:n for n in old_items+value}
-            cache[source]=sorted(merged.values(),key=lambda n:parse_time(n["publishedAt"]),reverse=True)[:50]
+            cache[source]=sorted(merged.values(),key=lambda n:parse_time(n["publishedAt"]),reverse=True)[:150]
         health[source]={"status":state,"count":len(value) if state=="ok" else None,
                         "lastSuccess":now.isoformat() if state=="ok" else previous.get("newsHealth",{}).get(source,{}).get("lastSuccess")}
         if state!="ok":
@@ -392,6 +392,7 @@ def combine(previous, market_results, news_results, now):
                 n["owner"]=FEEDS.get(source,("",source))[1]
                 n["language"]="ko" if re.search(r"[가-힣]",n["title"]) else "other"
                 n["status"]="ok" if health.get(source,{}).get("status")=="ok" and d>=now-timedelta(hours=24) else "previous"
+                n["cacheReason"]=None if n["status"]=="ok" else "source_error" if health.get(source,{}).get("status")!="ok" else "older"
                 kept.append(n)
                 all_news.append(n)
         cache[source]=kept
@@ -416,13 +417,18 @@ def combine(previous, market_results, news_results, now):
     ranked=select(unique,limit=len(unique))
     top=[]
     seen_stories=set()
+    seen_urls=set()
     for n in ranked:
-        sid=lookup.get(canonical(n["url"]))
+        url=canonical(n["url"])
+        if not url or url in seen_urls:
+            continue
+        sid=lookup.get(url)
         if sid and sid in seen_stories:
             continue
         if sid:
             n["storyId"]=sid
             seen_stories.add(sid)
+        seen_urls.add(url)
         top.append(n)
         if len(top)==5:
             break
