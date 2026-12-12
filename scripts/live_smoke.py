@@ -90,3 +90,7 @@ assert news_ok>=2, "Fewer than two usable news feeds"
 assert sum(h["status"]=="ok" and (h["count"] or 0)>0 for h in d["newsHealth"].values())>=2, "Fewer than two feeds with new items"
 
 assert sum(len(m.get("history",[]))>=2 for m in ok)>=5, "Fewer than five usable historical series"
+
+# Require actual R-ONE observations during the integration gate, not synthetic fixtures.
+print('RONE',[(r['id'],r['period'],r['value'],r['status']) for r in d.get('rone',{}).get('rows',[])])
+assert sum(r['status']=='ok' for r in d.get('rone',{}).get('rows',[]))>=6, 'R-ONE live source unavailable'
