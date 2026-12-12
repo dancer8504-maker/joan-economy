@@ -53,3 +53,5 @@
 - v1.8.1: 시스템/밝게/어둡게, 글자 3단계, 모바일 터치 영역 및 안전영역 개선. 관심종목·저장 기사·용어 학습/퀴즈·상황 문제 기록 JSON 내보내기와 기존 기록 보존 합치기(삭제/덮어쓰기 없음). 입력 형식·개수·URL 검증, 저장 실패 시 복구 시도. LocalStorage 다중 키의 완전한 원자성은 보장하지 않음. 복사·붙여넣기 및 브라우저 파일 기능, APK 파일 선택/저장 실기기 미검증. 속보 24시간 만료는 현재 시각도 반영. 별도 서버 전송 없음.
 
 - v1.8.2: 실제 속보 수집 완료 영수증(최대 7일/1000개), 예약·코드 변경·수동 및 전체/전용 구분, 최근 최대 48시간 완료 구간의 관측 확인율(2개 이상 정상 출처, 매시 07/22/37/52분), 공백·최장 연속 공백·최근 유효 수집·실행 링크. 명목 예약 시각별 누락/지연이나 배포 성공률을 추정하지 않음. 수집 완료 후 배포 실패는 GitHub 실행 기록으로 별도 확인. PR과 운영 동시 실행 그룹 분리, 운영 큐 최대 100개 대기 및 실행 시점 main checkout으로 충돌 완화. 플랫폼 예약 지연/누락 자체는 통제 불가. 무인 48시간/7일 검증은 별도 필요. 기존 배포 경로 유지(설정 API 접근 미확인). 
+
+- v1.8.2.1 UI: compact three-headline/four-market home, five primary destinations (홈/뉴스/시장/공부/더보기), news subviews and separate school, all 12 market rows with expandable source/trend, settings in slim header, responsive light/dark visual system, preserve open details and focused fields during changed snapshots, skip unchanged refresh. Existing data and backup keys unchanged. APK native toolbar/notifications not modified.

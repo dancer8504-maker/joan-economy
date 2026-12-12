@@ -21,15 +21,21 @@ try {
  const check=(c,m)=>{if(!c)throw Error(m)};
  const content=document.getElementById('content');
  check(content.textContent.includes('5분 경제 브리핑'),'home');
- check(content.querySelectorAll('.metric').length===12,'market slots');
+ check(content.querySelectorAll('.metric').length===4,'compact home');
+ check(content.querySelectorAll('.market-row').length===0,'home hides detailed markets');
  const nav=[...document.querySelectorAll('#nav button')];
  check(nav.length===5,'nav count');
- for(const name of ['뉴스','국내주식','일정','보관함','홈']){
+ for(const name of ['뉴스','시장','공부','더보기','홈']){
    [...document.querySelectorAll('#nav button')].find(b=>b.textContent.trim()===name).click();
    check(content.querySelector('section'),name);
  }
+ changeTab('시장');
+ check(content.querySelectorAll('.market-row').length===12,'all market slots');
+ content.querySelector('.market-row').open=true;
  setPeriod(90);
+ check(content.querySelector('.market-row').open,'market detail preserved');
  check([...content.querySelectorAll('[aria-pressed=true]')].some(b=>b.textContent.trim()==='90일'),'period');
+ chooseNews('속보');
  check(content.textContent.includes('중대 경제뉴스 확인 후보'),'breaking section');
  breaking={version:1,checkedAt:new Date().toISOString(),healthy:8,total:8,items:[{id:'0123456789abcdef01234567',title:'금리 동결 테스트',category:'금리',level:'공식기관 제목',status:'ok',source:'Fed',url:'https://example.org/a',publishedAt:new Date(Date.now()-60000).toISOString()}]};
  chooseBreakingTopic('금리');
@@ -45,7 +51,7 @@ try {
  check(content.textContent.includes('경제 공부 · 용어와 퀴즈'),'learning shortcut');
  data={...data,glossary:[{id:'111111111111111111111111',term:'기준금리',topic:'금리·통화정책',definition:'정책금리',example:'가상 예시'},{id:'222222222222222222222222',term:'중앙은행',topic:'금리·통화정책',definition:'통화정책 기관',example:'기관 예시'},{id:'333333333333333333333333',term:'금리',topic:'금리·통화정책',definition:'이자 비율',example:'이자 예시'}]};
  openLearning();
- check(content.querySelector('#learn-section'),'learning section');
+ check(content.querySelector('#school-section'),'daily learning section');
  check(content.querySelector('#school-section').textContent.includes('한국은행 경제금융용어 800선'),'official learning link');
  answerSchool(0);
  check(JSON.parse(localStorage.getItem('joan-school-v1')).wrong.includes('s1'),'school wrong');
@@ -54,6 +60,7 @@ try {
  check(JSON.parse(localStorage.getItem('joan-school-v1')).correct.includes('s1'),'school correct');
  check(JSON.parse(localStorage.getItem('joan-school-v1')).wrong.length===0,'school review clears');
  nextSchool();
+ chooseStudy('용어·퀴즈');
  const input=content.querySelector('[aria-label="경제용어 검색"]');
  input.value='중앙은행';
  input.dispatchEvent(new Event('input'));
@@ -81,6 +88,13 @@ try {
  check(!restoreBackup(),'invalid backup rejected');
  check(JSON.parse(localStorage.getItem('joan-watch-v1')).includes('005930'),'existing record retained');
  setAppearance('light','normal');
+ document.getElementById('settings-toggle').click();
+ for(const theme of ['light','dark']){
+  setAppearance(theme,'normal');
+  for(const route of ['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함']){changeTab(route);check(document.documentElement.scrollWidth<=window.innerWidth+1,'overflow '+theme+' '+route)}
+ }
+ changeTab('홈');
+ setAppearance('light','normal');
  document.documentElement.setAttribute('data-browser-smoke','PASS');
 } catch(e) {document.documentElement.setAttribute('data-browser-smoke','FAIL '+e.message)}
 </script>"""
@@ -105,6 +119,6 @@ with tempfile.TemporaryDirectory() as temp:
             print(result.stdout[:2000])
             print(result.stderr[-2000:])
             raise RuntimeError("Browser smoke failed")
-        print("REAL_BROWSER PASS: home, market slots, five tabs, chart period, local watchlist, learning search, quiz and progress, legacy glossary, appearance and backup merge")
+        print("REAL_BROWSER PASS: compact home, five primary tabs, 12 market rows, preserved expansion, learning, backup, light/dark layout")
     finally:
         server.shutdown()
