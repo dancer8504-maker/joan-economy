@@ -205,7 +205,7 @@ assert.ok(els.get('content').innerHTML.includes('전국 부동산 지표'));
 assert.ok(els.get('content').innerHTML.includes('한국부동산원 R-ONE'));
 console.log('National property indicator dashboard and source labeling OK');
 
-go('chooseInvestment("종목 탐색")');assert.ok(els.get('content').innerHTML.includes('자동 재무조건 탐색'));assert.ok(els.get('content').innerHTML.includes('실제 자동 후보 없음'));
+go('data={...data,dartScreen:null};chooseInvestment("종목 탐색")');assert.ok(els.get('content').innerHTML.includes('자동 재무조건 탐색'));assert.ok(els.get('content').innerHTML.includes('실제 자동 후보 없음'));
 console.log('DART unconfigured research view: no invented automatic picks');
 
 go('dartQuery="";dartMarket="전체";dartSort="growth";dartLimit=10');
@@ -225,3 +225,7 @@ assert.equal(go('dartRatios({sales:100,priorSales:100,op:12,priorOp:8,net:8,equi
 assert.equal(go('Math.round(dartRatios({sales:100,priorSales:100,op:12,priorOp:8,net:8,equity:100}).opMarginChange)'),4);
 go('filterDart("quality","both")');assert.equal(go('dartFiltered(dartFixture).length'),12);
 go('filterDart("quality","all")');
+
+assert.equal(go('dartResearch({sales:100,priorSales:80,op:10,priorOp:9,net:2,equity:100,growth:25,opGrowth:11,leverage:90}).grade'),'평가 보류');
+assert.equal(go('dartResearch({sales:100,priorSales:80,op:10,priorOp:9,net:2,equity:100,growth:25,opGrowth:11,leverage:90}).risks.length'),3);
+assert.ok(go('dartResearchView(dartFixture.rows[0])').includes('미검증'));
