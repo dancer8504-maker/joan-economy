@@ -108,6 +108,11 @@ try {
  document.documentElement.setAttribute('data-browser-width',String(window.innerWidth));
  document.documentElement.setAttribute('data-browser-smoke','PASS');
 } catch(e) {document.documentElement.setAttribute('data-browser-smoke','FAIL '+e.message)}
+if(window.parent!==window){
+ const root=window.parent.document.documentElement;
+ root.setAttribute('data-browser-width',String(window.innerWidth));
+ root.setAttribute('data-browser-smoke',document.documentElement.getAttribute('data-browser-smoke'));
+}
 </script>"""
 with tempfile.TemporaryDirectory() as temp:
     d=Path(temp)
@@ -125,14 +130,22 @@ with tempfile.TemporaryDirectory() as temp:
         url=f"http://127.0.0.1:{server.server_port}/"
         import re
         for width,height in ((360,800),(412,915),(1280,900)):
+            # Chromium enforces a 500px minimum top-level width in headless mode.
+            # An exact-width same-origin frame gives the application a true narrow CSS viewport.
+            if width<500:
+                frame=d/f"frame-{width}.html"
+                frame.write_text(f'<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><iframe title="Mobile layout test" src="./index.html" style="display:block;border:0;width:{width}px;height:{height}px"></iframe></body></html>',encoding="utf-8")
+                target=url+frame.name
+            else:
+                target=url
             result=subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage",
-                "--disable-background-networking",f"--window-size={width},{height}","--virtual-time-budget=6000",
-                "--user-data-dir="+str(d/f"profile-{width}"),"--dump-dom",url],capture_output=True,text=True,timeout=60)
-            if result.returncode or 'data-browser-smoke="PASS"' not in result.stdout:
+                "--disable-background-networking",f"--window-size={max(500,width)},{height}","--virtual-time-budget=6000",
+                "--user-data-dir="+str(d/f"profile-{width}"),"--dump-dom",target],capture_output=True,text=True,timeout=60)
+            actual=re.search(r'data-browser-width="(\d+)"',result.stdout)
+            if result.returncode or 'data-browser-smoke="PASS"' not in result.stdout or not actual or int(actual.group(1))!=width:
                 print(result.stdout[:2500])
                 print(result.stderr[-2000:])
-                raise RuntimeError(f"Browser smoke failed at requested {width}")
-            actual=re.search(r'data-browser-width="(\d+)"',result.stdout)
-            print(f"REAL_BROWSER PASS: requested {width} actual viewport {actual.group(1) if actual else 'unknown'}; compact home, five destinations, separate market views, backup, light/dark and normal/XL font layout")
+                raise RuntimeError(f"Browser smoke failed at exact viewport {width}")
+            print(f"REAL_BROWSER PASS: exact CSS viewport {width}; compact home, five destinations, separate market views, backup, light/dark and normal/XL font layout")
     finally:
         server.shutdown()

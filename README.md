@@ -57,3 +57,5 @@
 - v1.8.2.1 UI: compact three-headline/four-market home, five primary destinations (홈/뉴스/시장/공부/더보기), news subviews and separate school, all 12 market rows with expandable source/trend, settings in slim header, responsive light/dark visual system, preserve open details and focused fields during changed snapshots, skip unchanged refresh. Existing data and backup keys unchanged. APK native toolbar/notifications not modified.
 
 - v1.8.2.2: market subviews (시장지표/경제통계/국내 기업), first current breaking candidate preview with source/status, no duplicate news title in expanded analysis, live monitor panel refresh, theme-color synchronization and normal/XL light/dark layout checks at requested 360/412/1280 widths (actual browser viewport recorded). Underlying collection and local record keys unchanged. UI only; alert severity redesign remains separate.
+
+- Layout verification uses exact-width 360px/412px same-origin frames because headless Chromium enforces a 500px minimum top-level viewport, plus 1280px desktop. Assert the measured viewport, not the requested window size; device hardware, Android WebView and visual taste still require manual verification.
