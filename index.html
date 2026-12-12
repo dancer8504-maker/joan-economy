@@ -50,7 +50,7 @@ details summary{cursor:pointer;font-weight:bold}
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v0.5</small></h1>
+<h1>JOAN ECONOMY <small class="version">v0.6</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -72,6 +72,8 @@ const markets=[
 const safeLink=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'?'<a href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':''}catch(e){return ''}};
 const tabs=['홈','뉴스','국내주식','일정','보관함'];
 let current='홈', data=null, period=30;
+let watch=new Set(); let onlyWatch=false, watchError='';
+try{const w=JSON.parse(localStorage.getItem('joan-watch-v1')||'[]');if(Array.isArray(w))watch=new Set(w.filter(x=>typeof x==='string'&&/^\d{6}$/.test(x)).slice(0,100))}catch(e){}
 const esc=v=>String(v??'미확인').replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;',
 '"':'&quot;',"'":'&#39;'
@@ -118,6 +120,30 @@ function storySection(){
  return '<section><h2>경제 사건 추적</h2><p class="status">최근 7일 제목 기반 후보입니다. 긴급 표현은 알림 발송이나 사실 확인을 뜻하지 않습니다.</p>'+
  (groups.length?groups.slice(0,12).map(storyCard).join(''):'<p>연결된 보도 후보 없음</p>')+'</section>';
 }
+function toggleWatch(code){
+ if(!/^\d{6}$/.test(code)||!(data?.companyCatalog??[]).some(c=>c.code===code))return;
+ const next=new Set(watch);
+ if(next.has(code))next.delete(code);else next.add(code);
+ try{localStorage.setItem('joan-watch-v1',JSON.stringify([...next]));watch=next;watchError=''}catch(e){watchError='저장 공간에 접근할 수 없어 관심종목을 변경하지 못했습니다.'}
+ render();
+}
+function setWatchFilter(v){onlyWatch=Boolean(v);render()}
+function companySection(){
+ const list=(Array.isArray(data?.companyCatalog)?data.companyCatalog:[]).filter(c=>/^\d{6}$/.test(c.code));
+ const links=Array.isArray(data?.companyLinks)?data.companyLinks:[];
+ const shown=onlyWatch?list.filter(c=>watch.has(c.code)):list;
+ let html='<section><h2>기업 공부 · 관심종목</h2><p class="status">교육용 소규모 기업 목록입니다. 시세·매수 추천·수익률 전망이 아니며 실제 영향은 사업보고서 확인이 필요합니다. 관심종목은 이 기기에만 저장됩니다.</p>'+
+ '<div class="periods"><button aria-pressed="'+(!onlyWatch)+'" onclick="setWatchFilter(false)">전체 '+list.length+'</button><button aria-pressed="'+onlyWatch+'" onclick="setWatchFilter(true)">관심 '+list.filter(c=>watch.has(c.code)).length+'</button></div>'+
+ (watchError?'<p class="up">'+esc(watchError)+'</p>':'');
+ for(const c of shown){
+ const rows=links.filter(x=>x.code===c.code);
+ html+='<article class="news"><span class="tag">'+esc(c.sector)+'</span><h3>'+esc(c.name)+' · '+esc(c.code)+'</h3>'+
+ '<button class="refresh" onclick="toggleWatch(\''+c.code+'\')" aria-pressed="'+watch.has(c.code)+'">'+(watch.has(c.code)?'관심 해제':'관심 등록')+'</button>'+
+ '<p><b>확인할 사업 변수</b> '+esc(c.check)+'</p><p class="status">'+safeLink(c.dartUrl,'DART 회사별 공시 검색')+' · '+safeLink(c.evidenceUrl,'회사명·코드 출처')+' · 목록 확인일 '+esc(c.verifiedOn)+'</p>'+
+ (rows.length?rows.map(x=>'<details><summary>'+esc(x.topic)+' · 관련 사업 변수</summary><p>'+safeLink(x.url,x.title)+'</p><p><b>조건부 긍정 경로:</b> '+esc(x.positiveIf)+'</p><p><b>조건부 부정 경로:</b> '+esc(x.negativeIf)+'</p><p class="status">'+esc(x.method)+'</p></details>').join(''):'<p class="status">최근 핵심 뉴스에서 해당 주제 연결 없음</p>')+'</article>';
+ }
+ return html+(shown.length?'':'<p>표시할 기업 없음</p>')+'</section>';
+}
 function newsCard(x,i){
  const c=x.context;
  const meta=(x.status==='previous'?' · 이전 기사':'');
@@ -128,7 +154,7 @@ function newsCard(x,i){
  (c.industry?'<details><summary>관련 산업 이해하기</summary>'+esc(c.industry)+' · '+esc(c.industryContext)+'</details>':'')+
  '<p class="status">'+esc(c.method)+'</p>':'')+
  safeLink(x.url,'원문 보기')+
- (x.storyId?'<p class="status">관련 보도는 뉴스 탭의 사건 추적에서 확인할 수 있습니다.</p>':'')+
+ (x.storyId&&(data?.stories??[]).some(g=>g.id===x.storyId&&(g.articleCount>1||g.attention))?'<p class="status">관련 보도 후보는 뉴스 탭의 사건 추적에서 확인할 수 있습니다.</p>':'')+
  (x.verification?'<p class="status">'+esc(x.verification)+'</p>':'')+
  (Array.isArray(x.related)?x.related.map(y=>'<p class="status">'+esc(y.source)+' · '+safeLink(y.url,y.title)+'</p>').join(''):'')+'</article>';
 }
@@ -152,7 +178,7 @@ function render(){
  }else{
  const config={
  '뉴스':['핵심 경제뉴스 · 최대 5건','news'],
- '국내주식':['국내 관련주 및 관심종목','stocks'],
+ '국내주식':['국내주식 데이터 · 시세 미제공','stocks'],
  '일정':['주요 경제 일정','events'],
  '보관함':['과거 경제 브리핑','archive']
  };
@@ -168,6 +194,7 @@ function render(){
  ).join(''):'<p>검증된 데이터 수신 대기</p>';
  html+='</section>';
  if(current==='국내주식'){
+ html+=companySection();
  const sectors=(data?.news??[]).filter(x=>x.context?.industry);
  html+='<section><h2>뉴스로 보는 국내 관련 산업</h2><p class="status">일반적인 영향 경로이며 종목 추천이나 주가 전망이 아닙니다.</p>'+
  sectors.map(x=>'<article class="news"><b>'+esc(x.context.industry)+'</b><p>'+esc(x.context.industryContext)+'</p>'+safeLink(x.url,x.title)+'</article>').join('')+'</section>';
@@ -179,18 +206,30 @@ function render(){
  html+=storySection()+topicSection();
  html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
  }
- if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
+ if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상 · 최근 기사 '+(h.count??0)+'건':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
  }
  document.getElementById('content').innerHTML=html;
 }
 function changeTab(t){current=t;render()}
+function validSnapshot(d){
+ if(!d||typeof d.updatedAt!=='string'||!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(d.updatedAt)||!Number.isFinite(Date.parse(d.updatedAt.replace(' KST','+09:00').replace(' ','T')))||!Array.isArray(d.markets)||!Array.isArray(d.news))return false;
+ if(!d.markets.every(m=>m&&typeof m.name==='string'&&(m.value==null||Number.isFinite(m.value))&&(!m.history||Array.isArray(m.history))))return false;
+ if(!d.news.every(n=>n&&typeof n.title==='string'))return false;
+ for(const key of ['stories','topicWatch','companyCatalog','companyLinks','briefingHistory','internationalNews','glossary','stocks','events','archive']){
+ if(d[key]!=null&&(!Array.isArray(d[key])||!d[key].every(x=>x&&typeof x==='object')))return false;
+ }
+ if(d.companyCatalog&&!d.companyCatalog.every(c=>typeof c.code==='string'&&/^\d{6}$/.test(c.code)))return false;
+ if(d.topicWatch&&!d.topicWatch.every(g=>Array.isArray(g.articles)))return false;
+ if(d.briefingHistory&&!d.briefingHistory.every(b=>Array.isArray(b.news)))return false;
+ return true;
+}
 async function loadData(){
  const status=document.getElementById('status');
  try{
  const r=await fetch('./data/latest.json?t='+Date.now(),{cache:'no-store'});
  if(!r.ok)throw Error('HTTP '+r.status);
  const next=await r.json();
- if(!next.updatedAt||!Array.isArray(next.markets)||!Array.isArray(next.news))
+ if(!validSnapshot(next))
  throw Error('데이터 형식 오류');
  if(data?.updatedAt>next.updatedAt)throw Error('이전 스냅샷');
  data=next;
@@ -199,7 +238,7 @@ async function loadData(){
  status.textContent=(Number.isFinite(stamp)&&Date.now()-stamp>8*3600000?'자료 갱신 지연 · ':'최근 자료 갱신: ')+data.updatedAt;
  }catch(e){
  try{
- if(!data)data=JSON.parse(localStorage.getItem('joan-last')||'null');
+ if(!data){const saved=JSON.parse(localStorage.getItem('joan-last')||'null');if(validSnapshot(saved))data=saved}
  }catch(e){}
  status.textContent=data
  ?'갱신 실패 · 이전 자료 표시: '+data.updatedAt
@@ -207,7 +246,7 @@ async function loadData(){
  }
  render();
 }
-try{const saved=JSON.parse(localStorage.getItem('joan-last')||'null');if(saved?.updatedAt&&Array.isArray(saved.markets)&&Array.isArray(saved.news))data=saved}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('joan-last')||'null');if(validSnapshot(saved))data=saved}catch(e){}
 render();
 loadData();
 setInterval(loadData,300000);

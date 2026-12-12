@@ -4,7 +4,13 @@ import sys
 from pathlib import Path
 
 d=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-assert d["version"]=="0.5"
+assert d["version"]=="0.6"
+assert len(d["companyCatalog"])==7
+codes={c["code"] for c in d["companyCatalog"]}
+assert len(codes)==7
+assert all(len(c)==6 and c.isdigit() for c in codes)
+assert all(x["code"] in codes and x["positiveIf"] and x["negativeIf"] for x in d["companyLinks"])
+print("COMPANIES",len(codes),"conditional links",len(d["companyLinks"]))
 assert len(d["stories"])<=60
 assert len({g["id"] for g in d["stories"]})==len(d["stories"])
 for g in d["stories"]:
