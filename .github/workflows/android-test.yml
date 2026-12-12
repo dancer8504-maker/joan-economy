@@ -1,0 +1,32 @@
+name: JOAN Android APK
+on:
+  push:
+    branches: [joan-android-v1.0.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Ensure Android 35 SDK
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Compile and verify signed test APK
+        run: bash android/build.sh
+      - name: Package independent audit source and APK
+        run: |
+          mkdir -p delivery
+          cp android/out/JOAN_ECONOMY_v1.0.1.apk delivery/
+          cp AUDIT_REQUEST.md delivery/
+          git archive --format=zip --prefix=joan-economy/ HEAD > delivery/JOAN_ECONOMY_source_v1.0.1.zip
+          (cd delivery && sha256sum *.apk *.zip > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JOAN-ECONOMY-v1.0.1-audit-and-apk
+          path: delivery/
+          retention-days: 30
