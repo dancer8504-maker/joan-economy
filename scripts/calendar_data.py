@@ -129,16 +129,35 @@ def parse_bea(raw,year,url):
     if not rows: raise ValueError("no valid BEA table rows")
     return rows
 
+def parse_bls_table(raw,year,url):
+    rows=[]
+    for cells in table(raw):
+        if len(cells)<3 or not re.fullmatch(r"[A-Za-z]+,\s+[A-Za-z]+\s+\d{1,2},\s+\d{4}",cells[0]):
+            continue
+        if not re.fullmatch(r"\d{1,2}:\d{2}\s*(?:AM|PM)",cells[1],re.I):
+            continue
+        try:
+            dt=datetime.strptime(cells[0]+" "+cells[1],"%A, %B %d, %Y %I:%M %p").replace(tzinfo=ET)
+            if dt.year==year: rows.append(item("BLS",cells[2],dt,url))
+        except ValueError:
+            continue
+    if not rows: raise ValueError("no valid BLS table rows")
+    return rows
+
 def fetch_calendar(source,now,get):
     if source=="BLS":
-        return parse_bls(get(BLS))
+        try:
+            return parse_bls(get(BLS))
+        except Exception:
+            url=f"https://www.bls.gov/schedule/{now.year}/{now.month:02d}_sched_list.htm"
+            return parse_bls_table(get(url),now.year,url)
     # Use explicit year endpoints; never infer year from the release reference period.
     year=now.year
     if source=="BOK":
         url=BOK+"&year="+str(year)
         return parse_bok(get(url),year,url)
     if source=="BEA":
-        url=BEA+"/full/"+str(year)
+        url=BEA+"/full"
         return parse_bea(get(url),year,url)
     raise ValueError("unknown source")
 

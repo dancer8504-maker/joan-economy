@@ -43,3 +43,14 @@ class TestCalendar(unittest.TestCase):
         n={"title":"긴급 발표","url":"https://example.org/a","source":"A","publishedAt":NOW.isoformat(),"status":"ok"}
         self.assertEqual(len(c.attention_candidates([n,n],NOW)),1)
         self.assertEqual(c.attention_candidates([dict(n,status="previous")],NOW),[])
+
+    def test_bls_table(self):
+        raw=b"<table><tr><td>Tuesday, December 15, 2026</td><td>08:30 AM</td><td>Producer Price Index for November 2026</td></tr><tr><td>Friday, December 25, 2026</td><td></td><td>Christmas Day</td></tr></table>"
+        rows=c.parse_bls_table(raw,2026,c.BLS)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["scheduledAt"],"2026-12-15T22:30:00+09:00")
+    def test_bls_fallback(self):
+        def get(url):
+            if url==c.BLS: raise OSError("unavailable")
+            return b"<table><tr><td>Tuesday, December 15, 2026</td><td>08:30 AM</td><td>Producer Price Index</td></tr></table>"
+        self.assertEqual(len(c.fetch_calendar("BLS",NOW,get)),1)
