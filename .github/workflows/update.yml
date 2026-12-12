@@ -8,10 +8,12 @@ on:
     branches: [main]
     paths-ignore:
       - 'data/latest.json'
+      - 'data/breaking.json'
   workflow_dispatch:
   schedule:
     - cron: '30 22 * * *'
     - cron: '30 2,6,10,14,18 * * *'
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: write
@@ -24,6 +26,7 @@ concurrency:
 
 jobs:
   test:
+    if: github.event_name != 'schedule' || github.event.schedule != '7,22,37,52 * * * *'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -54,8 +57,12 @@ jobs:
           python3 scripts/update.py
       - name: Report per-source actual results
         run: python3 scripts/live_smoke.py /tmp/joan-smoke.json
+      - name: Live breaking feed
+        run: |
+          JOAN_BREAKING_PATH=/tmp/breaking.json python3 scripts/breaking.py
+          python3 -c "import json; d=json.load(open('/tmp/breaking.json')); assert d['healthy']>=2; assert len(d['items'])<=40; assert len({x['id'] for x in d['items']})==len(d['items'])"
   update:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'schedule' || github.event.schedule != '7,22,37,52 * * * *')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -74,11 +81,14 @@ jobs:
           JOAN_SHANGHAI_CSV: ${{ secrets.JOAN_SHANGHAI_CSV }}
         run: python3 scripts/update.py
 
+      - name: Collect breaking feed
+        run: python3 scripts/breaking.py
+
       - name: Save latest data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json
+          git add data/latest.json data/breaking.json
           if ! git diff --cached --quiet; then
             git commit -m "Update economy data"
             git push origin main
@@ -89,7 +99,7 @@ jobs:
           mkdir -p public/data
           cp index.html manifest.webmanifest sw.js public/
           cp icon-192.png icon-512.png public/
-          cp data/latest.json public/data/
+          cp data/latest.json data/breaking.json public/data/
 
       - uses: actions/configure-pages@v5
 
@@ -100,3 +110,39 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
+  breaking:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '7,22,37,52 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -m unittest discover -s tests -p 'test_breaking.py'
+      - run: python3 scripts/breaking.py
+      - name: Save only breaking snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/breaking.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update breaking feed"
+            git push origin main
+          fi
+      - name: Prepare website
+        run: |
+          mkdir -p public/data
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png public/
+          cp data/latest.json data/breaking.json public/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deployment

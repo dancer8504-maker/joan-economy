@@ -57,3 +57,13 @@ console.log('Snapshot corruption and briefing order regression OK');
   assert.ok(go('snapshotTime({updatedAt:"2026-12-12 10:00 KST"})>snapshotTime({updatedAt:"2026-12-12 09:00 KST"})'));
   console.log('Audit regression: corrupt memory fallback, older response rejection, timestamp comparison OK');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+ctx.breakSample={version:1,checkedAt:"2026-12-12T14:00:00+09:00",healthy:8,total:8,items:[{id:"0123456789abcdef01234567",title:"금리 동결",category:"금리",level:"공식기관 제목",status:"ok",source:"Fed",url:"https://example.org/a",publishedAt:"2026-12-12T13:59:00+09:00"}]};
+assert.equal(go('validBreaking(breakSample)'),true);
+go('breaking=breakSample;changeTab("홈");chooseBreakingTopic("금리")');
+assert.ok(els.get('content').innerHTML.includes('금리 동결'));
+go('chooseBreakingTopic("통상")');
+assert.ok(!els.get('content').innerHTML.includes('금리 동결'));
+go('chooseBreakingTopic("전체")');
+assert.equal(go('validBreaking({...breakSample,items:[...breakSample.items,...breakSample.items]})'),false);
+console.log('Breaking feed validation, filter, dedup regression OK');
