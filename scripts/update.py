@@ -1,6 +1,7 @@
 """JOAN ECONOMY v0.2. Standard library only; no paid APIs."""
 import csv
 import io
+from html.parser import HTMLParser
 import json
 import math
 import os
@@ -38,6 +39,8 @@ FRED = {
 NAMES = ["코스피","코스닥","S&P 500","나스닥 종합","니케이 225","상하이종합",
          "원/달러","달러/엔","미국 10년 국채금리","WTI","브렌트유","금"]
 REFERENCE_LINKS = {
+    "코스피":"https://data.krx.co.kr/",
+    "코스닥":"https://data.krx.co.kr/",
     "S&P 500":"https://fred.stlouisfed.org/series/SP500",
     "나스닥 종합":"https://fred.stlouisfed.org/series/NASDAQCOM",
     "니케이 225":"https://fred.stlouisfed.org/series/NIKKEI225",
@@ -104,7 +107,107 @@ def fred(name, spec, now, get=download):
     return metric(name, [(r.get("observation_date",r.get("DATE")),r.get(code)) for r in rows],
                   unit, f"FRED / {code}", f"https://fred.stlouisfed.org/series/{code}", now)
 
+def ecb_fx(name, now, get=download):
+    url="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
+    target={"원/달러":"KRW","달러/엔":"JPY"}[name]
+    rows=[]
+    for node in ET.fromstring(get(url)).iter():
+        d=node.get("time")
+        if not d:
+            continue
+        rates={x.get("currency"):x.get("rate") for x in node}
+        try:
+            usd,other=number(rates["USD"]),number(rates[target])
+            if usd>0 and other>0:
+                rows.append((d,round(other/usd,4)))
+        except (KeyError,ValueError,TypeError):
+            continue
+    m=metric(name,rows,target+"/USD","ECB / 유로 기준환율로 교차 계산",
+             "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",now)
+    m["kind"]="ECB 기준환율로 계산 (실시간 아님)"
+    return m
+
+def treasury(now,get=download):
+    url=("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
+         "?data=daily_treasury_yield_curve&field_tdr_date_value="+str(now.year))
+    rows=[]
+    for node in ET.fromstring(get(url)).iter():
+        if node.tag.rsplit("}",1)[-1]!="properties":
+            continue
+        v={x.tag.rsplit("}",1)[-1]:x.text for x in node}
+        if v.get("NEW_DATE") and v.get("BC_10YEAR"):
+            rows.append((v["NEW_DATE"][:10],v["BC_10YEAR"]))
+    return metric("미국 10년 국채금리",rows,"%","미국 재무부 / 일별 CMT",
+        "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",now)
+
+class TableRows(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows=[]
+        self.row=None
+        self.cell=None
+    def handle_starttag(self,tag,attrs):
+        if tag=="tr":
+            self.row=[]
+        elif tag in ("td","th") and self.row is not None:
+            self.cell=[]
+    def handle_data(self,data):
+        if self.cell is not None:
+            self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join("".join(self.cell).split()))
+            self.cell=None
+        elif tag=="tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row=None
+            self.cell=None
+
+def eia_oil(name,now,get=download):
+    code={"WTI":"rwtcd","브렌트유":"rbrted"}[name]
+    url=f"https://www.eia.gov/dnav/pet/hist/{code}.htm"
+    parser=TableRows()
+    parser.feed(get(url).decode("utf-8",errors="replace"))
+    rows=[]
+    for row in parser.rows:
+        if len(row)!=6:
+            continue
+        hit=re.fullmatch(r"(\d{4})\s+([A-Za-z]{3})-\s*(\d{1,2})\s+to\s+([A-Za-z]{3})-\s*(\d{1,2})",row[0])
+        if not hit:
+            continue
+        year,month,day,endmonth,endday=hit.groups()
+        try:
+            start=datetime.strptime(f"{year} {month} {day}","%Y %b %d").date()
+            end=start+timedelta(days=4)
+            if start.weekday()!=0 or end.strftime("%b")!=endmonth or end.day!=int(endday):
+                continue
+        except ValueError:
+            continue
+        for offset,value in enumerate(row[1:]):
+            rows.append(((start+timedelta(days=offset)).isoformat(),value))
+    m=metric(name,rows,"USD/bbl 현물","미국 에너지정보청 EIA",url,now)
+    m["kind"]="일별 현물 가격 (주간 공개 일정)"
+    return m
+
+def fallback(primary, secondary, now):
+    try:
+        a=primary()
+        if (now.date()-date.fromisoformat(a["date"])).days<=5:
+            return a
+    except Exception:
+        a=None
+    try:
+        b=secondary()
+        if a is None or b["date"]>a["date"]:
+            return b
+    except Exception:
+        if a is None:
+            raise
+    return a
+
 def korea(name, now, get=download):
+    if os.environ.get("JOAN_KRX_PERMISSION") != "confirmed":
+        raise NotConfigured("KRX 원천 데이터 공개 재배포 권리 확인 필요")
     url = "https://aikstockdata.com/data/public/today.json"
     data = json.loads(get(url))
     row = data["market_index"][name]
@@ -290,6 +393,15 @@ def main(path=Path("data/latest.json")):
     if not isinstance(previous,dict):
         raise ValueError("invalid previous snapshot")
     jobs={name:(lambda n=name,s=spec:fred(n,s,now)) for name,spec in FRED.items()}
+    direct={
+        "원/달러":lambda:ecb_fx("원/달러",now),
+        "달러/엔":lambda:ecb_fx("달러/엔",now),
+        "미국 10년 국채금리":lambda:treasury(now),
+        "WTI":lambda:eia_oil("WTI",now),
+        "브렌트유":lambda:eia_oil("브렌트유",now),
+    }
+    for name,primary in direct.items():
+        jobs[name]=lambda n=name,fn=primary:fallback(fn,lambda:fred(n,FRED[n],now),now)
     jobs.update({n:(lambda n=n:korea(n,now)) for n in ("코스피","코스닥")})
     jobs.update({"금":lambda:gold(now),"상하이종합":lambda:shanghai(now)})
     markets=run_jobs(jobs)

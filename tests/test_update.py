@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from datetime import datetime
 from scripts import update as u
 
@@ -9,6 +10,7 @@ class TestUpdate(unittest.TestCase):
         self.assertEqual(m["value"],1414)
         self.assertEqual(m["change"],"+1.00%")
         self.assertEqual(m["date"],"2026-12-10")
+    @patch.dict(u.os.environ, {"JOAN_KRX_PERMISSION":"confirmed"})
     def test_korea(self):
         m=u.korea("코스피",NOW,lambda _:b'{"market_index":{"\xec\xbd\x94\xec\x8a\xa4\xed\x94\xbc":{"as_of":"20261211","close":3000,"change_pct":1.2}}}')
         self.assertEqual(m["value"],3000)
@@ -59,5 +61,24 @@ class TestUpdate(unittest.TestCase):
         jobs={n:("error","TimeoutError") for n in u.NAMES}
         r=u.combine({"news":[k]},jobs,{"BBC 경제":("ok",[e]),"연합뉴스 경제":("error","TimeoutError")},NOW)
         self.assertEqual(r["news"][0]["url"],e["url"])
+
+    def test_ecb_cross(self):
+        raw=b'<Envelope><Cube><Cube time="2026-12-11"><Cube currency="USD" rate="1.2"/><Cube currency="KRW" rate="1680"/></Cube></Cube></Envelope>'
+        self.assertEqual(u.ecb_fx("원/달러",NOW,lambda _:raw)["value"],1400)
+    def test_treasury(self):
+        raw=b'<feed xmlns:m="urn:m" xmlns:d="urn:d"><m:properties><d:NEW_DATE>2026-12-11T00:00:00</d:NEW_DATE><d:BC_10YEAR>4.25</d:BC_10YEAR></m:properties></feed>'
+        self.assertEqual(u.treasury(NOW,lambda _:raw)["value"],4.25)
+    def test_eia_empty_day(self):
+        raw=b'<table><tr><td>2026 Dec- 7 to Dec-11</td><td>70</td><td></td><td>72</td><td></td><td></td></tr></table>'
+        m=u.eia_oil("WTI",NOW,lambda _:raw)
+        self.assertEqual(m["date"],"2026-12-09")
+        self.assertEqual(m["value"],72)
+    def test_fallback(self):
+        def fail(): raise TimeoutError()
+        self.assertEqual(u.fallback(fail,lambda:{"date":"2026-12-11"},NOW)["date"],"2026-12-11")
+    @patch.dict(u.os.environ, {"JOAN_KRX_PERMISSION":""})
+    def test_korea_permission(self):
+        with self.assertRaises(u.NotConfigured):
+            u.korea("코스피",NOW,lambda _:b"not called")
 
 if __name__=="__main__": unittest.main()
