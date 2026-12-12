@@ -45,13 +45,14 @@ details summary{cursor:pointer;font-weight:bold}
 .history-values{max-height:160px;overflow:auto;font-size:12px}
 .history-values table{width:100%;border-collapse:collapse}
 .history-values td{padding:3px 2px;border-bottom:1px solid #eee}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1763c6;outline-offset:3px}
 @media(max-width:350px){.grid{grid-template-columns:1fr}}
 .refresh{border:0;background:#1763c6;color:white;border-radius:8px;padding:10px 16px}
 </style>
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY <small class="version">v1.0.1</small></h1>
+<h1>JOAN ECONOMY <small class="version">v1.0.2</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -74,7 +75,7 @@ const safeLink=(u,label)=>{try{const x=new URL(u);return x.protocol==='https:'&&
 const tabs=['홈','뉴스','국내주식','일정','보관함'];
 let current='홈', data=null, period=30;
 let watch=new Set(); let onlyWatch=false, watchError='';
-try{const w=JSON.parse(localStorage.getItem('joan-watch-v1')||'[]');if(Array.isArray(w))watch=new Set(w.filter(x=>typeof x==='string'&&/^\d{6}$/.test(x)).slice(0,100))}catch(e){}
+try{const w=JSON.parse(localStorage.getItem('joan-watch-v1')||'[]');if(Array.isArray(w))watch=new Set(w.filter(x=>typeof x==='string'&&/^\d{6}$/.test(x)).slice(0,100))}catch(e){watchError='관심종목 저장소에 접근하지 못했습니다.'}
 const esc=v=>String(v??'미확인').replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;',
 '"':'&quot;',"'":'&#39;'
@@ -90,10 +91,10 @@ function historyPoints(m,days){
 }
 function trendView(m){
  const rows=historyPoints(m,period),t=m?.trends?.[String(period)];
- if(rows.length<2)return '<p class="status">추세 관측값 '+rows.length+'개 · 그래프 표시 대기</p>';
+ if(rows.length<2)return '<p class="status">추세 관측값 '+rows.length+'개 · 비교할 관측값 부족</p>';
  const min=Math.min(...rows.map(x=>x.value)),max=Math.max(...rows.map(x=>x.value));
- const span=max-min, start=Date.parse(rows[0].date),end=Date.parse(rows[rows.length-1].date);
- const coords=rows.map(p=>[8+(Date.parse(p.date)-start)/Math.max(end-start,1)*144,span?8+(max-p.value)/span*52:34]);
+ const span=max-min, start=Date.parse(rows[0].date+'T00:00:00Z'),end=Date.parse(rows[rows.length-1].date+'T00:00:00Z');
+ const coords=rows.map(p=>[8+(Date.parse(p.date+'T00:00:00Z')-start)/Math.max(end-start,1)*144,span?8+(max-p.value)/span*52:34]);
  const line=coords.map(p=>p.map(v=>v.toFixed(2)).join(',')).join(' ');
  const change=t?.change,cls=change>0?'up':change<0?'down':'flat';
  const label=Number.isFinite(change)?(change>0?'+':'')+fmt(change)+(t.changeUnit??''):'비교 불가';
@@ -108,7 +109,7 @@ function storyCard(g){
  return '<article class="news"><span class="tag">'+esc(g.topic)+'</span> '+(g.attention?'<span class="tag up">긴급 표현 감지 · 미검증</span>':'')+
  '<h3>'+esc(g.title)+'</h3><p class="status">관련 제목 '+esc(g.articleCount)+'건 · 최근 출처 그룹 '+esc(g.sourceCount)+'개 · 신규 관측 '+esc(g.newCount)+'건</p>'+
  (g.flags??[]).map(x=>'<p class="up">'+esc(x)+'</p>').join('')+
- '<details><summary>보도 타임라인</summary>'+rows.map(x=>'<p class="status">'+esc(x.publishedAt)+' · '+esc(x.source)+(x.newlyObserved?' · 신규 관측':'')+(x.status==='previous'?' · 이전 기사':'')+'<br>'+safeLink(x.url,x.title)+'</p>').join('')+'</details>'+
+ '<details><summary>보도 타임라인</summary>'+rows.map(x=>'<p class="status">'+esc(x.publishedAt)+' · '+esc(x.source)+(x.newlyObserved?' · 신규 관측':'')+newsAge(x)+'<br>'+safeLink(x.url,x.title)+'</p>').join('')+'</details>'+
  '<p class="status">'+esc(g.method)+' · 신규 관측은 새 사실을 뜻하지 않습니다.</p></article>';
 }
 function topicSection(){
@@ -145,9 +146,10 @@ function companySection(){
  }
  return html+(shown.length?'':'<p>표시할 기업 없음</p>')+'</section>';
 }
+function newsAge(x){return x.status==='previous'?(x.cacheReason==='source_error'?' · 출처 장애 시 보존 기사':x.cacheReason==='older'?' · 24시간 초과 보관 기사':' · 이전 기사'):'';}
 function newsCard(x,i){
  const c=x.context;
- const meta=(x.status==='previous'?' · 이전 기사':'');
+ const meta=newsAge(x);
  return '<article class="news">'+(c?'<span class="tag">'+esc(c.topic)+'</span> ':'')+
  '<h3>'+(i==null?'':(i+1)+'. ')+esc(x.title)+'</h3><p class="status">'+esc(x.description)+esc(meta)+'</p>'+
  (c?'<p><b>왜 중요한가</b> '+esc(c.why)+'</p>'+
@@ -164,11 +166,11 @@ function newsCard(x,i){
 function calendarSection(){
  const rows=data?.economicCalendar??[];
  const status=x=>({scheduled:'발표 예정',elapsed:'예정 시각 경과 · 실제 발표 미확인',previous:'이전 일정 · 재확인 필요'})[x.status]??'상태 미확인';
- const now=Date.now();
+ const now=snapshotTime(data);
  const upcoming=rows.filter(x=>Date.parse(x.scheduledAt)>now);
  const past=rows.filter(x=>Date.parse(x.scheduledAt)<=now);
  const card=x=>'<article class="news"><span class="tag">'+esc(x.importance)+'</span> <b>'+esc(x.label)+'</b><p>'+esc(x.title)+'</p><p>'+esc(x.scheduledAt.replace('T',' ').slice(0,16))+' KST · '+esc(x.source)+'</p><p class="status">'+esc(x.status==='scheduled'&&Date.parse(x.scheduledAt)<=now?'예정 시각 경과 · 실제 발표 미확인':status(x))+' · 실제값/이전값 미연결</p>'+safeLink(x.sourceUrl,'공식 일정 확인')+'</article>';
- let html='<section><h2>주요 경제 발표 일정</h2><p class="status">'+esc(data?.calendarCoverage??'공식 일정 연결 대기')+' · 예정일은 바뀔 수 있습니다.</p><h3>앞으로의 일정</h3>'+(upcoming.length?upcoming.slice(0,35).map(card).join(''):'<p>확인된 예정 일정 없음</p>')+
+ let html='<section><h2>주요 경제 발표 일정</h2><p class="status">'+esc(data?.calendarCoverage??'공식 일정 연결 대기')+' · 자료 갱신 시각 기준이며 실제 발표 여부는 공식 페이지 확인이 필요합니다.</p><h3>앞으로의 일정</h3>'+(upcoming.length?upcoming.slice(0,35).map(card).join(''):'<p>확인된 예정 일정 없음</p>')+
  '<details><summary>지난 7일 예정 기록</summary>'+past.slice().reverse().map(card).join('')+'</details></section>';
  html+='<section><h2>일정 변경 및 출처 상태</h2>'+(data?.calendarChanges??[]).map(x=>'<p>'+esc(x.title)+' · '+esc(x.type)+'<br>'+esc(x.before)+' → '+esc(x.after??'미조회')+'</p>').join('')+
  Object.entries(data?.calendarHealth??{}).map(([k,v])=>'<p class="status">'+esc(k)+' · '+esc(v.status==='ok'?'연결 정상':'수집 실패 · 이전 일정')+' · '+esc(v.count)+'건</p>').join('')+
@@ -195,7 +197,7 @@ function quickBrief(){
  const list=data?.news??[];
  return '<section><h2>5분 경제 브리핑</h2><p class="status">최신 핵심 제목과 경제원리 · 기사 사실검증 완료를 뜻하지 않습니다.</p>'+
  (list.length?list.map((x,i)=>'<article class="news"><span class="tag">'+esc(x.context?.topic??'경제')+'</span><h3>'+(i+1)+'. '+esc(x.title)+'</h3>'+
- '<p class="status">'+esc(x.source??'출처 미확인')+(x.status==='previous'?' · 이전 기사':'')+'</p>'+
+ '<p class="status">'+esc(x.source??'출처 미확인')+newsAge(x)+'</p>'+
  (x.context?.why?'<p>'+esc(x.context.why)+'</p>':'')+safeLink(x.url,'원문 보기')+'</article>').join(''):'<p>뉴스 자료 수신 대기</p>')+
  '<p><button class="refresh" onclick="changeTab(\'뉴스\')">뉴스·용어 해설 더 보기</button></p></section>';
 }
@@ -207,12 +209,12 @@ function render(){
  if(current==='홈'){
  html=`<section><h2>오늘의 세계 경제</h2>
  <p>${esc(data?.summary??'브리핑 수신 대기')}</p></section>${quickBrief()}
- <section><h2>세계 시장지표</h2><p class="status">실시간 시세 아님 · 휴장일과 누락일은 채우지 않습니다. 그래프는 지표별 상대 축이며 점은 실제 관측값입니다.</p><div class="periods">${[7,30,90].map(n=>`<button aria-pressed="${period===n}" onclick="setPeriod(${n})">${n}일</button>`).join("")}</div><div class="grid">`;
+ <section><h2>세계 시장지표</h2><p class="status">실시간 시세 아님 · 휴장일과 누락일은 채우지 않습니다. 유가는 현물·뉴스는 다른 계약이나 시점일 수 있으며 직접 비교하지 않습니다. 기간은 각 지표의 마지막 관측일 기준입니다. 그래프는 지표별 상대 축이며 점은 실제 관측값입니다.</p><div class="periods">${[7,30,90].map(n=>`<button aria-pressed="${period===n}" onclick="setPeriod(${n})">${n}일</button>`).join("")}</div><div class="grid">`;
  html+=markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n);
  return `<div class="metric"><small>${esc(n)}</small>
  <strong>${fmt(m?.value)} ${esc(m?.unit??'')}</strong>
- <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
+ <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small><p class="status">${esc(m?.kind??'관측 유형 미확인')}</p>${safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')}${m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':''}${trendView(m)}</div>`;
  }).join('')+'</div></section>';
  html+=primarySection()+attentionSection()+systemSection();
 
@@ -248,11 +250,14 @@ function render(){
  html+=storySection()+topicSection();
  html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
  }
- if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상 · 최근 기사 '+(h.count??0)+'건':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
+ if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+newsAge(x)+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상 · 최근 24시간 수집 '+(h.count??0)+'건':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
  }
  document.getElementById('content').innerHTML=html;
 }
 function changeTab(t){current=t;render()}
+function snapshotTime(d){
+ return typeof d?.updatedAt==='string'&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(d.updatedAt)?Date.parse(d.updatedAt.replace(' KST','+09:00').replace(' ','T')):NaN;
+}
 function validSnapshot(d){
  const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const objects=x=>Array.isArray(x)&&x.every(object);
@@ -288,7 +293,7 @@ async function loadData(){
  const next=await r.json();
  if(!validSnapshot(next))
  throw Error('데이터 형식 오류');
- if(data?.updatedAt>next.updatedAt)throw Error('이전 스냅샷');
+ if(validSnapshot(data)&&snapshotTime(data)>snapshotTime(next))throw Error('이전 스냅샷');
  const prior=data;
  data=next;
  try{render()}catch(e){data=prior;throw Error('화면 생성 실패')}
@@ -297,8 +302,8 @@ async function loadData(){
  status.textContent=(Number.isFinite(stamp)&&Date.now()-stamp>8*3600000?'자료 갱신 지연 · ':'최근 자료 갱신: ')+data.updatedAt;
  }catch(e){
  try{
- if(!data){const saved=JSON.parse(localStorage.getItem('joan-last')||'null');if(validSnapshot(saved))data=saved}
- }catch(e){}
+ if(!validSnapshot(data)){data=null;const saved=JSON.parse(localStorage.getItem('joan-last')||'null');if(validSnapshot(saved))data=saved}
+ }catch(e){if(!validSnapshot(data))data=null}
  status.textContent=data
  ?'갱신 실패 · 이전 자료 표시: '+data.updatedAt
  :'아직 검증된 데이터가 연결되지 않았습니다.';
