@@ -9,12 +9,12 @@ jobs:
   validate-auth:
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Official API validation (counts only)
+      - name: Full filing-cohort validation (counts only, maximum two concurrent requests)
         env:
           JOAN_DART_KEY: ${{ secrets.JOAN_DART_KEY }}
         run: python3 scripts/dart_auth_probe.py
