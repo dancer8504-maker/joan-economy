@@ -21,7 +21,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: joan-economy
+  group: joan-economy-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -58,9 +59,11 @@ jobs:
       - name: Report per-source actual results
         run: python3 scripts/live_smoke.py /tmp/joan-smoke.json
       - name: Live breaking feed
+        env:
+          JOAN_COLLECTION_KIND: test
         run: |
           JOAN_BREAKING_PATH=/tmp/breaking.json python3 scripts/breaking.py
-          python3 -c "import json; d=json.load(open('/tmp/breaking.json')); assert d['healthy']>=2; assert len(d['items'])<=40; assert len({x['id'] for x in d['items']})==len(d['items'])"
+          python3 -c "import json; d=json.load(open('/tmp/breaking.json')); assert d['healthy']>=2; assert len(d['items'])<=40; assert len({x['id'] for x in d['items']})==len(d['items']); assert d['monitor']['records'][-1]['kind']=='test'"
   update:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'schedule' || github.event.schedule != '7,22,37,52 * * * *')
     needs: test
@@ -73,6 +76,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Collect economy news and markets
         env:
@@ -82,6 +87,9 @@ jobs:
         run: python3 scripts/update.py
 
       - name: Collect breaking feed
+        env:
+          JOAN_COLLECTION_KIND: full
+          JOAN_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/breaking.py
 
       - name: Save latest data
@@ -124,8 +132,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - run: python3 -m unittest discover -s tests -p 'test_breaking.py'
-      - run: python3 scripts/breaking.py
+      - run: python3 -m unittest discover -s tests -p 'test_ops_monitor.py'
+      - name: Collect breaking feed and receipt
+        env:
+          JOAN_COLLECTION_KIND: breaking
+          JOAN_EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: python3 scripts/breaking.py
       - name: Save only breaking snapshot
         run: |
           git config user.name "github-actions[bot]"
