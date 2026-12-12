@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 14:47 KST",
+  "updatedAt": "2026-12-12 14:55 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T14:47:48.780112+09:00",
+      "fetchedAt": "2026-12-12T14:55:51.920396+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T14:47:48.780112+09:00",
+      "fetchedAt": "2026-12-12T14:55:51.920396+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-12T14:47:48.780112+09:00",
+      "fetchedAt": "2026-12-12T14:55:51.920396+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T14:47:48.780112+09:00",
+      "fetchedAt": "2026-12-12T14:55:51.920396+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T14:47:48.780112+09:00",
+      "fetchedAt": "2026-12-12T14:55:51.920396+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-12T14:47:48.780112+09:00",
+      "fetchedAt": "2026-12-12T14:55:51.920396+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -4363,42 +4363,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 12,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 68,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 54,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     }
   },
   "glossary": [
@@ -4447,7 +4447,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-12",
-      "updatedAt": "2026-12-12 14:47 KST",
+      "updatedAt": "2026-12-12 14:55 KST",
       "news": [
         {
           "title": "\"기준금리 3.5% 넘으면 집값 압박↑\"…전문가가 꼽은 2027년 부동산 변수",
@@ -6729,13 +6729,13 @@
     "BEA": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00",
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00",
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00",
       "error": null
     }
   },
@@ -6988,11 +6988,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-12T14:47:48.780112+09:00",
+    "lastSuccess": "2026-12-12T14:55:51.920396+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-12T14:47:48.780112+09:00",
+    "checkedAt": "2026-12-12T14:55:51.920396+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -7036,7 +7036,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 5,
+        "consecutiveFailures": 6,
         "recovered": false
       },
       "일정 · BEA": {
@@ -7148,8 +7148,60 @@
       "previousValue": null,
       "preliminary": false,
       "meaning": "같은 소비 묶음의 가격이 1년 전보다 얼마나 달라졌는지 나타냅니다.",
+      "history": [
+        {
+          "period": "2025-12",
+          "value": 2.68
+        },
+        {
+          "period": "2026-01",
+          "value": 2.39
+        },
+        {
+          "period": "2026-02",
+          "value": 2.41
+        },
+        {
+          "period": "2026-03",
+          "value": 3.26
+        },
+        {
+          "period": "2026-04",
+          "value": 3.81
+        },
+        {
+          "period": "2026-05",
+          "value": 4.25
+        },
+        {
+          "period": "2026-06",
+          "value": 3.53
+        },
+        {
+          "period": "2026-07",
+          "value": 3.36
+        },
+        {
+          "period": "2026-08",
+          "value": 3.4
+        },
+        {
+          "period": "2026-09",
+          "value": 3.74
+        },
+        {
+          "period": "2026-11",
+          "value": 3.68
+        }
+      ],
       "status": "ok",
-      "method": "공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능"
+      "method": "공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능",
+      "expectedValue": null,
+      "expectedReason": "검증된 무료 시장 예상치 미확보",
+      "delta": null,
+      "deltaUnit": "%p",
+      "revision": null,
+      "interpretation": "비교할 공식 수치가 부족합니다."
     },
     {
       "code": "LNS14000000",
@@ -7164,8 +7216,64 @@
       "previousValue": 4.1,
       "preliminary": false,
       "meaning": "일할 의사와 능력이 있는 경제활동인구 중 일자리를 찾고 있지만 일을 하지 못하는 비율입니다.",
+      "history": [
+        {
+          "period": "2025-12",
+          "value": 4.4
+        },
+        {
+          "period": "2026-01",
+          "value": 4.3
+        },
+        {
+          "period": "2026-02",
+          "value": 4.4
+        },
+        {
+          "period": "2026-03",
+          "value": 4.3
+        },
+        {
+          "period": "2026-04",
+          "value": 4.3
+        },
+        {
+          "period": "2026-05",
+          "value": 4.3
+        },
+        {
+          "period": "2026-06",
+          "value": 4.2
+        },
+        {
+          "period": "2026-07",
+          "value": 4.1
+        },
+        {
+          "period": "2026-08",
+          "value": 4.1
+        },
+        {
+          "period": "2026-09",
+          "value": 4.2
+        },
+        {
+          "period": "2026-10",
+          "value": 4.1
+        },
+        {
+          "period": "2026-11",
+          "value": 4.0
+        }
+      ],
       "status": "ok",
-      "method": "공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능"
+      "method": "공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능",
+      "expectedValue": null,
+      "expectedReason": "검증된 무료 시장 예상치 미확보",
+      "delta": -0.1,
+      "deltaUnit": "%p",
+      "revision": null,
+      "interpretation": "실업률이 낮아졌습니다. 경제활동 참가율 등도 함께 확인해야 합니다."
     },
     {
       "code": "CES0000000001",
@@ -7180,25 +7288,81 @@
       "previousValue": 144.0,
       "preliminary": true,
       "meaning": "농업 등을 제외한 사업체의 급여대장상 일자리 수가 전월보다 얼마나 달라졌는지 나타냅니다.",
+      "history": [
+        {
+          "period": "2025-12",
+          "value": -17.0
+        },
+        {
+          "period": "2026-01",
+          "value": 160.0
+        },
+        {
+          "period": "2026-02",
+          "value": -156.0
+        },
+        {
+          "period": "2026-03",
+          "value": 214.0
+        },
+        {
+          "period": "2026-04",
+          "value": 148.0
+        },
+        {
+          "period": "2026-05",
+          "value": 63.0
+        },
+        {
+          "period": "2026-06",
+          "value": 31.0
+        },
+        {
+          "period": "2026-07",
+          "value": -10.0
+        },
+        {
+          "period": "2026-08",
+          "value": 186.0
+        },
+        {
+          "period": "2026-09",
+          "value": 3.0
+        },
+        {
+          "period": "2026-10",
+          "value": 144.0
+        },
+        {
+          "period": "2026-11",
+          "value": -6.0
+        }
+      ],
       "status": "ok",
-      "method": "공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능"
+      "method": "공식 월간 시계열 계산 · 발표일 및 시장 예상치 아님 · 과거값 정정 가능",
+      "expectedValue": null,
+      "expectedReason": "검증된 무료 시장 예상치 미확보",
+      "delta": -150.0,
+      "deltaUnit": "천 명",
+      "revision": null,
+      "interpretation": "전월 대비 일자리 증감 폭이 약해졌습니다. 이번 달 일자리는 줄었습니다."
     }
   ],
   "macroHealth": {
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T14:47:48.780112+09:00"
+      "lastSuccess": "2026-12-12T14:55:51.920396+09:00"
     }
   }
 }
