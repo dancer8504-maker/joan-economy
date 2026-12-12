@@ -243,3 +243,13 @@ go('data={...data,dartScreen:dartFixture,dartCashflow:cashFixture}');
 assert.ok(go('dartCashflowView(dartFixture.rows[0])').includes('영업현금흐름 비양수'));
 assert.ok(go('dartCashflowView(dartFixture.rows[0])').includes('미확인'));
 assert.equal(go('dartCashflowRow({...dartFixture.rows[0],receipt:"20261212000001"})'),null);
+
+go('data={...data,dartRisk:riskFixture,dartCashflow:cashFixture}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'reviewRisk');
+go('data={...data,dartCashflow:{...cashFixture,rows:cashFixture.rows.map(r=>({...r,ocf:100,currentAssets:200}))}}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'priority');
+go('filterDart("quality","priority")');assert.equal(go('dartFiltered(dartFixture).length'),12);
+go('data={...data,dartRisk:null}');
+assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'unverified');
+assert.equal(go('dartFiltered(dartFixture).length'),0);
+go('filterDart("quality","all")');
