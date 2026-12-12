@@ -636,7 +636,9 @@ function shortMarket(m,n){
 function homeMarkets(){return '<section>'+sectionHead('세계 시장지표','전체',"chooseMarket('시장지표')")+'<div class="grid">'+['원/달러','미국 10년 국채금리','WTI','금'].map(n=>shortMarket(data?.markets?.find(x=>x.name===n),n)).join('')+'</div><p class="status">일별 관측값 · 실시간 시세 아님</p></section>'}
 function marketSection(){
  const label=m=>({ok:'정상',delayed:'지연',error:m?.value==null?'수집 실패':'이전 값',unconfigured:'출처 미설정'})[m?.status]??'수집 대기';
- return '<section><h2>세계 시장지표</h2><p class="status">일별 관측값 · 실시간 아님. 행을 펼쳐 기준일·출처·추세를 확인하세요. 유가 현물과 선물은 다를 수 있습니다.</p><div class="periods">'+[7,30,90].map(n=>'<button aria-pressed="'+(period===n)+'" onclick="setPeriod('+n+')">'+n+'일</button>').join('')+'</div>'+markets.map(n=>{
+ const unavailable=(data?.markets??[]).filter(m=>m.status==='unconfigured');
+ const direct=unavailable.length?'<details open><summary>자동 미연동 지수 '+unavailable.length+'개 · 공식 자료 바로가기</summary><p class="status">공개 재배포 권한 또는 승인된 출처 확보 전에는 수치를 저장하지 않습니다. 아래 원문에서 직접 조회할 수 있습니다.</p>'+unavailable.map(m=>'<p>'+safeLink(m.sourceUrl,m.name+' 조회')+'</p>').join('')+'</details>':'';
+ return '<section><h2>세계 시장지표</h2><p class="status">일별 관측값 · 실시간 아님. 행을 펼쳐 기준일·출처·추세를 확인하세요. 유가 현물과 선물은 다를 수 있습니다.</p>'+direct+'<div class="periods">'+[7,30,90].map(n=>'<button aria-pressed="'+(period===n)+'" onclick="setPeriod('+n+')">'+n+'일</button>').join('')+'</div>'+markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n),cls=m?.change?.startsWith('+')?'up':m?.change?.startsWith('-')?'down':'flat';
  return '<details class="market-row" data-panel-key="market-'+esc(n)+'"><summary><div><b>'+esc(n)+'</b><br><small>'+esc(m?.date??'기준일 미확인')+' · '+label(m)+'</small></div><div><strong>'+fmt(m?.value)+'</strong><small class="'+cls+'">'+esc(m?.change??'미확인')+' · '+esc(m?.unit??'')+'</small></div></summary><div class="metric-body"><p class="status">'+esc(m?.source??'출처 미확인')+' · '+esc(m?.kind??'관측 유형 미확인')+'</p>'+safeLink(m?.sourceUrl,'공식 출처 / 직접 조회')+(m?.sourceChanged?'<p class="status">수집처 변경 · 이전 출처와 비교하지 않음</p>':'')+trendView(m)+'</div></details>';
  }).join('')+'</section>';
