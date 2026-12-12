@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 23:57 KST",
+  "updatedAt": "2026-12-13 00:10 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
+      "fetchedAt": "2026-12-13T00:10:55.605903+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
+      "fetchedAt": "2026-12-13T00:10:55.605903+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
+      "fetchedAt": "2026-12-13T00:10:55.605903+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
+      "fetchedAt": "2026-12-13T00:10:55.605903+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
+      "fetchedAt": "2026-12-13T00:10:55.605903+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-12T23:57:02.501661+09:00",
+      "fetchedAt": "2026-12-13T00:10:55.605903+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -4156,6 +4156,39 @@
     ],
     "뉴시스 경제": [
       {
+        "title": "'나인투식스' 박민영의 이웃들…BTS 뷔·박서준·차은우·아이유·지드래곤",
+        "description": "뉴시스 경제 | 12-13 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906522",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"GTX 호재 믿고 집 사도 될까\"…부동산 전문가가 '신중론' 펼친 이유",
+        "description": "뉴시스 경제 | 12-13 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261211_0003904814",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "'불법업소 논란' 대성 310억 빌딩…장기 보유 끝 시세 보니 '대반전'",
+        "description": "뉴시스 경제 | 12-13 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261211_0003905276",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
         "title": "HUG가 전세보증금 맡아준다…'전월세 안심신탁' 뭐길래[짤막영상]",
         "description": "뉴시스 경제 | 12-12 22:00 KST | 원문 제목",
         "url": "https://www.newsis.com/view/NISX20261130_0003889445",
@@ -4537,8 +4570,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"강남보다 여기를 보세요\"…전문가가 말한 무주택자 내 집 마련 전략",
@@ -4548,8 +4581,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[속보]뉴욕증시, 기술주 저가매수세에 혼조 출발…나스닥 0.3%↑",
@@ -4834,42 +4867,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 15,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 22,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 36,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "count": 37,
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     }
   },
   "glossary": [
@@ -6365,6 +6398,47 @@
   "selectionMethod": "최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
   "briefingHistory": [
     {
+      "day": "2026-12-13",
+      "updatedAt": "2026-12-13 00:10 KST",
+      "news": [
+        {
+          "title": "\"기준금리 3.5% 넘으면 집값 압박↑\"…전문가가 꼽은 2027년 부동산 변수",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906245",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-12T14:01:00+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "무역전쟁이 기업의 미래를 빼앗는 방식 [경제학 산책]﻿",
+          "url": "https://www.hankyung.com/article/202612099722i",
+          "source": "한국경제",
+          "publishedAt": "2026-12-12T13:00:03+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "국제 유가 8월 이후 최저 수준 하락…브렌트유 85.89 달러",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906216",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-12T06:43:08+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "유가 하락 힘 받은 뉴욕 증시, 하락세 멈추고 반등",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906215",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-12T06:26:05+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "전쟁 리스크 완화에 반도체 '활짝'…전문가가 짚은 미국 증권시장 현황",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906369",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-12T17:48:00+09:00",
+          "status": "ok"
+        }
+      ]
+    },
+    {
       "day": "2026-12-12",
       "updatedAt": "2026-12-12 23:57 KST",
       "news": [
@@ -6461,6 +6535,90 @@
         }
       ],
       "attention": true,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "79ad659f853f907f6781",
+      "title": "\"GTX 호재 믿고 집 사도 될까\"…부동산 전문가가 '신중론' 펼친 이유",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T00:00:00+09:00",
+      "lastAt": "2026-12-13T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"GTX 호재 믿고 집 사도 될까\"…부동산 전문가가 '신중론' 펼친 이유",
+          "url": "https://www.newsis.com/view/NISX20261211_0003904814",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "d3f99a376f4a41d6418a",
+      "title": "'불법업소 논란' 대성 310억 빌딩…장기 보유 끝 시세 보니 '대반전'",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T00:00:00+09:00",
+      "lastAt": "2026-12-13T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "'불법업소 논란' 대성 310억 빌딩…장기 보유 끝 시세 보니 '대반전'",
+          "url": "https://www.newsis.com/view/NISX20261211_0003905276",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "5879fcd94dcbe8d49059",
+      "title": "'나인투식스' 박민영의 이웃들…BTS 뷔·박서준·차은우·아이유·지드래곤",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T00:00:00+09:00",
+      "lastAt": "2026-12-13T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "'나인투식스' 박민영의 이웃들…BTS 뷔·박서준·차은우·아이유·지드래곤",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906522",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
@@ -8002,90 +8160,6 @@
       ],
       "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "8e97caf69c1752a6fc98",
-      "title": "\"회사에 주식 팔았다가 날벼락\"…50대 공무원 당황한 이유 [고정삼의 절세GPT]",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-12T07:30:02+09:00",
-      "lastAt": "2026-12-12T07:30:02+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "\"회사에 주식 팔았다가 날벼락\"…50대 공무원 당황한 이유 [고정삼의 절세GPT]",
-          "url": "https://www.hankyung.com/article/2026121143806",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-12T07:30:02+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "0b7ae51119114fd2b399",
-      "title": "[부동산캘린더] 서초 롯데캐슬 아트팰리스 등 전국 8곳 1천821가구 청약",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-12T07:01:01+09:00",
-      "lastAt": "2026-12-12T07:01:01+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[부동산캘린더] 서초 롯데캐슬 아트팰리스 등 전국 8곳 1천821가구 청약",
-          "url": "https://www.yna.co.kr/view/AKR20261211158000003",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-12T07:01:01+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "88011a00afd1c2b396dc",
-      "title": "[신상잇슈] 오뚜기 '당을 줄인 쌀 컵케이크'·던킨 '모찌 크림 먼치킨'",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-12T07:00:08+09:00",
-      "lastAt": "2026-12-12T07:00:08+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[신상잇슈] 오뚜기 '당을 줄인 쌀 컵케이크'·던킨 '모찌 크림 먼치킨'",
-          "url": "https://www.yna.co.kr/view/AKR20261211077000030",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-12T07:00:08+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     }
   ],
   "topicWatch": [
@@ -8575,13 +8649,13 @@
     "BEA": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00",
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00",
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00",
       "error": null
     }
   },
@@ -8834,11 +8908,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-12T23:57:02.501661+09:00",
+    "lastSuccess": "2026-12-13T00:10:55.605903+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-12T23:57:02.501661+09:00",
+    "checkedAt": "2026-12-13T00:10:55.605903+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -8882,7 +8956,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 28,
+        "consecutiveFailures": 29,
         "recovered": false
       },
       "일정 · BEA": {
@@ -9213,17 +9287,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     }
   },
   "koreaIndicators": [
@@ -9285,7 +9359,7 @@
           "value": 1.01
         }
       ],
-      "accessedOn": "2026-12-12",
+      "accessedOn": "2026-12-13",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     },
@@ -9347,7 +9421,7 @@
           "value": 2.12
         }
       ],
-      "accessedOn": "2026-12-12",
+      "accessedOn": "2026-12-13",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     },
@@ -9409,7 +9483,7 @@
           "value": 45.76
         }
       ],
-      "accessedOn": "2026-12-12",
+      "accessedOn": "2026-12-13",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     }
@@ -9418,20 +9492,59 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-12T23:57:02.501661+09:00"
+      "lastSuccess": "2026-12-13T00:10:55.605903+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "5879fcd94dcbe8d4905909e1",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906522",
+      "title": "'나인투식스' 박민영의 이웃들…BTS 뷔·박서준·차은우·아이유·지드래곤",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "79ad659f853f907f6781101d",
+      "url": "https://www.newsis.com/view/NISX20261211_0003904814",
+      "title": "\"GTX 호재 믿고 집 사도 될까\"…부동산 전문가가 '신중론' 펼친 이유",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "d3f99a376f4a41d6418a68fa",
+      "url": "https://www.newsis.com/view/NISX20261211_0003905276",
+      "title": "'불법업소 논란' 대성 310억 빌딩…장기 보유 끝 시세 보니 '대반전'",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "c9340c3bb7142c23f73a78e2",
       "url": "https://www.newsis.com/view/NISX20261130_0003889445",
@@ -10452,8 +10565,8 @@
       "title": "240억 최고가 매입한 이병헌 옥수동 빌딩, 현재 가치는",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -10465,8 +10578,8 @@
       "title": "\"강남보다 여기를 보세요\"…전문가가 말한 무주택자 내 집 마련 전략",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12701,7 +12814,7 @@
     "scope": "전국",
     "url": "https://www.reb.or.kr/r-one/portal/main/indexPage.do",
     "terms": "https://www.reb.or.kr/r-one/portal/intro/userAgreementPage.do",
-    "attemptDay": "2026-12-12",
+    "attemptDay": "2026-12-13",
     "rows": [
       {
         "id": "apt_sale_index",
@@ -12715,7 +12828,7 @@
         "period": "2026-10",
         "value": 0.33,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "apt_real_index",
@@ -12729,7 +12842,7 @@
         "period": "2026-09",
         "value": 0.52,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "officetel_index",
@@ -12743,7 +12856,7 @@
         "period": "2026-10",
         "value": -0.14,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "apt_sales",
@@ -12757,7 +12870,7 @@
         "period": "2026-10",
         "value": 41965,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "apt_jeonse",
@@ -12771,7 +12884,7 @@
         "period": "2026-10",
         "value": 0.43,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "land_index",
@@ -12785,7 +12898,7 @@
         "period": "2026-10",
         "value": 0.22,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "shop_rent",
@@ -12799,7 +12912,7 @@
         "period": "2026-Q3",
         "value": 0.01,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       },
       {
         "id": "land_sales",
@@ -12813,7 +12926,7 @@
         "period": "2026-10",
         "value": 89385,
         "status": "ok",
-        "observedAt": "2026-12-12T22:59:48.008404+09:00"
+        "observedAt": "2026-12-13T00:10:55.605903+09:00"
       }
     ]
   },
