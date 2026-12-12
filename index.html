@@ -199,7 +199,7 @@ async function loadBreaking(){
  }catch(e){breakingError=true;
   if(!validBreaking(breaking)){breaking=null;try{const s=JSON.parse(localStorage.getItem('joan-breaking-last')||'null');if(validBreaking(s))breaking=s}catch(e){}}
  }
- render();
+ if(current==='홈'){const panel=document.getElementById('breaking-panel');if(panel)panel.innerHTML=attentionSection()}
 }
 function attentionSection(){
  const d=breaking;
@@ -249,7 +249,7 @@ function render(){
  let html='';
  if(current==='홈'){
  html=`<section><h2>오늘의 세계 경제</h2>
- <p>${esc(data?.summary??'브리핑 수신 대기')}</p></section>${attentionSection()}${quickBrief()}
+ <p>${esc(data?.summary??'브리핑 수신 대기')}</p></section><div id="breaking-panel">${attentionSection()}</div>${quickBrief()}
  <section><h2>세계 시장지표</h2><p class="status">실시간 시세 아님 · 휴장일과 누락일은 채우지 않습니다. 유가는 현물·뉴스는 다른 계약이나 시점일 수 있으며 직접 비교하지 않습니다. 기간은 각 지표의 마지막 관측일 기준입니다. 그래프는 지표별 상대 축이며 점은 실제 관측값입니다.</p><div class="periods">${[7,30,90].map(n=>`<button aria-pressed="${period===n}" onclick="setPeriod(${n})">${n}일</button>`).join("")}</div><div class="grid">`;
  html+=markets.map(n=>{
  const m=data?.markets?.find(x=>x.name===n);
