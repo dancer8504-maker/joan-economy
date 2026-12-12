@@ -16,7 +16,6 @@ GUIDE="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS002&apiId=2019017"
 LIMIT=180
 MAX_SECONDS=180
 MAX_COHORT=5000
-TOP=20
 MARKETS={"Y":"코스피","K":"코스닥"}
 REPORTS={3:("11013","A003","분기보고서",60),6:("11012","A002","반기보고서",60),9:("11014","A003","분기보고서",60),12:("11011","A001","사업보고서",100)}
 ACCOUNTS={("BS","부채총계"):"debt",("BS","자본총계"):"equity",("IS","매출액"):"sales",("IS","영업이익"):"op",("IS","당기순이익"):"net",("IS","당기순이익(손실)"):"net",("IS","영업이익(손실)"):"op"}
@@ -174,19 +173,20 @@ def screen(get,end,code,detail,report,today,*,batch_size=100,workers=1):
     else:
         with ThreadPoolExecutor(max_workers=workers) as pool:valid=[r for part in pool.map(batch,groups) for r in part]
     if len(filings)<100 or len(valid)<100 or len(valid)*2<len(filings):raise SourceError("insufficient coverage")
+    qualifying=[r for r in valid if candidate(r)]
+    coverage={}
     for market in MARKETS.values():
         n=sum(r["market"]==market for r in filings);v=sum(r["market"]==market for r in valid)
+        q=sum(r["market"]==market for r in qualifying)
         if n<1 or v*2<n:raise SourceError("insufficient market coverage")
-    # Rank by code, not expected performance; cap displayed examples by market to reduce bias.
-    qualifying=[r for r in valid if candidate(r)]
-    out=[]
-    for market in MARKETS.values():
-        out+=sorted([r for r in qualifying if r["market"]==market],key=lambda r:r["code"])[:TOP]
-    return len(filings),len(valid),len(qualifying),out
+        coverage[market]={"filings":n,"evaluated":v,"qualified":q}
+    # Keep all qualifying observations; UI sorting is not a return prediction.
+    out=sorted(qualifying,key=lambda r:(r["market"],r["code"]))
+    return len(filings),len(valid),len(qualifying),out,coverage
 def collect(previous,now,key,allowed,get=None,*,batch_size=100,workers=1):
     end,code,detail,report=target(now.date())
     day=now.date().isoformat()
-    base={"version":1,"period":end.isoformat(),"reportCode":code,"attemptDay":None,"status":"unconfigured","filings":None,"evaluated":None,"qualified":None,"rows":[],"sourceUrl":GUIDE}
+    base={"version":2,"period":end.isoformat(),"reportCode":code,"attemptDay":None,"status":"unconfigured","filings":None,"evaluated":None,"qualified":None,"marketCoverage":None,"rows":[],"sourceUrl":GUIDE}
     if not key or not allowed:return base
     old=previous.get("dartScreen",{})
     # One attempt every seven days, except when report period changes or unconfigured becomes enabled.
@@ -196,24 +196,31 @@ def collect(previous,now,key,allowed,get=None,*,batch_size=100,workers=1):
     except (TypeError,ValueError,KeyError,AttributeError):pass
     base.update(attemptDay=day,status="error")
     try:
-        total,n,q,rows=screen(get or client(key),end,code,detail,report,now.date(),batch_size=batch_size,workers=workers)
-        result={**base,"status":"ok","filings":total,"evaluated":n,"qualified":q,"rows":rows}
+        total,n,q,rows,coverage=screen(get or client(key),end,code,detail,report,now.date(),batch_size=batch_size,workers=workers)
+        result={**base,"status":"ok","filings":total,"evaluated":n,"qualified":q,"rows":rows,"marketCoverage":coverage}
         validate(result,now)
         return result
     except Exception:
         # No stale recommendations if data or coverage cannot be validated.
         return base
 def validate(d,now):
-    if not isinstance(d,dict) or d.get("version")!=1 or d.get("sourceUrl")!=GUIDE:raise ValueError("DART schema")
+    if not isinstance(d,dict) or d.get("version")!=2 or d.get("sourceUrl")!=GUIDE:raise ValueError("DART schema")
     end,code,_,_=target(now.date())
     if d["period"]!=end.isoformat() or d["reportCode"]!=code:raise ValueError("DART period")
     rows=d["rows"];status=d["status"]
-    if not isinstance(rows,list) or len(rows)>2*TOP:raise ValueError("DART rows")
+    if not isinstance(rows,list) or len(rows)>MAX_COHORT:raise ValueError("DART rows")
     if status in ("unconfigured","pending","error"):
-        if rows or any(d[k] is not None for k in ("filings","evaluated","qualified")):raise ValueError("unsupported values")
+        if rows or any(d[k] is not None for k in ("filings","evaluated","qualified","marketCoverage")):raise ValueError("unsupported values")
         if status in ("unconfigured","pending") and d["attemptDay"] is not None:raise ValueError("DART key")
     elif status=="ok":
-        if not all(type(d[k]) is int for k in ("filings","evaluated","qualified")) or not 0<=len(rows)<=d["qualified"]<=d["evaluated"]<=d["filings"]<=MAX_COHORT or d["evaluated"]<100 or d["evaluated"]*2<d["filings"]:raise ValueError("DART coverage")
+        if not all(type(d[k]) is int for k in ("filings","evaluated","qualified")) or not 0<=len(rows)==d["qualified"]<=d["evaluated"]<=d["filings"]<=MAX_COHORT or d["evaluated"]<100 or d["evaluated"]*2<d["filings"]:raise ValueError("DART coverage")
+        coverage=d["marketCoverage"]
+        if not isinstance(coverage,dict) or set(coverage)!=set(MARKETS.values()):raise ValueError("DART market coverage")
+        for market,stats in coverage.items():
+            if not isinstance(stats,dict) or set(stats)!={"filings","evaluated","qualified"} or not all(type(v) is int for v in stats.values()):raise ValueError("DART market stats")
+            if not 0<=stats["qualified"]<=stats["evaluated"]<=stats["filings"] or stats["filings"]<1 or stats["evaluated"]*2<stats["filings"]:raise ValueError("DART market ratio")
+            if stats["qualified"]!=sum(r.get("market")==market for r in rows):raise ValueError("DART market candidate count")
+        if any(sum(v[k] for v in coverage.values())!=d[k] for k in ("filings","evaluated","qualified")):raise ValueError("DART market totals")
         if len({r["code"] for r in rows})!=len(rows):raise ValueError("DART duplicates")
         for r in rows:
             if not re.fullmatch(r"\d{6}",r["code"]) or not re.fullmatch(r"\d{8}",r["corp"]) or not re.fullmatch(r"\d{14}",r["receipt"]) or r["market"] not in MARKETS.values() or r["basis"] not in ("CFS","OFS") or not isinstance(r["name"],str) or not 0<len(r["name"])<=100:raise ValueError("DART identity")
