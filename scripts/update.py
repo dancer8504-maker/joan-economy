@@ -1,5 +1,9 @@
 """JOAN ECONOMY v0.2. Standard library only; no paid APIs."""
 import csv
+if __package__:
+    from .briefing import select, glossary
+else:
+    from briefing import select, glossary
 import io
 from html.parser import HTMLParser
 import json
@@ -317,12 +321,15 @@ def combine(previous, market_results, news_results, now):
     for name in NAMES:
         state,value=market_results[name]
         prior=old.get(name)
-        if state=="ok" and prior and value["date"] < prior.get("date",""):
+        if state=="ok" and prior and prior.get("date") and value["date"] < prior["date"]:
             state,value="error","older observation"
         if state=="ok":
             m=dict(value)
         else:
             m=dict(prior or {"name":name,"value":None,"date":None,"change":"미확인"})
+            # Do not republish previously collected licensed values once authorization is absent.
+            if state=="unconfigured":
+                m={"name":name,"value":None,"date":None,"change":"미확인"}
             m["status"]=state
             m["error"]=value
             if not m.get("sourceUrl") and name in REFERENCE_LINKS:
@@ -374,15 +381,26 @@ def combine(previous, market_results, news_results, now):
         n=dict(n)
         n["related"]=[{"title":b["title"],"source":b["source"],"url":b["url"]} for b in all_news
                       if n["status"]==b["status"]=="ok" and related(n,b)][:3]
-        n["verification"]="유사 제목 복수 출처 · 사실 검증 전" if n["related"] else "단일 출처 · 사실 검증 전"
+        n["verification"]="유사 제목 복수 출처 · 동일 통신사 전재 가능 · 사실 검증 전" if n["related"] else "단일 출처 · 사실 검증 전"
         unique.append(n)
     # Fresh news always outranks cached news; Korean is preferred within freshness.
     unique.sort(key=lambda n:(n["status"]=="ok",n["language"]=="ko",parse_time(n["publishedAt"])),reverse=True)
     other=[n for n in unique if n["language"]!="ko"]
-    out.update({"version":"0.2","updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
+    top=select(unique)
+    out.update({"version":"0.3","updatedAt":now.strftime("%Y-%m-%d %H:%M KST"),
         "summary":f"시장지표 정상 {sum(m['status']=='ok' for m in markets)}/12 · 뉴스 출처 정상 {sum(h['status']=='ok' for h in health.values())}/{len(health)}. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
-        "markets":markets,"news":unique[:5],
+        "markets":markets,"news":top,"glossary":glossary(),"selectionMethod":"최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
         "internationalNews":other[:10],"newsBySource":cache,"newsHealth":health})
+    # Compact day-level records; preserve the existing archive separately.
+    day=now.date().isoformat()
+    history=[x for x in previous.get("briefingHistory",[]) if x.get("day")!=day]
+    if any(n.get("status")=="ok" for n in top):
+        history.append({"day":day,"updatedAt":out["updatedAt"],"news":[
+            {k:n[k] for k in ("title","url","source","publishedAt","status") if k in n}
+            for n in top if n.get("status")=="ok"]})
+    else:
+        history=[x for x in previous.get("briefingHistory",[])]
+    out["briefingHistory"]=sorted(history,key=lambda x:x["day"],reverse=True)[:14]
     for key in ("stocks","events","archive"):
         out.setdefault(key,[])
     return out

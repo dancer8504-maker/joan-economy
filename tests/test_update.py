@@ -81,4 +81,14 @@ class TestUpdate(unittest.TestCase):
         with self.assertRaises(u.NotConfigured):
             u.korea("코스피",NOW,lambda _:b"not called")
 
+    def test_recovery_from_empty_prior_date(self):
+        jobs={n:("unconfigured","test") for n in u.NAMES}
+        jobs["금"]=("ok",{"name":"금","value":100,"date":"2026-12-11","status":"ok"})
+        r=u.combine({"markets":[{"name":"금","value":None,"date":None}]},jobs,{},NOW)
+        self.assertEqual(r["markets"][-1]["value"],100)
+    def test_revoked_license_clears_display(self):
+        jobs={n:("unconfigured","test") for n in u.NAMES}
+        r=u.combine({"markets":[{"name":"코스피","value":3000,"date":"2026-12-11"}]},jobs,{},NOW)
+        self.assertIsNone(r["markets"][0]["value"])
+
 if __name__=="__main__": unittest.main()

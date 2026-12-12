@@ -28,12 +28,20 @@ nav button.active{color:#1763c6;background:#eff6ff}
 .status{font-size:12px;color:#64748b}
 .news{padding:14px 0;border-bottom:1px solid #eee}
 a{color:#1763c6}
+.version{font-size:12px;font-weight:normal;color:#b8c9dc}
+.news h3{font-size:17px;line-height:1.5;margin:8px 0}
+.news p{line-height:1.6;margin:8px 0}
+.tag{display:inline-block;background:#eff6ff;color:#174e88;border-radius:6px;padding:4px 8px;font-size:12px}
+details{margin:10px 0;line-height:1.65}
+details summary{cursor:pointer;font-weight:bold}
+.metric strong{overflow-wrap:anywhere}
+.metric a{display:block;margin-top:5px;font-size:12px}
 .refresh{border:0;background:#1763c6;color:white;border-radius:8px;padding:10px 16px}
 </style>
 </head>
 <body>
 <header>
-<h1>JOAN ECONOMY</h1>
+<h1>JOAN ECONOMY <small class="version">v0.3</small></h1>
 <p>세계 경제 · 국내주식 · 경제 인사이트</p>
 </header>
 <main>
@@ -59,6 +67,19 @@ const esc=v=>String(v??'미확인').replace(/[&<>"']/g,c=>({
 '&':'&amp;','<':'&lt;','>':'&gt;',
 '"':'&quot;',"'":'&#39;'
 }[c]));
+function newsCard(x,i){
+ const c=x.context;
+ const meta=(x.status==='previous'?' · 이전 기사':'');
+ return '<article class="news">'+(c?'<span class="tag">'+esc(c.topic)+'</span> ':'')+
+ '<h3>'+(i==null?'':(i+1)+'. ')+esc(x.title)+'</h3><p class="status">'+esc(x.description)+esc(meta)+'</p>'+
+ (c?'<p><b>왜 중요한가</b> '+esc(c.why)+'</p>'+
+ (c.term?'<details><summary>쉬운 용어: '+esc(c.term)+'</summary>'+esc(c.definition)+'</details>':'')+
+ (c.industry?'<details><summary>관련 산업 이해하기</summary>'+esc(c.industry)+' · '+esc(c.industryContext)+'</details>':'')+
+ '<p class="status">'+esc(c.method)+'</p>':'')+
+ safeLink(x.url,'원문 보기')+
+ (x.verification?'<p class="status">'+esc(x.verification)+'</p>':'')+
+ (Array.isArray(x.related)?x.related.map(y=>'<p class="status">'+esc(y.source)+' · '+safeLink(y.url,y.title)+'</p>').join(''):'')+'</article>';
+}
 function render(){
  document.getElementById('nav').innerHTML=tabs.map(t=>
  `<button class="${t===current?'active':''}"
@@ -74,9 +95,11 @@ function render(){
  <strong>${esc(m?.value??'—')} ${esc(m?.unit??'')}</strong>
  <small>${esc(m?.change??'미확인')} · ${esc(m?.date??'기준일 미확인')}</small><br><small>${esc(({ok:'수집 정상',delayed:'기준일 지연',error:m?.value==null?'수집 실패 · 값 없음':'갱신 실패 · 이전 값',unconfigured:'출처 설정 필요'})[m?.status]??'수집 대기')} · ${esc(m?.source??'출처 미확인')}</small>${safeLink(m?.sourceUrl,'출처')}</div>`;
  }).join('')+'</div></section>';
+ const list=data?.news??[];
+ if(list.length)html+='<section><h2>핵심 경제뉴스 '+list.length+'건</h2><p class="status">'+esc(data?.selectionMethod??'최근 기사')+'</p>'+list.map(newsCard).join('')+'</section>';
  }else{
  const config={
- '뉴스':['최근 경제뉴스 5건','news'],
+ '뉴스':['핵심 경제뉴스 · 최대 5건','news'],
  '국내주식':['국내 관련주 및 관심종목','stocks'],
  '일정':['주요 경제 일정','events'],
  '보관함':['과거 경제 브리핑','archive']
@@ -84,11 +107,26 @@ function render(){
  const [title,key]=config[current];
  const items=Array.isArray(data?.[key])?data[key]:[];
  html=`<section><h2>${title}</h2>`;
- html+=items.length?items.map(x=>
+ if(current==='뉴스'){
+ html+='<p class="status">'+esc(data?.selectionMethod??'최근 기사')+'</p>';
+ html+=items.length?items.map(newsCard).join(''):'<p>수집된 뉴스 없음</p>';
+ }else html+=items.length?items.map(x=>
  `<article class="news"><b>${esc(x.title)}</b>
  <p>${esc(x.description)}</p>${safeLink(x.url,'원문 보기')} ${x.status==='previous'?' · 이전 기사':''}${x.verification?'<p class="status">'+esc(x.verification)+'</p>':''}${(x.related??[]).map(y=>'<p class="status">'+esc(y.source)+' · '+safeLink(y.url,y.title)+'</p>').join('')}</article>`
  ).join(''):'<p>검증된 데이터 수신 대기</p>';
- html+='</section>'; if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
+ html+='</section>';
+ if(current==='국내주식'){
+ const sectors=(data?.news??[]).filter(x=>x.context?.industry);
+ html+='<section><h2>뉴스로 보는 국내 관련 산업</h2><p class="status">일반적인 영향 경로이며 종목 추천이나 주가 전망이 아닙니다.</p>'+
+ sectors.map(x=>'<article class="news"><b>'+esc(x.context.industry)+'</b><p>'+esc(x.context.industryContext)+'</p>'+safeLink(x.url,x.title)+'</article>').join('')+'</section>';
+ }
+ if(current==='보관함'){
+ html+='<section><h2>최근 브리핑 기록</h2>'+(data?.briefingHistory??[]).map(b=>'<details><summary>'+esc(b.day)+'</summary>'+b.news.map(n=>'<p>'+safeLink(n.url,n.title)+'</p>').join('')+'</details>').join('')+'</section>';
+ }
+ if(current==='뉴스'){
+ html+='<section><h2>경제용어 사전</h2>'+(data?.glossary??[]).map(g=>'<details><summary>'+esc(g.term)+'</summary>'+esc(g.definition)+'</details>').join('')+'</section>';
+ }
+ if(current==='뉴스'){const intl=data?.internationalNews??[]; html+='<section><h2>해외 원문 뉴스</h2>'+intl.map(x=>'<article class="news"><b>'+esc(x.title)+'</b><p>'+esc(x.description)+'</p>'+safeLink(x.url,'원문 보기')+(x.status==='previous'?' · 이전 기사':'')+'</article>').join('')+'</section><section><h2>출처 상태</h2>'+Object.entries(data?.newsHealth??{}).map(([s,h])=>'<p class="status">'+esc(s)+' · '+esc(h.status==='ok'?'연결 정상':'실패 · 이전 자료 유지')+'</p>').join('')+'</section>';}
  }
  document.getElementById('content').innerHTML=html;
 }
@@ -104,7 +142,8 @@ async function loadData(){
  if(data?.updatedAt>next.updatedAt)throw Error('이전 스냅샷');
  data=next;
  try{localStorage.setItem('joan-last',JSON.stringify(data))}catch(e){}
- status.textContent='최근 자료 갱신: '+data.updatedAt;
+ const stamp=Date.parse(data.updatedAt.replace(' KST','+09:00').replace(' ','T'));
+ status.textContent=(Number.isFinite(stamp)&&Date.now()-stamp>8*3600000?'자료 갱신 지연 · ':'최근 자료 갱신: ')+data.updatedAt;
  }catch(e){
  try{
  if(!data)data=JSON.parse(localStorage.getItem('joan-last')||'null');
