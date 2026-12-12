@@ -1,0 +1,2 @@
+# Android 알림 시험판 v1.2
+기존 웹앱의 별도 패키지 com.joan.economy.alerts. 기존 앱/로컬 관심목록을 삭제하지 않고 별도 설치 가능. INTERNET/ACCESS_NETWORK_STATE/RECEIVE_BOOT_COMPLETED/POST_NOTIFICATIONS 권한. 사용자가 명시적으로 알림을 켜야 JobScheduler 요청. 서버의 전용 후보 feed HTTPS 조회, 45분 초과 자료/2시간 초과 기사/활성화 이전 최초 발견 제외, 중복 ID 차단. 15분은 요청 간격이며 OS 절전 지연, 강제종료, 권한 거부, 서버 지연 가능. 실제 푸시 아님. 임시 서명키라 APK 자체 후속 업데이트 호환 보장 없음. Galaxy 실기기 및 장기 알림 미검증. 정식 배포용 고정 키 별도 필요.
