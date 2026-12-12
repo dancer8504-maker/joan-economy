@@ -772,6 +772,25 @@ function dartDisclosureView(r){
  const events=x.events.filter(e=>e.code===r.code);
  return '<details><summary>최근 14일 공시 제목 경보 '+events.length+'건</summary><p class="status">'+esc(x.from)+' ~ '+esc(x.through)+' · 주요사항보고 및 거래소 시장조치/안내 제목 검색. 본문·철회·해제·현재 거래상태는 별도 확인. 0건은 안전 판정 아님.</p>'+events.map(e=>'<p>'+esc(e.flags.join(' / '))+' · '+esc(e.filed)+' · '+safeLink('https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+e.receipt,e.title)+(e.note?' · 공시 비고 '+esc(e.note):'')+'</p>').join('')+'</details>';
 }
+function dartCashflowRow(r){
+ const d=data?.dartScreen,x=data?.dartCashflow;
+ if(!dartCurrent(d)||!validDartCashflow(x)||!['ok','partial','error'].includes(x.status)||x.period!==d.period||x.cohortDay!==d.attemptDay)return null;
+ return x.rows.find(v=>v.code===r.code&&v.receipt===r.receipt&&v.basis===r.basis)??null;
+}
+function validDartCashflow(x){
+ if(!x||x.version!==1||!['pending','unconfigured','ok','partial','error'].includes(x.status)||!Array.isArray(x.rows)||x.rows.length>5000)return false;
+ if(['pending','unconfigured'].includes(x.status))return x.rows.length===0&&x.attemptDay===null;
+ if(!Number.isFinite(exactDay(x.period))||!Number.isFinite(exactDay(x.cohortDay))||!Number.isFinite(exactDay(x.attemptDay))||x.attemptDay<x.cohortDay||new Set(x.rows.map(r=>r?.code)).size!==x.rows.length)return false;
+ if(!x.rows.every(r=>r&&typeof r.code==='string'&&/^\d{6}$/.test(r.code)&&typeof r.receipt==='string'&&/^\d{14}$/.test(r.receipt)&&['CFS','OFS'].includes(r.basis)&&['ok','missing','error'].includes(r.status)&&['ocf','ppe','intangibles','currentAssets','currentLiabilities'].every(k=>r[k]===null||Number.isSafeInteger(r[k]))&&(r.currentAssets===null||r.currentAssets>=0)&&(r.currentLiabilities===null||r.currentLiabilities>=0)&&((r.status==='ok')===(r.ocf!==null))&&(r.status!=='error'||['ocf','ppe','intangibles','currentAssets','currentLiabilities'].every(k=>r[k]===null))))return false;
+ const n=x.rows.filter(r=>r.status==='ok').length;return x.status===(n&&n===x.rows.length?'ok':n?'partial':'error');
+}
+function dartCashflowView(r){
+ const x=dartCashflowRow(r);if(!x)return '<p class="status">현금흐름·유동성: 수집 대기 또는 기준 불일치</p>';
+ const money=v=>v===null?'미확인':invNum(v/1e8)+'억원';
+ const ratio=x.currentAssets!==null&&x.currentLiabilities>0?100*x.currentAssets/x.currentLiabilities:null;
+ const fcf=x.ocf!==null&&x.ppe!==null&&x.intangibles!==null?x.ocf-Math.abs(x.ppe)-Math.abs(x.intangibles):null;
+ return '<details><summary>현금흐름·단기 유동성</summary><p>영업현금흐름 '+money(x.ocf)+' · 설비 취득 '+money(x.ppe)+' · 무형자산 취득 '+money(x.intangibles)+'</p><p>단순 잉여현금흐름 추정 '+money(fcf)+' (영업CF-두 취득액 절댓값, 기타 투자 제외)</p><p>유동자산 '+money(x.currentAssets)+' · 유동부채 '+money(x.currentLiabilities)+' · 유동비율 '+(ratio===null?'미확인':invNum(ratio)+'%')+'</p><p class="up">'+(x.ocf!==null&&x.ocf<=0?'영업현금흐름 비양수 · ': '')+(ratio!==null&&ratio<100?'유동자산이 유동부채 미달 · ':'')+'업종·주석·일회성 요인 검토 필요.</p><p class="status">동일 공시번호·연결/별도 요청 기준 · 표준계정만 · 누락값 0으로 처리하지 않음.</p></details>';
+}
 function dartResearchView(r){
  const x=dartResearch(r);
  return '<p><b>재무 관찰: '+(x.positive.length?esc(x.positive.join(' · ')):'기본 재무조건 충족')+'</b></p><p class="up">투자 위험: '+esc(x.grade)+' · '+(x.risks.length?esc(x.risks.join(' · ')):'추가 재무 경보 없음 (안전 판정 아님)')+'</p><p class="status">미검증: '+esc(x.missing.join(' · '))+'</p>';
@@ -791,7 +810,7 @@ function dartRowsView(d){
  if(!dartCurrent(d))return '';
  const list=dartFiltered(d);
  return '<p class="status">검색 결과 '+invNum(list.length)+'개 · '+esc(dartSorts[dartSort])+' (투자 순위 아님)</p>'+
- (list.length?list.slice(0,dartLimit).map(r=>'<article class="news"><span class="tag">'+esc(r.market)+' · '+esc(r.basis==='CFS'?'연결':'별도')+'</span><h3>'+esc(r.name)+' · '+esc(r.code)+'</h3><p>매출 성장 '+invNum(r.growth)+'% · 영업이익률 '+invNum(r.margin)+'% · 영업이익 성장 '+invNum(r.opGrowth)+'% · 부채비율 '+invNum(r.leverage)+'%</p>'+dartResearchView(r)+dartDisclosureView(r)+'<details data-panel-key="dart-'+r.code+'"><summary>재무 근거 · 반대 근거</summary><p>매출 '+invNum(r.sales/1e8)+'억원 (전년 '+invNum(r.priorSales/1e8)+') · 영업이익 '+invNum(r.op/1e8)+'억원 (전년 '+invNum(r.priorOp/1e8)+') · 순이익 '+invNum(r.net/1e8)+'억원</p><p>부채 '+invNum(r.debt/1e8)+'억원 · 자본 '+invNum(r.equity/1e8)+'억원</p><p>순이익률 '+invNum(dartRatios(r).netMargin)+'% · 순이익/기말자본 '+invNum(dartRatios(r).netEquity)+'% (기간 수치, 연환산 ROE 아님) · 영업이익률 전년 대비 '+invNum(dartRatios(r).opMarginChange)+'%p</p><p class="up">가격 적정성, 현금흐름, 거래상태, 업종 특성, 일회성 이익 및 최근 위험 공시 미검증. 수치가 양호해도 손실 가능.</p><p class="status">공시 접수 '+esc(r.filed)+' · '+safeLink('https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+r.receipt,'실제 정기공시 원문')+'</p></details></article>').join(''):'<p>해당 조건에 맞는 기업 없음</p>')+
+ (list.length?list.slice(0,dartLimit).map(r=>'<article class="news"><span class="tag">'+esc(r.market)+' · '+esc(r.basis==='CFS'?'연결':'별도')+'</span><h3>'+esc(r.name)+' · '+esc(r.code)+'</h3><p>매출 성장 '+invNum(r.growth)+'% · 영업이익률 '+invNum(r.margin)+'% · 영업이익 성장 '+invNum(r.opGrowth)+'% · 부채비율 '+invNum(r.leverage)+'%</p>'+dartResearchView(r)+dartDisclosureView(r)+dartCashflowView(r)+'<details data-panel-key="dart-'+r.code+'"><summary>재무 근거 · 반대 근거</summary><p>매출 '+invNum(r.sales/1e8)+'억원 (전년 '+invNum(r.priorSales/1e8)+') · 영업이익 '+invNum(r.op/1e8)+'억원 (전년 '+invNum(r.priorOp/1e8)+') · 순이익 '+invNum(r.net/1e8)+'억원</p><p>부채 '+invNum(r.debt/1e8)+'억원 · 자본 '+invNum(r.equity/1e8)+'억원</p><p>순이익률 '+invNum(dartRatios(r).netMargin)+'% · 순이익/기말자본 '+invNum(dartRatios(r).netEquity)+'% (기간 수치, 연환산 ROE 아님) · 영업이익률 전년 대비 '+invNum(dartRatios(r).opMarginChange)+'%p</p><p class="up">가격 적정성, 현금흐름, 거래상태, 업종 특성, 일회성 이익 및 최근 위험 공시 미검증. 수치가 양호해도 손실 가능.</p><p class="status">공시 접수 '+esc(r.filed)+' · '+safeLink('https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+r.receipt,'실제 정기공시 원문')+'</p></details></article>').join(''):'<p>해당 조건에 맞는 기업 없음</p>')+
  (list.length>dartLimit?'<button class="refresh" onclick="moreDart()">10개 더 보기</button>':'');
 }
 function refreshDart(){const el=document.getElementById('dart-results');if(el)replacePreserving(el,dartRowsView(data?.dartScreen))}
@@ -1020,6 +1039,7 @@ function validSnapshot(d){
  if(d.searchIndex!=null&&(!Array.isArray(d.searchIndex)||d.searchIndex.length>1200||d.searchIndex.some(x=>!x||typeof x.title!=='string'||typeof x.source!=='string'||typeof x.id!=='string'||!/^[a-f0-9]{24}$/.test(x.id)||!safeLink(x.url,'원문')||!Array.isArray(x.regions)||!x.regions.length||!x.regions.every(r=>searchRegions.includes(r))||!searchTopics.includes(x.topic)||!['ok','previous'].includes(x.status)||!Number.isFinite(Date.parse(x.publishedAt)))||new Set(d.searchIndex.map(x=>x.id)).size!==d.searchIndex.length))return false;
  if(d.dartScreen!=null&&!validDartSnapshot(d.dartScreen))return false;
  if(d.dartRisk!=null&&!validDartRisk(d.dartRisk))return false;
+ if(d.dartCashflow!=null&&!validDartCashflow(d.dartCashflow))return false;
  if(d.rone!=null&&(!object(d.rone)||d.rone.version!==1||d.rone.scope!=='전국'||!objects(d.rone.rows)||d.rone.rows.length!==8||new Set(d.rone.rows.map(r=>r.id)).size!==8||d.rone.rows.some(r=>!['apt_sale_index','apt_real_index','officetel_index','apt_sales','apt_jeonse','land_index','shop_rent','land_sales'].includes(r.id)||typeof r.name!=='string'||!['ok','previous','error'].includes(r.status)||!['%','호','필지'].includes(r.unit)||(r.status==='error'?r.value!==null||r.period!==null:!Number.isFinite(r.value)||typeof r.period!=='string'))))return false;
  if(d.propertyMarket!=null&&(!object(d.propertyMarket)||d.propertyMarket.version!==1||!objects(d.propertyMarket.rows)||d.propertyMarket.rows.length!==30||d.propertyMarket.rows.some(r=>!['apt','land','industrial'].includes(r.kind)||!['31110','31140','31170','31200','31710'].includes(r.regionCode)||typeof r.month!=='string'||!/^\d{6}$/.test(r.month)||!['ok','previous','unconfigured','error'].includes(r.status)||(r.reportedCount!=null&&(!Number.isInteger(r.reportedCount)||r.reportedCount<0))||(r.medianManwonM2!=null&&(!Number.isFinite(r.medianManwonM2)||r.medianManwonM2<=0)))))return false;
  if(d.glossary!=null&&(!Array.isArray(d.glossary)||d.glossary.length>200||d.glossary.some(x=>typeof x.term!=='string'||typeof x.definition!=='string'||(x.id!=null&&(!termId(x.id)||typeof x.example!=='string')))))return false;
