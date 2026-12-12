@@ -61,3 +61,43 @@ class Dart(unittest.TestCase):
             if p["corp_cls"]!="K" or not p["bgn_de"]<="20261114"<=p["end_de"]:return {"status":"013"}
             return {"status":"000","total_count":"2","total_page":"1","page_no":"1","list":[a,b]}
         self.assertEqual(cohort(get,END,"A003","분기보고서",NOW.date()),[F])
+
+    def test_exact_threshold_not_rounded(self):
+        r=extract(fixture(),F,END,"11014")
+        r.update(sales=104999,priorSales=100000,growth=5.00,op=12000,priorOp=8000)
+        self.assertFalse(candidate(r))
+    def test_fast_path_and_due(self):
+        from scripts.dart_screen import snapshot_for_update,scan_due
+        self.assertEqual(snapshot_for_update({},NOW,False)["status"],"unconfigured")
+        pending=snapshot_for_update({},NOW,True)
+        self.assertEqual(pending["status"],"pending")
+        validate(pending,NOW)
+        self.assertTrue(scan_due({"dartScreen":pending},NOW))
+        error=dict(pending,status="error",attemptDay=NOW.date().isoformat())
+        self.assertEqual(snapshot_for_update({"dartScreen":error},NOW,True),error)
+        self.assertFalse(scan_due({"dartScreen":error},NOW))
+        self.assertTrue(scan_due({"dartScreen":error},NOW+timedelta(days=1)))
+        self.assertEqual(snapshot_for_update({"dartScreen":error},NOW,False)["status"],"unconfigured")
+    def test_market_coverage_gate(self):
+        from scripts.dart_screen import screen
+        from unittest.mock import patch
+        firms=[dict(F,corp=f"{i:08d}",code=f"{i:06d}",market="코스피" if i<100 else "코스닥") for i in range(120)]
+        def get(endpoint,p):
+            return {"status":"000","list":[{"stock_code":f"{int(x):06d}"} for x in p["corp_code"].split(",")]}
+        def parse(rows,filing,*args):
+            return dict(filing,sales=120,priorSales=100,op=12,priorOp=8,net=8,debt=50,equity=100) if filing["market"]=="코스피" else None
+        with patch("scripts.dart_screen.cohort",return_value=firms),patch("scripts.dart_screen.extract",side_effect=parse):
+            with self.assertRaisesRegex(SourceError,"insufficient market coverage"):
+                screen(get,END,"11014","A003","분기보고서",NOW.date(),batch_size=50,workers=2)
+    def test_parallel_batches(self):
+        from scripts.dart_screen import screen
+        from unittest.mock import patch
+        firms=[dict(F,corp=f"{i:08d}",code=f"{i:06d}",market="코스피" if i<60 else "코스닥") for i in range(120)]
+        def get(endpoint,p):
+            self.assertLessEqual(len(p["corp_code"].split(",")),50)
+            return {"status":"000","list":[{"stock_code":f"{int(x):06d}"} for x in p["corp_code"].split(",")]}
+        def parse(rows,filing,*args):
+            return dict(filing,sales=120,priorSales=100,op=12,priorOp=8,net=8,debt=50,equity=100)
+        with patch("scripts.dart_screen.cohort",return_value=firms),patch("scripts.dart_screen.extract",side_effect=parse):
+            n,v,q,rows=screen(get,END,"11014","A003","분기보고서",NOW.date(),batch_size=50,workers=2)
+            self.assertEqual((n,v,q,len(rows)),(120,120,120,40))

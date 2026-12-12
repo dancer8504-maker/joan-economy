@@ -85,8 +85,7 @@ jobs:
           JOAN_LICENSED_FRED: ${{ vars.JOAN_LICENSED_FRED }}
           JOAN_SHANGHAI_CSV: ${{ secrets.JOAN_SHANGHAI_CSV }}
           JOAN_MOLIT_KEY: ${{ secrets.JOAN_MOLIT_KEY }}
-          JOAN_DART_KEY: ${{ secrets.JOAN_DART_KEY }}
-          JOAN_DART_PUBLICATION: ${{ vars.JOAN_DART_PUBLICATION }}
+          JOAN_DART_ENABLED: ${{ secrets.JOAN_DART_KEY != '' && vars.JOAN_DART_PUBLICATION == 'confirmed' }}
         run: python3 scripts/update.py
 
       - name: Collect breaking feed

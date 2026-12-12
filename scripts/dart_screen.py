@@ -8,6 +8,8 @@ from urllib.request import Request,build_opener,HTTPRedirectHandler
 from urllib.parse import urlencode
 from collections import defaultdict
 import json,re,math,time
+from threading import Lock
+from concurrent.futures import ThreadPoolExecutor
 
 BASE="https://opendart.fss.or.kr/api/"
 GUIDE="https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS002&apiId=2019017"
@@ -33,15 +35,17 @@ def ymd(d):return d.strftime("%Y%m%d")
 def parse_day(s):
     if not isinstance(s,str) or not re.fullmatch(r"\d{8}",s):raise ValueError("date")
     return date(int(s[:4]),int(s[4:6]),int(s[6:]))
-def client(key):
-    calls=0;start=time.monotonic()
+def client(key, *, max_seconds=None, timeout=8):
+    calls=0;start=time.monotonic();lock=Lock()
+    budget=MAX_SECONDS if max_seconds is None else max_seconds
     def get(endpoint,params):
         nonlocal calls
-        if endpoint not in ("list.json","fnlttMultiAcnt.json") or calls>=LIMIT or time.monotonic()-start>MAX_SECONDS:raise SourceError("request budget")
-        calls+=1
+        with lock:
+            if endpoint not in ("list.json","fnlttMultiAcnt.json") or calls>=LIMIT or time.monotonic()-start>budget:raise SourceError("request budget")
+            calls+=1
         url=BASE+endpoint+"?"+urlencode({"crtfc_key":key,**params})
         try:
-            with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"JOAN-Economy/1.8.2.6","Accept":"application/json"}),timeout=8) as r:
+            with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"JOAN-Economy/1.8.2.6","Accept":"application/json"}),timeout=timeout) as r:
                 raw=r.read(5_000_001)
             if len(raw)>5_000_000:raise ValueError()
             d=json.loads(raw)
@@ -149,12 +153,14 @@ def extract(rows,filing,end,report_code):
             "growth":rounded(growth),"margin":rounded(margin),"leverage":rounded(leverage),"opGrowth":rounded(opgrowth)}
 def candidate(r):
     # Deterministic quality filter. No price, industry or trading-risk verification.
-    return r["growth"]>=5 and r["margin"]>=5 and r["opGrowth"] is not None and r["opGrowth"]>=10 and r["leverage"]<=100 and r["op"]>0 and r["net"]>0
-def screen(get,end,code,detail,report,today):
+    return (r["priorSales"]>0 and r["sales"]>0 and r["equity"]>0 and r["priorOp"]>0
+            and r["sales"]*100>=r["priorSales"]*105 and r["op"]*100>=r["sales"]*5
+            and r["op"]*100>=r["priorOp"]*110 and 0<=r["debt"]<=r["equity"] and r["op"]>0 and r["net"]>0)
+def screen(get,end,code,detail,report,today,*,batch_size=100,workers=1):
+    if not 1<=batch_size<=100 or workers not in (1,2):raise ValueError("batch configuration")
     filings=cohort(get,end,detail,report,today)
-    valid=[]
-    for i in range(0,len(filings),100):
-        group=filings[i:i+100];by_stock={r["code"]:r for r in group}
+    def batch(group):
+        valid=[];by_stock={r["code"]:r for r in group}
         rows=items(get("fnlttMultiAcnt.json",{"corp_code":",".join(r["corp"] for r in group),"bsns_year":str(end.year),"reprt_code":code}))
         if any(r.get("stock_code") not in by_stock for r in rows):raise SourceError("unexpected stock")
         grouped=defaultdict(list)
@@ -162,14 +168,22 @@ def screen(get,end,code,detail,report,today):
         for filing in group:
             r=extract(grouped[filing["code"]],filing,end,code)
             if r:valid.append(r)
+        return valid
+    groups=[filings[i:i+batch_size] for i in range(0,len(filings),batch_size)]
+    if workers==1:valid=[r for group in groups for r in batch(group)]
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:valid=[r for part in pool.map(batch,groups) for r in part]
     if len(filings)<100 or len(valid)<100 or len(valid)*2<len(filings):raise SourceError("insufficient coverage")
+    for market in MARKETS.values():
+        n=sum(r["market"]==market for r in filings);v=sum(r["market"]==market for r in valid)
+        if n<1 or v*2<n:raise SourceError("insufficient market coverage")
     # Rank by code, not expected performance; cap displayed examples by market to reduce bias.
     qualifying=[r for r in valid if candidate(r)]
     out=[]
     for market in MARKETS.values():
         out+=sorted([r for r in qualifying if r["market"]==market],key=lambda r:r["code"])[:TOP]
     return len(filings),len(valid),len(qualifying),out
-def collect(previous,now,key,allowed,get=None):
+def collect(previous,now,key,allowed,get=None,*,batch_size=100,workers=1):
     end,code,detail,report=target(now.date())
     day=now.date().isoformat()
     base={"version":1,"period":end.isoformat(),"reportCode":code,"attemptDay":None,"status":"unconfigured","filings":None,"evaluated":None,"qualified":None,"rows":[],"sourceUrl":GUIDE}
@@ -182,7 +196,7 @@ def collect(previous,now,key,allowed,get=None):
     except (TypeError,ValueError,KeyError,AttributeError):pass
     base.update(attemptDay=day,status="error")
     try:
-        total,n,q,rows=screen(get or client(key),end,code,detail,report,now.date())
+        total,n,q,rows=screen(get or client(key),end,code,detail,report,now.date(),batch_size=batch_size,workers=workers)
         result={**base,"status":"ok","filings":total,"evaluated":n,"qualified":q,"rows":rows}
         validate(result,now)
         return result
@@ -195,9 +209,9 @@ def validate(d,now):
     if d["period"]!=end.isoformat() or d["reportCode"]!=code:raise ValueError("DART period")
     rows=d["rows"];status=d["status"]
     if not isinstance(rows,list) or len(rows)>2*TOP:raise ValueError("DART rows")
-    if status in ("unconfigured","error"):
+    if status in ("unconfigured","pending","error"):
         if rows or any(d[k] is not None for k in ("filings","evaluated","qualified")):raise ValueError("unsupported values")
-        if status=="unconfigured" and d["attemptDay"] is not None:raise ValueError("DART key")
+        if status in ("unconfigured","pending") and d["attemptDay"] is not None:raise ValueError("DART key")
     elif status=="ok":
         if not all(type(d[k]) is int for k in ("filings","evaluated","qualified")) or not 0<=len(rows)<=d["qualified"]<=d["evaluated"]<=d["filings"]<=MAX_COHORT or d["evaluated"]<100 or d["evaluated"]*2<d["filings"]:raise ValueError("DART coverage")
         if len({r["code"] for r in rows})!=len(rows):raise ValueError("DART duplicates")
@@ -209,4 +223,21 @@ def validate(d,now):
             expected={"growth":100*(Decimal(r["sales"])/r["priorSales"]-1),"margin":100*Decimal(r["op"])/r["sales"],"opGrowth":100*(Decimal(r["op"])/r["priorOp"]-1),"leverage":100*Decimal(r["debt"])/r["equity"]}
             if any(type(r[k]) not in (int,float) or not math.isfinite(r[k]) or r[k]!=float(round(v,2)) for k,v in expected.items()) or not candidate(r):raise ValueError("DART ratios")
     else:raise ValueError("DART status")
-    if status!="unconfigured" and not end<date.fromisoformat(d["attemptDay"])<=now.date():raise ValueError("DART attempt")
+    if status not in ("unconfigured","pending") and not end<date.fromisoformat(d["attemptDay"])<=now.date():raise ValueError("DART attempt")
+
+def snapshot_for_update(previous,now,enabled):
+    """Fast path: never fetch DART in the news/market collector."""
+    blank=collect({},now,"",False)
+    if not enabled:return blank
+    old=previous.get("dartScreen")
+    try:
+        validate(old,now)
+        if old["status"] in ("ok","error"):return old
+    except (TypeError,ValueError,KeyError,AttributeError):pass
+    return dict(blank,status="pending")
+
+def scan_due(previous,now):
+    old=snapshot_for_update(previous,now,True)
+    if old["status"] not in ("ok","error"):return True
+    age=(now.date()-date.fromisoformat(old["attemptDay"])).days
+    return age>=(7 if old["status"]=="ok" else 1)

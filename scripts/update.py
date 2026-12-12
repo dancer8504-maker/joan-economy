@@ -8,7 +8,7 @@ if __package__:
     from .quality import validate, diagnostics
     from .property_market import collect as collect_property
     from .rone import collect as collect_rone
-    from .dart_screen import collect as collect_dart
+    from .dart_screen import snapshot_for_update as cached_dart
     from .insight import analyze as analyze_insights
     from .search_index import build as build_search
     from .learning import enrich as enrich_learning
@@ -24,7 +24,7 @@ else:
     from quality import validate, diagnostics
     from property_market import collect as collect_property
     from rone import collect as collect_rone
-    from dart_screen import collect as collect_dart
+    from dart_screen import snapshot_for_update as cached_dart
     from insight import analyze as analyze_insights
     from search_index import build as build_search
     from learning import enrich as enrich_learning
@@ -503,7 +503,7 @@ def main(path=Path("data/latest.json")):
     result['searchIndex']=build_search(result['newsBySource'],now)
     result['propertyMarket']=collect_property(previous,now,os.environ.get('JOAN_MOLIT_KEY','').strip())
     result['rone']=collect_rone(previous,now)
-    result['dartScreen']=collect_dart(previous,now,os.environ.get('JOAN_DART_KEY','').strip(),os.environ.get('JOAN_DART_PUBLICATION')=='confirmed')
+    result['dartScreen']=cached_dart(previous,now,os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
     result['systemHealth']=diagnostics(result,previous,now)
     validate(result,now)
     path.parent.mkdir(parents=True,exist_ok=True)
