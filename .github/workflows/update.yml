@@ -2,6 +2,8 @@
 name: JOAN Economy Update
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '30 22 * * *'
@@ -17,7 +19,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 scripts/make_icons.py /tmp/joan-icons
+      - run: node --check sw.js
+      - run: python3 -c "from pathlib import Path; Path('/tmp/joan-app.js').write_text(Path('index.html').read_text().split('<script>')[1].split('</script>')[0])" && node --check /tmp/joan-app.js
+  live-smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Collect real data without deploying
+        env:
+          JOAN_OUTPUT_PATH: /tmp/joan-smoke.json
+        run: python3 scripts/update.py
+      - name: Report per-source actual results
+        run: python3 scripts/live_smoke.py /tmp/joan-smoke.json
   update:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -28,7 +56,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Collect economy news
+      - name: Collect economy news and markets
+        env:
+          JOAN_KRX_PERMISSION: ${{ vars.JOAN_KRX_PERMISSION }}
+          JOAN_LICENSED_FRED: ${{ vars.JOAN_LICENSED_FRED }}
+          JOAN_SHANGHAI_CSV: ${{ secrets.JOAN_SHANGHAI_CSV }}
         run: python3 scripts/update.py
 
       - name: Save latest data
@@ -44,7 +76,8 @@ jobs:
       - name: Prepare website
         run: |
           mkdir -p public/data
-          cp index.html public/
+          cp index.html manifest.webmanifest sw.js public/
+          python3 scripts/make_icons.py public
           cp data/latest.json public/data/
 
       - uses: actions/configure-pages@v5
