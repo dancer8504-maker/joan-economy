@@ -793,9 +793,9 @@ function dartCashflowView(r){
  return '<details><summary>현금흐름·단기 유동성</summary><p>영업현금흐름 '+money(x.ocf)+' · 설비 취득 '+money(x.ppe)+' · 무형자산 취득 '+money(x.intangibles)+'</p><p>단순 잉여현금흐름 추정 '+money(fcf)+' (영업CF-두 취득액 절댓값, 기타 투자 제외)</p><p>유동자산 '+money(x.currentAssets)+' · 유동부채 '+money(x.currentLiabilities)+' · 유동비율 '+(ratio===null?'미확인':invNum(ratio)+'%')+'</p><p class="up">'+(x.ocf!==null&&x.ocf<=0?'영업현금흐름 비양수 · ': '')+(ratio!==null&&ratio<100?'유동자산이 유동부채 미달 · ':'')+'업종·주석·일회성 요인 검토 필요.</p><p class="status">동일 공시번호·연결/별도 요청 기준 · 표준계정만 · 누락값 0으로 처리하지 않음.</p></details>';
 }
 function dartResearchPriority(r){
- const cash=dartCashflowRow(r),risk=data?.dartRisk;
- if(!cash||cash.ocf===null||cash.currentAssets===null||cash.currentLiabilities===null||cash.currentLiabilities<=0||!dartRiskCurrent(risk,data?.dartScreen))return 'unverified';
- if(risk.events.some(e=>e.code===r.code)||cash.ocf<=0||cash.currentAssets<cash.currentLiabilities)return 'reviewRisk';
+ const cash=dartCashflowRow(r),risk=data?.dartRisk,hasRiskData=dartRiskCurrent(risk,data?.dartScreen);
+ if((hasRiskData&&risk.events.some(e=>e.code===r.code))||(cash?.ocf!=null&&cash.ocf<=0)||(cash?.currentAssets!=null&&cash?.currentLiabilities!=null&&cash.currentAssets<cash.currentLiabilities))return 'reviewRisk';
+ if(!cash||cash.ocf===null||cash.currentAssets===null||cash.currentLiabilities===null||cash.currentLiabilities<=0||!hasRiskData)return 'unverified';
  return r.leverage<=50&&dartRatios(r).opMarginChange>0?'priority':'standard';
 }
 function dartPriorityView(r){
