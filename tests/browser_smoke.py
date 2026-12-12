@@ -34,6 +34,12 @@ try {
  content.querySelector('.market-row').open=true;
  setPeriod(90);
  check(content.querySelector('.market-row').open,'market detail preserved');
+ chooseMarket('경제통계');
+ check(!content.querySelector('.market-row')&&content.textContent.includes('한국 경제 구조'),'statistics separate');
+ chooseMarket('국내 기업');
+ check(content.textContent.includes('기업 공부 · 관심종목'),'companies separate');
+ chooseMarket('시장지표');
+ check(content.querySelectorAll('.market-row').length===12,'market return');
  check([...content.querySelectorAll('[aria-pressed=true]')].some(b=>b.textContent.trim()==='90일'),'period');
  chooseNews('속보');
  check(content.textContent.includes('중대 경제뉴스 확인 후보'),'breaking section');
@@ -90,13 +96,23 @@ try {
  setAppearance('light','normal');
  document.getElementById('settings-toggle').click();
  for(const theme of ['light','dark']){
-  setAppearance(theme,'normal');
-  for(const route of ['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함']){changeTab(route);check(document.documentElement.scrollWidth<=window.innerWidth+1,'overflow '+theme+' '+route)}
+  for(const font of ['normal','xl']){
+   setAppearance(theme,font);
+   for(const route of ['홈','뉴스','시장','공부','더보기','국내주식','일정','보관함']){changeTab(route);check(document.documentElement.scrollWidth<=window.innerWidth+1,'overflow '+theme+' '+font+' '+route)}
+   chooseMarket('경제통계');check(document.documentElement.scrollWidth<=window.innerWidth+1,'statistics overflow '+theme+' '+font);
+   chooseMarket('시장지표');
+  }
  }
  changeTab('홈');
  setAppearance('light','normal');
+ document.documentElement.setAttribute('data-browser-width',String(window.innerWidth));
  document.documentElement.setAttribute('data-browser-smoke','PASS');
 } catch(e) {document.documentElement.setAttribute('data-browser-smoke','FAIL '+e.message)}
+if(window.parent!==window){
+ const root=window.parent.document.documentElement;
+ root.setAttribute('data-browser-width',String(window.innerWidth));
+ root.setAttribute('data-browser-smoke',document.documentElement.getAttribute('data-browser-smoke'));
+}
 </script>"""
 with tempfile.TemporaryDirectory() as temp:
     d=Path(temp)
@@ -112,13 +128,24 @@ with tempfile.TemporaryDirectory() as temp:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
         url=f"http://127.0.0.1:{server.server_port}/"
-        result=subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage",
-            "--disable-background-networking","--window-size=412,915","--virtual-time-budget=6000",
-            "--user-data-dir="+str(d/"profile"),"--dump-dom",url],capture_output=True,text=True,timeout=60)
-        if result.returncode or 'data-browser-smoke="PASS"' not in result.stdout:
-            print(result.stdout[:2000])
-            print(result.stderr[-2000:])
-            raise RuntimeError("Browser smoke failed")
-        print("REAL_BROWSER PASS: compact home, five primary tabs, 12 market rows, preserved expansion, learning, backup, light/dark layout")
+        import re
+        for width,height in ((360,800),(412,915),(1280,900)):
+            # Chromium enforces a 500px minimum top-level width in headless mode.
+            # An exact-width same-origin frame gives the application a true narrow CSS viewport.
+            if width<500:
+                frame=d/f"frame-{width}.html"
+                frame.write_text(f'<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><iframe title="Mobile layout test" src="./index.html" style="display:block;border:0;width:{width}px;height:{height}px"></iframe></body></html>',encoding="utf-8")
+                target=url+frame.name
+            else:
+                target=url
+            result=subprocess.run([chrome,"--headless","--no-sandbox","--disable-dev-shm-usage",
+                "--disable-background-networking",f"--window-size={max(500,width)},{height}","--virtual-time-budget=6000",
+                "--user-data-dir="+str(d/f"profile-{width}"),"--dump-dom",target],capture_output=True,text=True,timeout=60)
+            actual=re.search(r'data-browser-width="(\d+)"',result.stdout)
+            if result.returncode or 'data-browser-smoke="PASS"' not in result.stdout or not actual or int(actual.group(1))!=width:
+                print(result.stdout[:2500])
+                print(result.stderr[-2000:])
+                raise RuntimeError(f"Browser smoke failed at exact viewport {width}")
+            print(f"REAL_BROWSER PASS: exact CSS viewport {width}; compact home, five destinations, separate market views, backup, light/dark and normal/XL font layout")
     finally:
         server.shutdown()
