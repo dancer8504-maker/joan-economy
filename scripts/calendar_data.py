@@ -1,0 +1,196 @@
+"""Official release schedules, not confirmed release values. No API key."""
+import re
+from datetime import datetime,timedelta,timezone
+from zoneinfo import ZoneInfo
+from hashlib import sha256
+from html.parser import HTMLParser
+
+KST=timezone(timedelta(hours=9))
+ET=ZoneInfo("America/New_York")
+BLS="https://www.bls.gov/schedule/news_release/bls.ics"
+BOK="https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775"
+BEA="https://www.bea.gov/news/schedule"
+FED="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+SOURCES={"BLS":BLS,"BEA":BEA,"BOK":BOK}
+LINKS=[{"name":"미국 노동통계국 BLS","url":"https://www.bls.gov/schedule/"},
+       {"name":"미국 경제분석국 BEA","url":BEA},
+       {"name":"한국은행 통계 공표일정","url":BOK},
+       {"name":"미국 연준 FOMC 회의 일정 (직접 확인)","url":FED}]
+RULES=[
+ (r"consumer price index|소비자물가지수","소비자물가 (CPI)","높음"),
+ (r"employment situation","미국 고용보고서","높음"),
+ (r"producer price index|생산자물가지수","생산자물가 (PPI)","높음"),
+ (r"^GDP\b|국내총생산|국민소득","국내총생산 (GDP)","높음"),
+ (r"personal income and outlays","개인소득·소비 (PCE 포함)","높음"),
+ (r"international trade|국제수지|수출입물가지수","무역·대외거래","중간"),
+ (r"job openings|JOLTS","구인·이직 통계","중간"),
+ (r"소비자동향|기업경기조사","경기 심리","중간"),
+ (r"통화 및 유동성|가중평균금리","통화·금리 통계","중간"),
+]
+def label(title):
+    for pattern,name,level in RULES:
+        if re.search(pattern,title,re.I):
+            return name,level
+    return "기타 통계","일반"
+
+def item(source,title,dt,url,key=None):
+    if not dt.tzinfo or not title.strip():
+        raise ValueError("missing time or title")
+    name,level=label(title)
+    identity=source+"|"+(key or " ".join(title.split()).casefold())
+    return {"id":sha256(identity.encode()).hexdigest()[:24],"source":source,
+            "title":title,"label":name,"importance":level,"scheduledAt":dt.astimezone(KST).isoformat(),
+            "sourceUrl":url,"actual":None,"previousValue":None,
+            "method":"공식 공표 예정 시각 · 실제 발표 수치 미연결"}
+
+def parse_bls(raw):
+    text=raw.decode("utf-8-sig")
+    lines=re.sub(r"\r?\n[ \t]","",text).splitlines()
+    if "BEGIN:VCALENDAR" not in lines or "END:VCALENDAR" not in lines:
+        raise ValueError("invalid ICS")
+    rows=[]; block=None
+    for line in lines:
+        if line=="BEGIN:VEVENT":
+            block={}
+        elif line=="END:VEVENT" and block is not None:
+            try:
+                if block.get("STATUS",("", ""))[1]=="CANCELLED" or "RRULE" in block or "RECURRENCE-ID" in block:
+                    continue
+                params,value=block["DTSTART"]
+                if not re.fullmatch(r"\d{8}T\d{6}Z?",value):
+                    continue
+                if value.endswith("Z"):
+                    dt=datetime.strptime(value,"%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+                else:
+                    if "TZID=" in params and not re.search(r"TZID=(?:America/New_York|US/Eastern)(?:;|$)",params):
+                        continue
+                    # BLS documents all calendar times as US Eastern.
+                    dt=datetime.strptime(value,"%Y%m%dT%H%M%S").replace(tzinfo=ET)
+                title=block["SUMMARY"][1].replace(r"\,",",").replace(r"\;",";").replace(r"\n"," ")
+                uid=block["UID"][1]
+                rows.append(item("BLS",title,dt,BLS,uid))
+            except (KeyError,ValueError):
+                pass
+            finally:
+                block=None
+        elif block is not None and ":" in line:
+            prop,val=line.split(":",1)
+            key=prop.split(";",1)[0]
+            block[key]=(prop,val)
+    if not rows:
+        raise ValueError("no valid BLS events")
+    return rows
+
+class Rows(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows=[]; self.row=None; self.cell=None
+    def handle_starttag(self,tag,attrs):
+        if tag=="tr": self.row=[]
+        elif tag in ("td","th") and self.row is not None: self.cell=[]
+        elif tag=="br" and self.cell is not None: self.cell.append(" ")
+    def handle_data(self,data):
+        if self.cell is not None: self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join(" ".join(self.cell).split())); self.cell=None
+        elif tag=="tr" and self.row is not None:
+            self.rows.append(self.row); self.row=None; self.cell=None
+
+def table(raw):
+    p=Rows();p.feed(raw.decode("utf-8-sig"));return p.rows
+
+def parse_bok(raw,year,url):
+    rows=[]
+    for cells in table(raw):
+        if len(cells)<3 or not re.fullmatch(r"\d{4}-\d{2}-\d{2}",cells[0]) or not re.fullmatch(r"\d{1,2}:\d{2}",cells[1]):
+            continue
+        try:
+            dt=datetime.strptime(cells[0]+" "+cells[1],"%Y-%m-%d %H:%M").replace(tzinfo=KST)
+            if dt.year==year and re.search(r"[가-힣]",cells[2]):
+                rows.append(item("BOK",cells[2],dt,url))
+        except ValueError:
+            continue
+    if not rows: raise ValueError("no valid BOK table rows")
+    return rows
+
+def parse_bea(raw,year,url):
+    rows=[]
+    for cells in table(raw):
+        if len(cells)<3:
+            continue
+        match=re.fullmatch(r"([A-Za-z]+)\s+(\d{1,2})\s*(\d{1,2}:\d{2})\s*(AM|PM)",cells[0],re.I)
+        if not match: continue
+        try:
+            dt=datetime.strptime(f"{year} {' '.join(match.groups())}","%Y %B %d %I:%M %p").replace(tzinfo=ET)
+            rows.append(item("BEA",cells[2],dt,url))
+        except ValueError:
+            continue
+    if not rows: raise ValueError("no valid BEA table rows")
+    return rows
+
+def fetch_calendar(source,now,get):
+    if source=="BLS":
+        return parse_bls(get(BLS))
+    # Use explicit year endpoints; never infer year from the release reference period.
+    year=now.year
+    if source=="BOK":
+        url=BOK+"&year="+str(year)
+        return parse_bok(get(url),year,url)
+    if source=="BEA":
+        url=BEA+"/full/"+str(year)
+        return parse_bea(get(url),year,url)
+    raise ValueError("unknown source")
+
+def combine_calendars(previous,results,now):
+    old=previous.get("calendarBySource",{})
+    oldhealth=previous.get("calendarHealth",{})
+    cache={};health={};changes=[]
+    start=now-timedelta(days=7);end=now+timedelta(days=30)
+    def dt(x): return datetime.fromisoformat(x["scheduledAt"])
+    for source in SOURCES:
+        state,value=results.get(source,("error","not collected"))
+        before={x["id"]:x for x in old.get(source,[])}
+        if state=="ok":
+            current={x["id"]:x for x in value}
+            # Source may legitimately list no upcoming event. Preserve only still relevant prior records.
+            for id,x in current.items():
+                if id in before and x["scheduledAt"]!=before[id]["scheduledAt"]:
+                    changes.append({"source":source,"title":x["title"],"before":before[id]["scheduledAt"],
+                                    "after":x["scheduledAt"],"type":"공식 일정 시각 변경 확인"})
+            for id,x in before.items():
+                if id not in current and now<=dt(x)<=end:
+                    changes.append({"source":source,"title":x["title"],"before":x["scheduledAt"],
+                                    "after":None,"type":"기존 일정 미조회 · 취소 여부 미확인"})
+            rows=list(current.values())
+        else:
+            rows=list(before.values())
+        filtered=[]
+        for x in rows:
+            if start<=dt(x)<=end:
+                filtered.append(dict(x,status="scheduled" if state=="ok" and dt(x)>now else
+                                     "elapsed" if state=="ok" else "previous"))
+        cache[source]=sorted(filtered,key=dt)[:100]
+        health[source]={"status":state,"count":len(filtered),
+                        "lastSuccess":now.isoformat() if state=="ok" else oldhealth.get(source,{}).get("lastSuccess"),
+                        "error":None if state=="ok" else str(value)}
+    events=sorted([x for rows in cache.values() for x in rows],key=dt)
+    return {"calendarBySource":cache,"calendarHealth":health,"economicCalendar":events,
+            "calendarChanges":changes[:30],"calendarLinks":LINKS,
+            "calendarCoverage":"현재 연도 공식 일정만 자동 수집 · 향후 30일 및 지난 7일 · 연말에는 다음 해 일정 직접 확인"}
+
+def attention_candidates(news,now):
+    # This is a queue of headlines to inspect, not confirmed breaking news.
+    urgent=re.compile(r"긴급|비상|거래\s*(?:정지|중단)|emergency|trading halt",re.I)
+    out=[]
+    seen=set()
+    for n in news:
+        try:
+            if n.get("status")!="ok" or not now-timedelta(hours=4)<=datetime.fromisoformat(n["publishedAt"])<=now:
+                continue
+            if not urgent.search(n["title"]) or n["url"] in seen: continue
+            seen.add(n["url"])
+            out.append({k:n[k] for k in ("title","url","source","publishedAt")}|{"method":"최근 4시간 제목 표현 감지 · 긴급 사실 및 영향 미확인"})
+        except (KeyError,ValueError,TypeError):
+            continue
+    return sorted(out,key=lambda x:x["publishedAt"],reverse=True)[:8]

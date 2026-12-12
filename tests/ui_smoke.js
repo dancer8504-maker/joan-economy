@@ -25,3 +25,5 @@ go('toggleWatch("005930")');assert.equal(store.get('joan-watch-v1'),'[]');
 go('toggleWatch("999999")');assert.equal(store.get('joan-watch-v1'),'[]');
 go('changeTab("홈");setPeriod(90)');assert.ok(els.get('content').innerHTML.includes('90일'));
 console.log('UI regression: five tabs, prior snapshot, offline stub, HTML escaping, unsafe URL, watchlist, filters and chart control OK');
+
+ctx.sample.economicCalendar=[{title:'CPI test',label:'물가',importance:'높음',scheduledAt:'2026-12-15T22:30:00+09:00',status:'scheduled',source:'BLS',sourceUrl:'https://www.bls.gov/'}];go('changeTab("일정")');assert.ok(els.get('content').innerHTML.includes('실제값/이전값 미연결'));assert.ok(els.get('content').innerHTML.includes('CPI test'));console.log('Calendar DOM regression OK');
