@@ -40,7 +40,7 @@ assert all(0<=x["lower"]<=x["upper"]<=25 for x in d["primaryEvidence"])
 assert all(n.get("headlineType") for n in d["news"])
 print("EVIDENCE",d["evidenceHealth"]["status"],len(d["primaryEvidence"]))
 print("SYSTEM",d["systemHealth"]["degraded"],"unconfigured",d["systemHealth"]["unconfigured"])
-assert len(d["calendarHealth"])==3
+assert set(d["calendarHealth"])=={"BLS","BEA","BOK","FRED 주요 일정"}
 assert any(v["status"]=="ok" for v in d["calendarHealth"].values()), "No official calendar source"
 assert d["economicCalendar"], "No schedule rows in window"
 assert len({(x["source"],x["id"]) for x in d["economicCalendar"]})==len(d["economicCalendar"])
@@ -48,6 +48,7 @@ assert all(x["actual"] is None and x["previousValue"] is None for x in d["econom
 assert all(x["scheduledAt"].endswith("+09:00") for x in d["economicCalendar"])
 for k,v in d["calendarHealth"].items(): print("CALENDAR",k,v["status"],v["count"],v["error"])
 print("CALENDAR_EVENTS",len(d["economicCalendar"]),"ATTENTION",len(d["attentionCandidates"]))
+assert d["calendarHealth"]["FRED 주요 일정"]["status"]=="ok", "FRED alternative not yet verified live"
 assert len(d["companyCatalog"])==7
 codes={c["code"] for c in d["companyCatalog"]}
 assert len(codes)==7
