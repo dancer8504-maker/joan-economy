@@ -283,3 +283,13 @@ assert.equal(go('aptGroupChange(aptGroupRows([aptFixture[0],{...aptFixture[1],st
 
 assert.ok(go('aptHistoryChart(aptGroupRows(aptFixture)[0],aptFixture)').includes('<svg'));
 assert.ok(go('aptHistoryChart(aptGroupRows(aptFixture)[1],aptFixture)').includes('정상 중앙값 2개월'));
+
+assert.equal(go('aptPeak(aptGroupRows(aptFixture)[0],aptFixture).value'),44000);
+assert.equal(go('aptPeak(aptGroupRows(aptFixture)[1],aptFixture)'),null);
+assert.equal(go('aptValidWatchId(aptWatchId(aptGroupRows(aptFixture)[0]))'),true);
+go('aptToggleWatch(aptWatchId(aptGroupRows(aptFixture)[0]))');
+assert.equal(JSON.parse(store.get('joan-apt-watch-v1')).length,1);
+go('aptToggleWatch(aptWatchId(aptGroupRows(aptFixture)[0]))');
+assert.equal(JSON.parse(store.get('joan-apt-watch-v1')).length,0);
+assert.equal(go('validAptGroupsUI({kind:"apt",regionCode:"31200",status:"ok",reportedCount:3,aptGroups:aptFixture[0].aptGroups})'),true);
+assert.equal(go('validAptGroupsUI({kind:"apt",regionCode:"31200",status:"ok",reportedCount:4,aptGroups:aptFixture[0].aptGroups})'),false);
