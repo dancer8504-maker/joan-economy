@@ -928,7 +928,7 @@ function aptGroupRows(rows){
  return [...map.values()].sort((a,b)=>a.dong.localeCompare(b.dong,'ko')||a.name.localeCompare(b.name,'ko')||a.lot.localeCompare(b.lot,'ko')||Number(a.area)-Number(b.area));
 }
 function aptGroupChange(g,months){
- if(months.length!==2)return null;
+ if(months.length!==2||months.some(r=>r.status!=='ok'))return null;
  const a=g.values[months[0].month],b=g.values[months[1].month];
  if(a?.status!=='ok'||b?.status!=='ok'||a.median==null||b.median==null||a.median<=0)return null;
  return (b.median/a.median-1)*100;
@@ -963,7 +963,7 @@ function propertyDashboard(){
  const median=r=>r&&Number.isFinite(r.medianManwonM2)?invNum(r.medianManwonM2)+'만원/㎡':'미확보';
  const dealMedian=r=>r&&Number.isFinite(r.medianDealManwon)?invNum(r.medianDealManwon)+'만원':'미확보';
  return '<section><h2>지역별 실거래 동향</h2><p class="status">지역 집계는 거래량 참고용입니다. 개별 아파트 가격은 아래 단지·면적별 자료를 확인하세요.</p><p class="status">울산 5개 구·군 시범 · 국토교통부 계약월별 신고 자료. 전국 자료가 아닙니다.</p><div class="search-controls"><select aria-label="부동산 종류" onchange="chooseProperty(this.value,propertyRegion)">'+opts(kinds,propertyKind)+'</select><select aria-label="부동산 지역" onchange="chooseProperty(propertyKind,this.value)">'+opts(regions,propertyRegion)+'</select></div>'+
- (selected.length?'<div class="grid">'+[cur,prev].filter(Boolean).map(r=>'<div class="metric"><small>'+month(r)+'</small><strong>'+fmtCount(r)+'</strong><small>'+esc(stat(r))+'</small><p>신고금액 중앙값 '+dealMedian(r)+'</p><small>금액 유효 표본 '+(r.amountSampleCount??'—')+'건</small>'+(propertyKind==='apt'?'<p>'+median(r)+'</p><small>유효 가격 표본 '+(r.sampleCount??'—')+'건</small>':'')+'</div>').join('')+'</div>':'<p class="status">공식 수집 자료 수신 대기</p>')+
+ (selected.length?'<div class="grid">'+[cur,prev].filter(Boolean).map(r=>'<div class="metric"><small>'+month(r)+'</small><strong>'+fmtCount(r)+'</strong><small>'+esc(stat(r))+'</small>'+(propertyKind==='apt'?'':'<p>신고금액 중앙값 '+dealMedian(r)+'</p><small>금액 유효 표본 '+(r.amountSampleCount??'—')+'건</small>')+'</div>').join('')+'</div>':'<p class="status">공식 수집 자료 수신 대기</p>')+
  (cur?.status==='ok'&&prev?.status==='ok'&&Number.isInteger(cur.reportedCount)&&Number.isInteger(prev.reportedCount)?'<p>이전 계약월 대비 신고 건수 '+(cur.reportedCount-prev.reportedCount>0?'+':'')+(cur.reportedCount-prev.reportedCount)+'건</p>':'<p class="status">두 달의 정상 자료가 확보되면 신고 건수 차이를 표시합니다.</p>')+
  ''+
  '<p class="status">월말 이후 30일 이상 지난 두 달을 비교해 초기 신고 지연을 줄입니다. 해제 표시 거래 제외, 이후 신고·해제·정정에 따라 바뀔 수 있습니다. 아파트는 유효 표본 5건 이상일 때만 전용면적당 가격 중앙값을 표시합니다. 구성 차이가 있는 단순 중앙값으로 가격지수·동일 주택의 상승률이 아닙니다. 모든 유형의 신고금액 중앙값은 유효 금액 5건 이상 및 누락 없음일 때 표시합니다. 지분 거래, 면적·용도·건물 구성 차이가 반영될 수 있어 개별 자산의 가치나 시세를 뜻하지 않습니다.</p>'+
