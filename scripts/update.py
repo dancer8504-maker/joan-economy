@@ -505,7 +505,7 @@ def main(path=Path("data/latest.json")):
     analyze_insights(result)
     enrich_learning(result)
     result['searchIndex']=build_search(result['newsBySource'],now)
-    result['propertyMarket']=collect_property(previous,now,os.environ.get('JOAN_MOLIT_KEY','').strip())
+    result['propertyMarket']=collect_property(previous,now,os.environ.get('JOAN_MOLIT_KEY','').strip(),force_retry=os.environ.get('JOAN_MOLIT_FORCE_RETRY')=='true')
     result['rone']=collect_rone(previous,now)
     result['dartScreen']=cached_dart(previous,now,os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
     result['dartRisk']=collect_dart_risk(result['dartScreen'],previous.get('dartRisk') or {},now,os.environ.get('JOAN_DART_KEY','').strip(),os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
