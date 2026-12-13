@@ -935,21 +935,42 @@ function aptGroupChange(g,months){
 }
 function aptSearch(v){aptQuery=String(v).slice(0,100);aptLimit=30;render(true)}
 function aptMore(){aptLimit+=30;render(true)}
+function aptHistoryRows(selected){
+ const history=data?.aptHistory;
+ if(history?.version!==1||!Array.isArray(history.rows))return selected;
+ const rows=history.rows.filter(r=>r.regionCode===propertyRegion&&r.kind==='apt');
+ if(rows.length!==12||new Set(rows.map(r=>r.month)).size!==12||rows.some(r=>!/^\d{6}$/.test(r.month)))return selected;
+ return rows;
+}
+function aptHistoryChart(g,months){
+ const values=months.map(r=>g.values[r.month]);
+ const good=values.filter(v=>v?.status==='ok'&&v.median!=null).map(v=>v.median);
+ if(good.length<2)return '<p class="status">그래프: 정상 중앙값 2개월 이상 필요</p>';
+ const min=Math.min(...good),max=Math.max(...good),span=max-min||1;
+ const x=i=>25+i*250/Math.max(1,months.length-1),y=v=>105-(v-min)/span*80;
+ let lines='',points='';
+ for(let i=0;i<values.length;i++){
+  const v=values[i];if(v?.status!=='ok'||v.median==null)continue;
+  if(i>0&&values[i-1]?.status==='ok'&&values[i-1].median!=null)lines+='<line x1="'+x(i-1)+'" y1="'+y(values[i-1].median)+'" x2="'+x(i)+'" y2="'+y(v.median)+'" stroke="currentColor" stroke-width="2"/>';
+  points+='<circle cx="'+x(i)+'" cy="'+y(v.median)+'" r="3" fill="currentColor"><title>'+esc(months[i].month)+' '+invNum(v.median)+'만원</title></circle>';
+ }
+ return '<svg viewBox="0 0 300 140" role="img" aria-label="월별 거래 중앙값, 결측 월은 연결하지 않음" style="width:100%;max-width:420px;height:auto"><text x="5" y="13" font-size="10" fill="currentColor">'+invNum(max)+'만원</text>'+lines+points+'<text x="5" y="135" font-size="10" fill="currentColor">'+esc(months[0].month)+'</text><text x="250" y="135" font-size="10" fill="currentColor">'+esc(months.at(-1).month)+'</text></svg>';
+}
 function aptComplexView(rows){
- const months=rows.slice().sort((a,b)=>a.month.localeCompare(b.month)), groups=aptGroupRows(months);
+ const months=aptHistoryRows(rows).slice().sort((a,b)=>a.month.localeCompare(b.month)), groups=aptGroupRows(months);
  const q=aptQuery.trim().normalize('NFKC').toLocaleLowerCase('ko-KR');
  const filtered=groups.filter(g=>[g.dong,g.name,g.lot,g.area].join(' ').normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q));
  const price=x=>x==null?'표본 부족':invNum(x)+'만원';
  const monthLabel=r=>r.month.slice(0,4)+'-'+r.month.slice(4);
- return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
+ return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · 정상 월 '+months.filter(r=>r.status==='ok'&&r.aptGroups).length+'/'+months.length+' · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
  (filtered.length?filtered.slice(0,aptLimit).map(g=>{
-  const diff=aptGroupChange(g,months);
-  return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small>'+months.map(r=>{
+  const diff=aptGroupChange(g,months.slice(-2));
+  return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small>' +months.slice(-2).map(r=>{
    const v=g.values[r.month];
    return '<p>'+monthLabel(r)+' · '+(v?esc(v.count)+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>';
-  }).join('')+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p></div>';
+  }).join('')+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p><details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
  }).join('')+(filtered.length>aptLimit?'<button class="refresh" onclick="aptMore()">30개 더 보기</button>':''):'<p>조건에 맞는 단지별 자료 없음 또는 수집 대기.</p>')+
- '<p class="status">각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
+ '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
 }
 function propertyDashboard(){
  const rows=propertyRows(), selected=rows.filter(r=>r.kind===propertyKind&&r.regionCode===propertyRegion).sort((a,b)=>b.month.localeCompare(a.month));
