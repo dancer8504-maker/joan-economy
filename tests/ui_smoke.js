@@ -272,3 +272,11 @@ go('data={...data,dartRisk:riskFixture,dartCashflow:{...cashFixture,rows:cashFix
 assert.equal(go('dartCashQuality(dartFixture.rows[0])'),true);
 go('filterDart("quality","cashQuality")');assert.equal(go('dartFiltered(dartFixture).length'),12);
 go('filterDart("quality","all")');
+
+ctx.aptFixture=[{month:"202609",status:"ok",aptGroups:{unassignedCount:0,groups:[{name:"가상단지",dong:"송정동",lot:"123",buildYear:2020,area:"84.91",count:3,validCount:3,medianManwon:40000}]}},{month:"202610",status:"ok",aptGroups:{unassignedCount:0,groups:[{name:"가상단지",dong:"송정동",lot:"123",buildYear:2020,area:"84.91",count:3,validCount:3,medianManwon:44000},{name:"가상단지",dong:"송정동",lot:"123",buildYear:2020,area:"84.92",count:1,validCount:1,medianManwon:null}]}}];
+assert.equal(go('aptGroupRows(aptFixture).length'),2);
+assert.equal(go('Math.round(aptGroupChange(aptGroupRows(aptFixture)[0],aptFixture))'),10);
+assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[1],aptFixture)'),null);
+assert.ok(go('aptComplexView(aptFixture)').includes('가격 변화 판단 보류'));
+assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[0],[aptFixture[0],{...aptFixture[1],status:"previous"}])'),null);
+assert.equal(go('aptGroupChange(aptGroupRows([aptFixture[0],{...aptFixture[1],status:"previous"}])[0],aptFixture)'),null);

@@ -912,7 +912,45 @@ function estateResults(){
 function calcEstate(){const el=document.getElementById('estate-results');if(el)el.innerHTML=estateResults()}
 let propertyKind='apt',propertyRegion='31200';
 function propertyRows(){return Array.isArray(data?.propertyMarket?.rows)?data.propertyMarket.rows:[]}
-function chooseProperty(kind,region){if(['apt','land','industrial'].includes(kind))propertyKind=kind;if(['31110','31140','31170','31200','31710'].includes(region))propertyRegion=region;render(true)}
+function chooseProperty(kind,region){aptQuery='';aptLimit=30;if(['apt','land','industrial'].includes(kind))propertyKind=kind;if(['31110','31140','31170','31200','31710'].includes(region))propertyRegion=region;render(true)}
+let aptQuery='',aptLimit=30;
+function aptGroupKey(g){return JSON.stringify([g.dong,g.lot,g.name,g.buildYear,g.area])}
+function aptGroupRows(rows){
+ const months=rows.slice().sort((a,b)=>a.month.localeCompare(b.month)), map=new Map();
+ for(const r of months){
+  if(!['ok','previous'].includes(r.status)||!Array.isArray(r.aptGroups?.groups))continue;
+  for(const g of r.aptGroups.groups){
+   if(!g||!['dong','lot','name','area'].every(k=>typeof g[k]==='string')||!Number.isInteger(g.buildYear)||!Number.isInteger(g.count)||g.count<1||!Number.isInteger(g.validCount)||g.validCount<0||g.validCount>g.count)continue;
+   const key=aptGroupKey(g), row=map.get(key)??{...g,values:{}};
+   row.values[r.month]={count:g.count,median:g.validCount===g.count&&g.count>=3&&Number.isFinite(g.medianManwon)&&g.medianManwon>0?g.medianManwon:null,status:r.status};map.set(key,row);
+  }
+ }
+ return [...map.values()].sort((a,b)=>a.dong.localeCompare(b.dong,'ko')||a.name.localeCompare(b.name,'ko')||a.lot.localeCompare(b.lot,'ko')||Number(a.area)-Number(b.area));
+}
+function aptGroupChange(g,months){
+ if(months.length!==2||months.some(r=>r.status!=='ok'))return null;
+ const a=g.values[months[0].month],b=g.values[months[1].month];
+ if(a?.status!=='ok'||b?.status!=='ok'||a.median==null||b.median==null||a.median<=0)return null;
+ return (b.median/a.median-1)*100;
+}
+function aptSearch(v){aptQuery=String(v).slice(0,100);aptLimit=30;render(true)}
+function aptMore(){aptLimit+=30;render(true)}
+function aptComplexView(rows){
+ const months=rows.slice().sort((a,b)=>a.month.localeCompare(b.month)), groups=aptGroupRows(months);
+ const q=aptQuery.trim().normalize('NFKC').toLocaleLowerCase('ko-KR');
+ const filtered=groups.filter(g=>[g.dong,g.name,g.lot,g.area].join(' ').normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q));
+ const price=x=>x==null?'표본 부족':invNum(x)+'만원';
+ const monthLabel=r=>r.month.slice(0,4)+'-'+r.month.slice(4);
+ return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
+ (filtered.length?filtered.slice(0,aptLimit).map(g=>{
+  const diff=aptGroupChange(g,months);
+  return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small>'+months.map(r=>{
+   const v=g.values[r.month];
+   return '<p>'+monthLabel(r)+' · '+(v?esc(v.count)+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>';
+  }).join('')+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p></div>';
+ }).join('')+(filtered.length>aptLimit?'<button class="refresh" onclick="aptMore()">30개 더 보기</button>':''):'<p>조건에 맞는 단지별 자료 없음 또는 수집 대기.</p>')+
+ '<p class="status">각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
+}
 function propertyDashboard(){
  const rows=propertyRows(), selected=rows.filter(r=>r.kind===propertyKind&&r.regionCode===propertyRegion).sort((a,b)=>b.month.localeCompare(a.month));
  const regions=[['31110','중구'],['31140','남구'],['31170','동구'],['31200','북구'],['31710','울주군']];
@@ -924,13 +962,13 @@ function propertyDashboard(){
  const month=r=>r?esc(r.month.slice(0,4)+'-'+r.month.slice(4)):'—';
  const median=r=>r&&Number.isFinite(r.medianManwonM2)?invNum(r.medianManwonM2)+'만원/㎡':'미확보';
  const dealMedian=r=>r&&Number.isFinite(r.medianDealManwon)?invNum(r.medianDealManwon)+'만원':'미확보';
- return '<section><h2>지역별 실거래 동향</h2><p class="status">울산 5개 구·군 시범 · 국토교통부 계약월별 신고 자료. 전국 자료가 아닙니다.</p><div class="search-controls"><select aria-label="부동산 종류" onchange="chooseProperty(this.value,propertyRegion)">'+opts(kinds,propertyKind)+'</select><select aria-label="부동산 지역" onchange="chooseProperty(propertyKind,this.value)">'+opts(regions,propertyRegion)+'</select></div>'+
- (selected.length?'<div class="grid">'+[cur,prev].filter(Boolean).map(r=>'<div class="metric"><small>'+month(r)+'</small><strong>'+fmtCount(r)+'</strong><small>'+esc(stat(r))+'</small><p>신고금액 중앙값 '+dealMedian(r)+'</p><small>금액 유효 표본 '+(r.amountSampleCount??'—')+'건</small>'+(propertyKind==='apt'?'<p>'+median(r)+'</p><small>유효 가격 표본 '+(r.sampleCount??'—')+'건</small>':'')+'</div>').join('')+'</div>':'<p class="status">공식 수집 자료 수신 대기</p>')+
+ return '<section><h2>지역별 실거래 동향</h2><p class="status">지역 집계는 거래량 참고용입니다. 개별 아파트 가격은 아래 단지·면적별 자료를 확인하세요.</p><p class="status">울산 5개 구·군 시범 · 국토교통부 계약월별 신고 자료. 전국 자료가 아닙니다.</p><div class="search-controls"><select aria-label="부동산 종류" onchange="chooseProperty(this.value,propertyRegion)">'+opts(kinds,propertyKind)+'</select><select aria-label="부동산 지역" onchange="chooseProperty(propertyKind,this.value)">'+opts(regions,propertyRegion)+'</select></div>'+
+ (selected.length?'<div class="grid">'+[cur,prev].filter(Boolean).map(r=>'<div class="metric"><small>'+month(r)+'</small><strong>'+fmtCount(r)+'</strong><small>'+esc(stat(r))+'</small>'+(propertyKind==='apt'?'':'<p>신고금액 중앙값 '+dealMedian(r)+'</p><small>금액 유효 표본 '+(r.amountSampleCount??'—')+'건</small>')+'</div>').join('')+'</div>':'<p class="status">공식 수집 자료 수신 대기</p>')+
  (cur?.status==='ok'&&prev?.status==='ok'&&Number.isInteger(cur.reportedCount)&&Number.isInteger(prev.reportedCount)?'<p>이전 계약월 대비 신고 건수 '+(cur.reportedCount-prev.reportedCount>0?'+':'')+(cur.reportedCount-prev.reportedCount)+'건</p>':'<p class="status">두 달의 정상 자료가 확보되면 신고 건수 차이를 표시합니다.</p>')+
- (propertyKind==='apt'&&cur?.status==='ok'&&prev?.status==='ok'&&Number.isFinite(cur.medianManwonM2)&&Number.isFinite(prev.medianManwonM2)&&prev.medianManwonM2>0?'<p>전월 대비 거래 표본의 ㎡당 중앙값 차이 '+invNum(100*(cur.medianManwonM2/prev.medianManwonM2-1))+'% <span class="status">(가격지수 아님)</span></p>':'')+
+ ''+
  '<p class="status">월말 이후 30일 이상 지난 두 달을 비교해 초기 신고 지연을 줄입니다. 해제 표시 거래 제외, 이후 신고·해제·정정에 따라 바뀔 수 있습니다. 아파트는 유효 표본 5건 이상일 때만 전용면적당 가격 중앙값을 표시합니다. 구성 차이가 있는 단순 중앙값으로 가격지수·동일 주택의 상승률이 아닙니다. 모든 유형의 신고금액 중앙값은 유효 금액 5건 이상 및 누락 없음일 때 표시합니다. 지분 거래, 면적·용도·건물 구성 차이가 반영될 수 있어 개별 자산의 가치나 시세를 뜻하지 않습니다.</p>'+
  (cur?'<p class="status">최근 조회 기준 '+esc(cur.observedAt??'없음')+' · '+safeLink(cur.url,'공식 자료 및 이용조건')+'</p>':'')+
- '<details><summary>자료 이용 및 연결 상태</summary><p>공공데이터포털에서 세 API 활용 신청 및 무료 인증키 등록 후 자동 수집합니다. 키는 공개 웹에 넣지 않습니다. 정상 자료는 하루 1회 수집하며, 실패한 항목은 3시간 이상 지난 다음 전체 갱신에서 재시도합니다. 실패 시 같은 계약월의 이전 관측만 표시합니다.</p>'+safeLink('https://www.data.go.kr/data/15126469/openapi.do','아파트 API')+' · '+safeLink('https://www.data.go.kr/data/15126466/openapi.do','토지 API')+' · '+safeLink('https://www.data.go.kr/data/15126470/openapi.do','공장·창고 API')+'</details></section>';
+ '<details><summary>자료 이용 및 연결 상태</summary><p>공공데이터포털에서 세 API 활용 신청 및 무료 인증키 등록 후 자동 수집합니다. 키는 공개 웹에 넣지 않습니다. 정상 자료는 하루 1회 수집하며, 실패한 항목은 3시간 이상 지난 다음 전체 갱신에서 재시도합니다. 실패 시 같은 계약월의 이전 관측만 표시합니다.</p>'+safeLink('https://www.data.go.kr/data/15126469/openapi.do','아파트 API')+' · '+safeLink('https://www.data.go.kr/data/15126466/openapi.do','토지 API')+' · '+safeLink('https://www.data.go.kr/data/15126470/openapi.do','공장·창고 API')+'</details></section>'+(propertyKind==='apt'?aptComplexView(selected):'');
 }
 function roneSection(){
  const d=data?.rone,rows=Array.isArray(d?.rows)?d.rows:[];
