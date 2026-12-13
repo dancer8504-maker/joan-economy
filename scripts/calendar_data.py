@@ -170,8 +170,15 @@ def fetch_calendar(source,now,get):
         url=BOK+"&year="+str(year)
         return parse_bok(get(url),year,url)
     if source=="BEA":
-        url=BEA+"/full"
-        return parse_bea(get(url),year,url)
+        # BEA has a distinct next-year endpoint. Verify the year explicitly.
+        out=[]
+        for y in range(year,(now+timedelta(days=30)).astimezone(ET).year+1):
+            url=BEA+("/full" if y==year else "/next-year")
+            raw=get(url)
+            if not any(re.fullmatch(r"Year\s+"+str(y),cell,re.I) for row in table(raw) for cell in row):
+                raise ValueError("BEA explicit year mismatch")
+            out.extend(parse_bea(raw,y,url))
+        return out
     raise ValueError("unknown source")
 
 # Contingency snapshot: selected official BLS release dates manually checked on
