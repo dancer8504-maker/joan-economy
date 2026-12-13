@@ -165,7 +165,7 @@ html[data-font="large"] .subnav button,html[data-font="xl"] .subnav button{font-
 </style>
 </head>
 <body>
-<header><div class="header-inner"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg></div><div class="brand"><h1>JOAN ECONOMY</h1><span class="version">경제를 읽는 습관 · v1.9.0</span></div>
+<header><div class="header-inner"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg></div><div class="brand"><h1>JOAN ECONOMY</h1><span class="version">경제를 읽는 습관 · v1.9.1</span></div>
 <button class="icon-button" onclick="loadData();loadBreaking()" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 10a7 7 0 0 1 12-5l3 3M19 14a7 7 0 0 1-12 5l-3-3"/></svg></button>
 <button class="icon-button" onclick="toggleSettings()" aria-controls="settings-panel" id="settings-toggle" aria-expanded="false" aria-label="설정 및 백업" title="설정 및 백업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg></button></div></header>
 <main><div class="sync-line"><p id="status" role="status">데이터 연결 확인 중</p><button id="install" class="refresh" hidden>앱 설치</button></div>
@@ -1035,8 +1035,38 @@ function aptEstimateView(g,months,groups){
  if(e.kind==='historical')return '<p><b>과거 실거래 참고가격 '+invNum(e.price)+'만원</b></p><p class="status">'+esc(e.method)+' · '+esc(e.month)+' · '+e.n+'건 · 최신 비교월보다 '+e.age+'개월 이전. '+(e.age>=6?'오래된 가격 · 주의. ':'')+'현재 시세 예측이 아니며 이후 변동 미반영.</p>';
  return '<p><b>유사 면적 환산 참고가격 '+invNum(e.price)+'만원</b></p><p class="status">'+esc(e.method)+' · '+e.peers+'개 면적 / '+e.n+'건 · 기준월 '+esc(e.from)+'~'+esc(e.month)+' · 환산 관측 범위 '+invNum(e.low)+'~'+invNum(e.high)+'만원. 검증된 예측구간 아님. 층·동·수리·면적별 단가 차이 미보정.</p>';
 }
+function validAptPooled(p){
+ if(!p||p.version!==1||!/^\d{4}(0[1-9]|1[0-2])$/.test(p.throughMonth)||!Number.isFinite(Date.parse(p.attemptAt))||!p.regions||Object.keys(p.regions).length!==5)return false;
+ const ordinal=m=>/^\d{4}(0[1-9]|1[0-2])$/.test(m)?Number(m.slice(0,4))*12+Number(m.slice(4)):NaN;
+ for(const c of ['31110','31140','31170','31200','31710']){
+  const r=p.regions[c];if(!r||!['ok','previous','error','unconfigured'].includes(r.status)||!Array.isArray(r.groups)||r.groups.length>60000)return false;
+  if(['error','unconfigured'].includes(r.status)){if(r.groups.length||r.observedAt!==null)return false;continue}
+  if(!Number.isFinite(Date.parse(r.observedAt))||Date.parse(r.observedAt)>Date.parse(p.attemptAt))return false;
+  const seen=new Set();
+  for(const g of r.groups){
+   if(!g||!aptValidWatchId(aptWatchId(g,c)))return false;
+   const key=aptGroupKey(g),w=g.window,age=ordinal(p.throughMonth)-ordinal(g.lastTradeMonth);
+   if(seen.has(key)||![3,6,12].includes(w)||g.throughMonth!==p.throughMonth||ordinal(p.throughMonth)-ordinal(g.fromMonth)!==w-1||!Number.isFinite(age)||age<0||age>=w||!Number.isInteger(g.count)||g.count<5||g.count>5000*w||!Number.isInteger(g.activeMonths)||g.activeMonths<2||g.activeMonths>Math.min(w-age,g.count)||!Number.isFinite(g.medianManwon)||g.medianManwon<=0||g.medianManwon>1e12)return false;
+   seen.add(key);
+  }
+ }
+ return true;
+}
+function aptPooledMap(months,p=data?.aptPooled,region=propertyRegion){
+ if(!validAptPooled(p)||p.throughMonth!==months.at(-1)?.month||months.at(-1)?.status!=='ok')return new Map();
+ const r=p.regions[region],age=Date.now()-Date.parse(r?.observedAt);
+ if(r?.status!=='ok'||age<0||age>8*86400000)return new Map();
+ return new Map(r.groups.map(g=>[aptGroupKey(g),g]));
+}
+function aptPooledView(g,months,groups,pooled){
+ const direct=aptEstimate(g,months,groups);
+ const p=pooled?.get(aptGroupKey(g));
+ if(!p||direct?.kind==='observed'||(direct?.kind==='historical'&&direct.month>p.lastTradeMonth))return aptEstimateView(g,months,groups);
+ return '<p><b>'+p.window+'개월 누적 실거래 참고가격 '+invNum(p.medianManwon)+'만원</b></p><p class="status">'+esc(p.fromMonth)+'~'+esc(p.throughMonth)+' · '+p.count+'건 / '+p.activeMonths+'개 거래월 · 마지막 거래월 '+esc(p.lastTradeMonth)+'. 동일 단지·정확한 면적의 합산 중앙값이며 현재 시세 예측은 아닙니다.</p>';
+}
 function aptComplexView(rows){
  const months=aptHistoryRows(rows).slice().sort((a,b)=>a.month.localeCompare(b.month)), groups=aptGroupRows(months);
+ const pooled=aptPooledMap(months);
  const q=aptQuery.trim().normalize('NFKC').toLocaleLowerCase('ko-KR');
  const filtered=groups.filter(g=>[g.dong,g.name,g.lot,g.area].join(' ').normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q)&&(!aptWatchOnly||aptWatch.has(aptWatchId(g)))&&(!aptComparableOnly||aptGroupChange(g,months.slice(-2))!==null));
  const price=x=>x==null?'표본 부족':invNum(x)+'만원';
@@ -1047,9 +1077,9 @@ function aptComplexView(rows){
   return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small><button class="refresh" data-apt-key="'+esc(key)+'" aria-pressed="'+aptWatch.has(key)+'" onclick="aptToggleWatch(this.dataset.aptKey)">'+(aptWatch.has(key)?'관심 해제':'관심 등록')+'</button>' +months.slice(-2).map(r=>{
    const v=g.values[r.month];
    return '<p>'+monthLabel(r)+' · '+(v?esc(v.count)+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>';
-  }).join('')+aptEstimateView(g,months,groups)+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p>'+(peak?'<p>관측 월 중앙값 최고 '+price(peak.value)+' ('+esc(peak.month)+', '+peak.n+'개월 유효) · 최고 중앙값 대비 최근 월 '+(peak.change===null?'미확보':invNum(peak.change)+'%')+'</p>':'<p class="status">기간 내 월 중앙값 비교 자료 부족</p>')+'<details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
+  }).join('')+aptPooledView(g,months,groups,pooled)+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p>'+(peak?'<p>관측 월 중앙값 최고 '+price(peak.value)+' ('+esc(peak.month)+', '+peak.n+'개월 유효) · 최고 중앙값 대비 최근 월 '+(peak.change===null?'미확보':invNum(peak.change)+'%')+'</p>':'<p class="status">기간 내 월 중앙값 비교 자료 부족</p>')+'<details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
  }).join('')+(filtered.length>aptLimit?'<button class="refresh" onclick="aptMore()">30개 더 보기</button>':''):'<p>조건에 맞는 단지별 자료 없음 또는 수집 대기.</p>')+
- '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다. 참고가격은 최대 12개월 동일 면적 관측값 또는 최근 3개 비교월의 같은 단지 유사 면적 2개 이상(면적 차이 10% 이내)을 사용합니다. 현재 시세나 예측 오차 범위가 아닙니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
+ '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다. 참고가격은 최대 12개월 동일 면적 관측값 또는 최근 3개 비교월의 같은 단지 유사 면적 2개 이상(면적 차이 10% 이내)을 사용합니다. 현재 시세나 예측 오차 범위가 아닙니다. 누적 자료가 정상 수집되면 동일 면적 3·6·12개월 중 최소 5건 및 2개 거래월을 충족한 최단 기간의 실제 거래 중앙값을 별도로 표시합니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
 }
 function propertyDashboard(){
  const rows=propertyRows(), selected=rows.filter(r=>r.kind===propertyKind&&r.regionCode===propertyRegion).sort((a,b)=>b.month.localeCompare(a.month));
@@ -1218,6 +1248,7 @@ function validDartSnapshot(d){
 }
 function validSnapshot(d){
  if(d?.aptHistory!=null&&!validAptHistory(d.aptHistory))return false;
+ if(d?.aptPooled!=null&&!validAptPooled(d.aptPooled))return false;
  if(Array.isArray(d?.propertyMarket?.rows)&&!d.propertyMarket.rows.every(r=>r&&validAptGroupsUI(r)))return false;
  const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const objects=x=>Array.isArray(x)&&x.every(object);
