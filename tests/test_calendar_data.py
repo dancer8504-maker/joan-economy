@@ -97,3 +97,20 @@ class TestCalendar(unittest.TestCase):
         self.assertEqual(len(new["economicCalendar"]),1)
         self.assertNotIn("manualAsOf",new["economicCalendar"][0])
         self.assertEqual(new["calendarChanges"],[])
+
+    def test_fred_central_time_and_scope(self):
+        raw=b"<table><tr><td colspan='2'>Tuesday December 15, 2026 Updated</td></tr><tr><td>7:30 am</td><td>Producer Price Index</td></tr></table><p>All times are US Central Time.</p>"
+        out=c.parse_fred_calendar(raw,2026,46,c.FRED_CAL)
+        self.assertEqual(out[0]["scheduledAt"],"2026-12-15T22:30:00+09:00")
+        self.assertEqual(out[0]["source"],"FRED 주요 일정")
+        with self.assertRaises(ValueError):c.parse_fred_calendar(raw,2027,46,c.FRED_CAL)
+        with self.assertRaises(ValueError):c.parse_fred_calendar(raw.replace(b"7:30 am",b""),2026,46,c.FRED_CAL)
+    def test_fred_dedup_and_independent_health(self):
+        now=datetime(2026,12,13,12,tzinfo=c.KST)
+        f=c.item("FRED 주요 일정","Producer Price Index",datetime(2026,12,15,7,30,tzinfo=c.CT),c.FRED_CAL)
+        d=c.combine_calendars({},{"BLS":("error","HTTPError"),"FRED 주요 일정":("ok",[f])},now)
+        self.assertEqual(d["calendarHealth"]["BLS"]["status"],"error")
+        self.assertEqual([x["source"] for x in d["economicCalendar"] if x["label"]=="생산자물가 (PPI)"],["FRED 주요 일정"])
+        b=c.item("BLS","Producer Price Index",datetime(2026,12,15,8,30,tzinfo=c.ET),c.BLS)
+        d=c.combine_calendars({},{"BLS":("ok",[b]),"FRED 주요 일정":("ok",[f])},now)
+        self.assertEqual([x["source"] for x in d["economicCalendar"]],["BLS"])

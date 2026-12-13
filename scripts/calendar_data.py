@@ -11,8 +11,12 @@ BLS="https://www.bls.gov/schedule/news_release/bls.ics"
 BOK="https://www.bok.or.kr/portal/stats/statsPublictSchdul/listCldr.do?menuNo=200775"
 BEA="https://www.bea.gov/news/schedule"
 FED="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-SOURCES={"BLS":BLS,"BEA":BEA,"BOK":BOK}
+FRED_CAL="https://fred.stlouisfed.org/releases/calendar"
+CT=ZoneInfo("America/Chicago")
+FRED_RELEASES={10:"Consumer Price Index",46:"Producer Price Index",50:"Employment Situation",192:"Job Openings and Labor Turnover Survey"}
+SOURCES={"BLS":BLS,"FRED 주요 일정":FRED_CAL,"BEA":BEA,"BOK":BOK}
 LINKS=[{"name":"미국 노동통계국 BLS","url":"https://www.bls.gov/schedule/"},
+       {"name":"세인트루이스 연은 FRED 주요 발표 일정","url":FRED_CAL},
        {"name":"미국 경제분석국 BEA","url":BEA},
        {"name":"한국은행 통계 공표일정","url":BOK},
        {"name":"미국 연준 FOMC 회의 일정 (직접 확인)","url":FED}]
@@ -144,7 +148,44 @@ def parse_bls_table(raw,year,url):
     if not rows: raise ValueError("no valid BLS table rows")
     return rows
 
+def parse_fred_calendar(raw,year,rid,url):
+    # Official aggregator, not evidence that BLS itself was successfully reached.
+    text=raw.decode("utf-8-sig")
+    if not re.search(r"All times are US Central Time",text,re.I):
+        raise ValueError("unknown FRED calendar time zone")
+    wanted=FRED_RELEASES[rid]
+    current=None;out=[]
+    for cells in table(raw):
+        if not cells:continue
+        header=re.fullmatch(r"([A-Za-z]+)\s+([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})(?:\s+Updated)?",cells[0],re.I)
+        if header:
+            day=datetime.strptime(" ".join(header.groups()),"%A %B %d %Y").date()
+            if day.year!=year:raise ValueError("wrong FRED year")
+            current=day
+            continue
+        if len(cells)<2 or cells[1]!=wanted:continue
+        if current is None or not re.fullmatch(r"\d{1,2}:\d{2}\s*(AM|PM)",cells[0],re.I):
+            raise ValueError("FRED event missing time or date")
+        time=datetime.strptime(cells[0],"%I:%M %p").time()
+        dt=datetime.combine(current,time,tzinfo=CT)
+        out.append(item("FRED 주요 일정",wanted,dt,url,key=f"{rid}:{current.isoformat()}"))
+    if not out or len({r["id"] for r in out})!=len(out):
+        raise ValueError("empty or duplicate FRED calendar")
+    return out
+
+def fetch_fred_calendar(now,get):
+    # Four release-specific calendars: narrow scope and at most 8 requests.
+    start=(now-timedelta(days=7)).astimezone(CT)
+    end=(now+timedelta(days=30)).astimezone(CT)
+    rows=[]
+    for year in range(start.year,end.year+1):
+        for rid in FRED_RELEASES:
+            url=f"{FRED_CAL}?rid={rid}&y={year}"
+            rows.extend(parse_fred_calendar(get(url),year,rid,url))
+    return rows
+
 def fetch_calendar(source,now,get):
+    if source=="FRED 주요 일정":return fetch_fred_calendar(now,get)
     if source=="BLS":
         try:
             return parse_bls(get(BLS))
@@ -223,10 +264,20 @@ def combine_calendars(previous,results,now):
         health[source]={"status":state,"count":len(filtered),
                         "lastSuccess":now.isoformat() if state=="ok" else oldhealth.get(source,{}).get("lastSuccess"),
                         "error":None if state=="ok" else str(value)}
-    events=sorted([x for rows in cache.values() for x in rows],key=dt)
+    # Prefer direct BLS events. If BLS is unavailable, show the independently
+    # collected four-release FRED subset and avoid duplicates from the prior cache.
+    fred="FRED 주요 일정"
+    fred_labels={label(name)[0] for name in FRED_RELEASES.values()}
+    visible=[]
+    for source,rows in cache.items():
+        if source==fred and health["BLS"]["status"]=="ok":continue
+        if source=="BLS" and health["BLS"]["status"]!="ok" and health[fred]["status"]=="ok":
+            rows=[r for r in rows if r["label"] not in fred_labels]
+        visible.extend(rows)
+    events=sorted(visible,key=dt)
     return {"calendarBySource":cache,"calendarHealth":health,"economicCalendar":events,
             "calendarChanges":changes[:30],"calendarLinks":LINKS,
-            "calendarCoverage":"공식 일정 · 향후 30일 및 지난 7일 · 자동 수집 실패 시 이전 자료 또는 기한 내 수동 확인 자료 · 연말 다음 해 일정 직접 확인"}
+            "calendarCoverage":"공식 일정 · 향후 30일 및 지난 7일 · BLS 실패 시 FRED의 CPI/PPI/고용/JOLTS 별도 일정 우선, 기타 이전·기한 내 수동 자료 · 출처별 상태 확인"}
 
 def attention_candidates(news,now):
     # This is a queue of headlines to inspect, not confirmed breaking news.
