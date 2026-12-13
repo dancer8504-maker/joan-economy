@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 20:42 KST",
+  "updatedAt": "2026-12-13 22:12 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
+      "fetchedAt": "2026-12-13T22:12:51.806522+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
+      "fetchedAt": "2026-12-13T22:12:51.806522+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
+      "fetchedAt": "2026-12-13T22:12:51.806522+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
+      "fetchedAt": "2026-12-13T22:12:51.806522+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
+      "fetchedAt": "2026-12-13T22:12:51.806522+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
+      "fetchedAt": "2026-12-13T22:12:51.806522+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2331,6 +2331,19 @@
   "version": "1.0",
   "internationalNews": [
     {
+      "title": "I'm choosing Christmas for my son over fixing my tooth pain - I can't afford both",
+      "description": "BBC 경제 | 12-13 16:13 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/c95y1e7zzxdeo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-13T16:13:08+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
       "title": "'Everything seems to be three times dearer' - how to keep Christmas affordable",
       "description": "BBC 경제 | 12-13 16:12 KST | 원문 제목",
       "url": "https://www.bbc.co.uk/news/articles/ckjwj413jdv5o?at_medium=RSS&at_campaign=rss",
@@ -2396,6 +2409,19 @@
       "verification": "단일 출처 · 사실 검증 전"
     },
     {
+      "title": "A £22 pigeon cap reveals how Britain's museums are changing - and embracing 'vibes'",
+      "description": "BBC 경제 | 12-13 09:03 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-13T09:03:30+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
       "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
       "description": "BBC 경제 | 12-12 20:14 KST | 원문 제목",
       "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
@@ -2433,36 +2459,21 @@
       "cacheReason": "older",
       "related": [],
       "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "Lego owner set to take over UK theme park giant",
-      "description": "BBC 경제 | 12-12 16:25 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/cmn50nrwykewo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-12T16:25:38+09:00",
-      "language": "other",
-      "status": "previous",
-      "cacheReason": "older",
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "Recycling centre looking to make Christmas more affordable",
-      "description": "BBC 경제 | 12-12 16:05 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/c65y1zlv5l9eo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-12T16:05:58+09:00",
-      "language": "other",
-      "status": "previous",
-      "cacheReason": "older",
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
     }
   ],
   "newsBySource": {
     "BBC 경제": [
+      {
+        "title": "I'm choosing Christmas for my son over fixing my tooth pain - I can't afford both",
+        "description": "BBC 경제 | 12-13 16:13 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/c95y1e7zzxdeo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-13T16:13:08+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "'Everything seems to be three times dearer' - how to keep Christmas affordable",
         "description": "BBC 경제 | 12-13 16:12 KST | 원문 제목",
@@ -2514,6 +2525,17 @@
         "source": "BBC 경제",
         "owner": "BBC",
         "publishedAt": "2026-12-13T09:27:57+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "A £22 pigeon cap reveals how Britain's museums are changing - and embracing 'vibes'",
+        "description": "BBC 경제 | 12-13 09:03 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-13T09:03:30+09:00",
         "language": "other",
         "status": "ok",
         "cacheReason": null
@@ -4253,6 +4275,28 @@
     ],
     "한국경제": [
       {
+        "title": "택배 재배송비 4000원 결제하려다…270만원 털린 이유",
+        "description": "한국경제 | 12-13 20:28 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/2026121369097",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T20:28:38+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "1년 만에 판이 달라졌다…삼성전자 무서운 추격에 '술렁'",
+        "description": "한국경제 | 12-13 19:52 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/2026121368677",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T19:52:19+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
         "title": "\"韓 데이터센터 건설 환경 꼴찌…큰손 MS 떠나면 산업계 피해\"",
         "description": "한국경제 | 12-13 18:27 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367791",
@@ -4330,7 +4374,7 @@
         "cacheReason": null
       },
       {
-        "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
+        "title": "\"장사법은 딴판인데\"…불황에도 손님 몰리더니 나란히 일냈다",
         "description": "한국경제 | 12-13 18:11 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367291",
         "source": "한국경제",
@@ -4777,8 +4821,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T21:00:02+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "'이거 방송사고야' 했는데 일부러?…20일 만에 1300만뷰 '대박' [류은혁의 유통기한]",
@@ -5934,8 +5978,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T22:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"2030은 저축에 올인, 40대는 사교육비 반으로\"…김경필의 세대별 돈 모으는 법",
@@ -5945,8 +5989,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T21:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "물로 수소 만든다…현대ENG, 보령서 하루 1t 생산기지 구축[짤막영상]",
@@ -6605,42 +6649,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 5,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "count": 7,
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 65,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "한국경제": {
       "status": "ok",
-      "count": 48,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "count": 49,
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 46,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "count": 44,
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     }
   },
   "glossary": [
@@ -8137,7 +8181,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-13",
-      "updatedAt": "2026-12-13 20:42 KST",
+      "updatedAt": "2026-12-13 22:12 KST",
       "news": [
         {
           "title": "개편된 소비자물가 촉각…금통위 의사록도 공개",
@@ -8338,6 +8382,62 @@
           "cacheReason": "older",
           "topic": "기타 경제",
           "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "e0004d95549c718ee7af",
+      "title": "택배 재배송비 4000원 결제하려다…270만원 털린 이유",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T20:28:38+09:00",
+      "lastAt": "2026-12-13T20:28:38+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "택배 재배송비 4000원 결제하려다…270만원 털린 이유",
+          "url": "https://www.hankyung.com/article/2026121369097",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T20:28:38+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "fd6c956b0f234e890aa7",
+      "title": "1년 만에 판이 달라졌다…삼성전자 무서운 추격에 '술렁'",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T19:52:19+09:00",
+      "lastAt": "2026-12-13T19:52:19+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "1년 만에 판이 달라졌다…삼성전자 무서운 추격에 '술렁'",
+          "url": "https://www.hankyung.com/article/2026121368677",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T19:52:19+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
         }
       ],
       "attention": false,
@@ -8653,7 +8753,7 @@
     },
     {
       "id": "eefc0ee5ffb49c58f46f",
-      "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
+      "title": "\"장사법은 딴판인데\"…불황에도 손님 몰리더니 나란히 일냈다",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T18:11:24+09:00",
       "lastAt": "2026-12-13T18:11:24+09:00",
@@ -8664,7 +8764,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
+          "title": "\"장사법은 딴판인데\"…불황에도 손님 몰리더니 나란히 일냈다",
           "url": "https://www.hankyung.com/article/2026121367291",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -9296,6 +9396,34 @@
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
+      "id": "a81d04cba16f703ee891",
+      "title": "I'm choosing Christmas for my son over fixing my tooth pain - I can't afford both",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T16:13:08+09:00",
+      "lastAt": "2026-12-13T16:13:08+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "I'm choosing Christmas for my son over fixing my tooth pain - I can't afford both",
+          "url": "https://www.bbc.co.uk/news/articles/c95y1e7zzxdeo?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-13T16:13:08+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
       "id": "54f3bf32992d1c559d3a",
       "title": "'Everything seems to be three times dearer' - how to keep Christmas affordable",
       "topic": "기타 경제",
@@ -9826,90 +9954,6 @@
       ],
       "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "2717fb664cb4b57fbf21",
-      "title": "[인사] 고용노동부",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T12:35:26+09:00",
-      "lastAt": "2026-12-13T12:35:26+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[인사] 고용노동부",
-          "url": "https://www.yna.co.kr/view/AKR20261213028600530",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T12:35:26+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "b8485ec2f47f570e33c6",
-      "title": "日, 5년간 방위비 1.5배 증대에도 장비 구매 여력 제한 '엄살'",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T12:24:32+09:00",
-      "lastAt": "2026-12-13T12:24:32+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "日, 5년간 방위비 1.5배 증대에도 장비 구매 여력 제한 '엄살'",
-          "url": "https://www.newsis.com/view/NISX20261213_0003906765",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T12:24:32+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "76211ab52776d0dab7e8",
-      "title": "임광현 \"내년 예산 상반기 중 조기 집행…내수 활성화 마중물\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T12:02:09+09:00",
-      "lastAt": "2026-12-13T12:02:09+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "임광현 \"내년 예산 상반기 중 조기 집행…내수 활성화 마중물\"",
-          "url": "https://www.yna.co.kr/view/AKR20261213026200001",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T12:02:09+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     }
   ],
   "topicWatch": [
@@ -10208,15 +10252,7 @@
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
     }
   ],
-  "attentionCandidates": [
-    {
-      "title": "\"채팅방이 이전됩니다\" 무심코 눌렀다간…기업들 '초비상'",
-      "url": "https://www.hankyung.com/article/2026121367931",
-      "source": "한국경제",
-      "publishedAt": "2026-12-13T17:59:41+09:00",
-      "method": "최근 4시간 제목 표현 감지 · 긴급 사실 및 영향 미확인"
-    }
-  ],
+  "attentionCandidates": [],
   "calendarBySource": {
     "BLS": [
       {
@@ -10541,13 +10577,13 @@
     "BEA": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00",
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00",
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00",
       "error": null
     }
   },
@@ -10911,11 +10947,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-13T20:42:50.013266+09:00",
+    "lastSuccess": "2026-12-13T22:12:51.806522+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-13T20:42:50.013266+09:00",
+    "checkedAt": "2026-12-13T22:12:51.806522+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -10959,7 +10995,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 49,
+        "consecutiveFailures": 50,
         "recovered": false
       },
       "일정 · BEA": {
@@ -11361,17 +11397,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     }
   },
   "koreaIndicators": [
@@ -11566,20 +11602,46 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
+      "lastSuccess": "2026-12-13T22:12:51.806522+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "e0004d95549c718ee7af27a9",
+      "url": "https://www.hankyung.com/article/2026121369097",
+      "title": "택배 재배송비 4000원 결제하려다…270만원 털린 이유",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T20:28:38+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "fd6c956b0f234e890aa7a2e5",
+      "url": "https://www.hankyung.com/article/2026121368677",
+      "title": "1년 만에 판이 달라졌다…삼성전자 무서운 추격에 '술렁'",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T19:52:19+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "9d22ca21dae7c03f7a4e8c85",
       "url": "https://www.newsis.com/view/NISX20261213_0003906790",
@@ -11726,14 +11788,14 @@
     {
       "id": "eefc0ee5ffb49c58f46f1a83",
       "url": "https://www.hankyung.com/article/2026121367291",
-      "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
+      "title": "\"장사법은 딴판인데\"…불황에도 손님 몰리더니 나란히 일냈다",
       "source": "한국경제",
       "publishedAt": "2026-12-13T18:11:24+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
       "regions": [
-        "한국"
+        "미분류"
       ]
     },
     {
@@ -12034,6 +12096,19 @@
       "topic": "기타 경제",
       "regions": [
         "한국"
+      ]
+    },
+    {
+      "id": "a81d04cba16f703ee8911807",
+      "url": "https://www.bbc.co.uk/news/articles/c95y1e7zzxdeo?at_campaign=rss&at_medium=RSS",
+      "title": "I'm choosing Christmas for my son over fixing my tooth pain - I can't afford both",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-13T16:13:08+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
       ]
     },
     {
@@ -13014,6 +13089,19 @@
       ]
     },
     {
+      "id": "ea54952d2c4d19f58e8463b3",
+      "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko?at_campaign=rss&at_medium=RSS",
+      "title": "A £22 pigeon cap reveals how Britain's museums are changing - and embracing 'vibes'",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-13T09:03:30+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "유럽"
+      ]
+    },
+    {
       "id": "a9d2043476e5cdd0327a9da4",
       "url": "https://www.hankyung.com/article/2026121142816",
       "title": "노후에 쓰려고 1억 모아놨는데…20년 뒤 성적표에 '충격' [김연지의 연금빌드업]",
@@ -13683,8 +13771,8 @@
       "title": "HUG가 전세보증금 맡아준다…'전월세 안심신탁' 뭐길래[짤막영상]",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T22:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13696,8 +13784,8 @@
       "title": "'손님이 눈치채면 안 돼요'…비즈니스석 커튼 뒤 승무원들의 비밀",
       "source": "한국경제",
       "publishedAt": "2026-12-12T21:00:02+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13709,8 +13797,8 @@
       "title": "\"2030은 저축에 올인, 40대는 사교육비 반으로\"…김경필의 세대별 돈 모으는 법",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T21:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
