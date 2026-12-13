@@ -1,5 +1,5 @@
 """Bounded recent disclosure-title screening, not a finding of misconduct or current trading status."""
-from datetime import date,timedelta
+from datetime import date,datetime,timedelta
 import re
 try:
     from .dart_screen import client,items,parse_day,ymd,MARKETS,SourceError
@@ -22,13 +22,14 @@ def context(screen,now):
             "codes":sorted(r["code"] for r in rows),"from":(now.date()-timedelta(days=13)).isoformat(),
             "through":now.date().isoformat(),"sourceUrl":GUIDE,"version":1}
 def collect(screen,previous,now,key,allowed,get=None):
-    base={**context(screen,now),"status":"unconfigured","events":[]}
+    base={**context(screen,now),"status":"unconfigured","events":[],"checkedAt":now.isoformat()}
     if not allowed or not key:return base
     if screen.get("status")!="ok":return dict(base,status="waiting")
     if all(previous.get(k)==v for k,v in context(screen,now).items()) and previous.get("status")=="ok":
         try:
             validate(previous)
-            return previous
+            age=now-datetime.fromisoformat(previous['checkedAt'])
+            if timedelta(0)<=age<timedelta(hours=3):return previous
         except (ValueError,TypeError,KeyError):pass
     try:
         get=get or client(key,max_seconds=90,timeout=10)
@@ -76,6 +77,8 @@ def validate(d):
     if d.get("version")!=1 or d.get("sourceUrl")!=GUIDE or d.get("status") not in ("unconfigured","waiting","ok","error"):raise ValueError("risk schema")
     codes=d["codes"];rows=d["events"]
     start=date.fromisoformat(d["from"]);end=date.fromisoformat(d["through"])
+    stamp=datetime.fromisoformat(d["checkedAt"])
+    if stamp.tzinfo is None or stamp.date()!=end:raise ValueError("risk checked time")
     if (end-start).days!=13 or not isinstance(codes,list) or len(codes)>5000 or codes!=sorted(set(codes)) or not all(re.fullmatch(r"\d{6}",x) for x in codes):raise ValueError("risk scope")
     if not isinstance(rows,list) or len(rows)>10000 or (d["status"]!="ok" and rows):raise ValueError("risk events")
     receipts=set()
