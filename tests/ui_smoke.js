@@ -280,3 +280,6 @@ assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[1],aptFixture)'),null);
 assert.ok(go('aptComplexView(aptFixture)').includes('가격 변화 판단 보류'));
 assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[0],[aptFixture[0],{...aptFixture[1],status:"previous"}])'),null);
 assert.equal(go('aptGroupChange(aptGroupRows([aptFixture[0],{...aptFixture[1],status:"previous"}])[0],aptFixture)'),null);
+
+assert.ok(go('aptHistoryChart(aptGroupRows(aptFixture)[0],aptFixture)').includes('<svg'));
+assert.ok(go('aptHistoryChart(aptGroupRows(aptFixture)[1],aptFixture)').includes('정상 중앙값 2개월'));

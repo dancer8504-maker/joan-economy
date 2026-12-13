@@ -185,11 +185,11 @@ def query(key,code,kind,month,fetch=fetch_page):
         signatures.add(sig);items+=part
     if len(items)!=total:raise ValueError("incomplete response")
     return aggregate(items,code,kind,month)
-def valid_row(row,now):
+def valid_row(row,now,allowed=None):
     try:
         code,kind,month=(row[k] for k in ("regionCode","kind","month"))
         if any(row[k]!=v for k,v in meta(code,kind,month).items()):return False
-        if (code,kind,month) not in keys(now.date()):return False
+        if (code,kind,month) not in (keys(now.date()) if allowed is None else allowed):return False
         status=row["status"]
         if row.get("errorCategory") is not None and (status not in ("error","previous") or row["errorCategory"] not in ERRORS):return False
         if row.get("errorDetail") is not None and (row.get("errorCategory") not in ERRORS or row["errorDetail"] not in DETAILS):return False
@@ -271,4 +271,69 @@ def collect(previous,now,key,fetch=fetch_page,force_retry=False):
     for kind in TYPES:
         subset=[r for r in rows if r["kind"]==kind]
         print("MOLIT",kind,"status", {v:sum(r["status"]==v for r in subset) for v in ("ok","previous","error","unconfigured")}, "errors", {v:sum(r.get("errorCategory")==v for r in subset) for v in sorted(ERRORS) if any(r.get("errorCategory")==v for r in subset)})
+    return out
+
+def history_keys(today):
+    end=datetime.strptime(months(today)[-1],"%Y%m").date()
+    out=[]
+    for i in range(12):
+        out.append(end.strftime("%Y%m"))
+        end=(end-timedelta(days=1)).replace(day=1)
+    return [(c,"apt",m) for c in REGIONS for m in sorted(out)]
+
+def history_blank(k,status):
+    return dict(meta(*k),status=status,observedAt=None,reportedCount=None,cancelledCount=None,
+                sampleCount=None,invalidPriceCount=None,amountSampleCount=None,invalidAmountCount=None,
+                medianDealManwon=None,medianManwonM2=None)
+
+def history_valid(row,now,allowed):
+    return valid_row(row,now,allowed) and (row["status"] not in ("ok","previous") or "aptGroups" in row)
+
+def collect_history(previous,market,now,key,fetch=fetch_page):
+    # Use the two newly collected comparison months; older months refresh weekly.
+    # Each batch is capped at 50 district-month queries; no individual sale records.
+    wanted=history_keys(now.date())
+    prior=previous.get("aptHistory",{})
+    if not isinstance(prior,dict):prior={}
+    old={(r.get("regionCode"),r.get("kind"),r.get("month")):r for r in prior.get("rows",[]) if isinstance(r,dict) and history_valid(r,now,wanted)}
+    latest={(r["regionCode"],r["kind"],r["month"]):r for r in market["rows"] if r["kind"]=="apt"}
+    day=now.date().isoformat()
+    try:
+        stamp=datetime.fromisoformat(prior.get("attemptAt",""))
+        recent=stamp.tzinfo is not None and timedelta(0)<=now-stamp<timedelta(hours=3)
+    except (TypeError,ValueError):recent=False
+    if not key:
+        rows=[history_blank(k,"unconfigured") for k in wanted]
+        attempt=None
+    else:
+        def needs(k):
+            if k in latest:return False
+            r=old.get(k)
+            if r and r["status"]=="ok":
+                return now-datetime.fromisoformat(r["observedAt"])>=timedelta(days=7)
+            return not recent or r is None
+        pending=[k for k in wanted if needs(k)]
+        def one(k):
+            try:
+                return dict(meta(*k),status="ok",observedAt=now.isoformat(),**query(key,*k,fetch=fetch))
+            except Exception as exc:
+                prev=old.get(k)
+                return dict(prev,status="previous",errorCategory=error_category(exc),errorDetail=error_detail(exc)) if prev and prev["status"] in ("ok","previous") else dict(history_blank(k,"error"),errorCategory=error_category(exc),errorDetail=error_detail(exc))
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            refreshed=dict(zip(pending,pool.map(one,pending)))
+        rows=[]
+        for k in wanted:
+            r=latest.get(k)
+            if r and history_valid(r,now,wanted):
+                rows.append(r)
+            elif r:
+                prev=old.get(k)
+                rows.append(dict(prev,status="previous") if prev and prev["status"] in ("ok","previous") else history_blank(k,"error"))
+            else:
+                rows.append(refreshed.get(k) or old.get(k) or history_blank(k,"error"))
+        attempt=now.isoformat() if pending else prior.get("attemptAt")
+    out={"version":1,"scope":"울산 아파트 12개 계약월","attemptAt":attempt,"rows":rows}
+    if [(r["regionCode"],r["kind"],r["month"]) for r in rows]!=wanted or not all(history_valid(r,now,wanted) for r in rows):
+        raise ValueError("apartment history validation")
+    print("APT_HISTORY",day,{v:sum(r["status"]==v for r in rows) for v in ("ok","previous","error","unconfigured")})
     return out
