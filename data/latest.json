@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-13 10:51 KST",
-  "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 7/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
+  "updatedAt": "2026-12-13 12:01 KST",
+  "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
       "name": "코스피",
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T10:51:51.530637+09:00",
+      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T10:51:51.530637+09:00",
+      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-13T10:51:51.530637+09:00",
+      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T10:51:51.530637+09:00",
+      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T10:51:51.530637+09:00",
+      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-13T10:51:51.530637+09:00",
+      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2062,7 +2062,6 @@
         "industryContext": "수출 비중, 생산지역, 부품 조달 구조에 따라 영향이 다를 수 있습니다.",
         "method": "제목 키워드 분류 및 일반 경제원리 · 기사 요약·사실검증 아님"
       },
-      "storyId": "4eca194ea2b9e449f6e1",
       "headlineType": "보도 제목 · 사실 여부 미검증",
       "primaryReferences": [],
       "evidenceNotice": "주제 관련 공식 자료이며 기사 내용·발언을 검증한 것은 아님",
@@ -2109,12 +2108,12 @@
       ]
     },
     {
-      "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-      "description": "연합뉴스 경제 | 12-13 07:05 KST | 원문 제목",
-      "url": "https://www.yna.co.kr/view/AKR20261212046500002",
-      "source": "연합뉴스 경제",
-      "owner": "Yonhap",
-      "publishedAt": "2026-12-13T07:05:01+09:00",
+      "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+      "description": "뉴시스 경제 | 12-13 11:26 KST | 원문 제목",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906659",
+      "source": "뉴시스 경제",
+      "owner": "Newsis",
+      "publishedAt": "2026-12-13T11:26:00+09:00",
       "language": "ko",
       "status": "ok",
       "cacheReason": null,
@@ -2130,8 +2129,8 @@
         "industryContext": "수출 대금과 수입 원재료 비용, 외화 부채가 동시에 영향을 받을 수 있습니다.",
         "method": "제목 키워드 분류 및 일반 경제원리 · 기사 요약·사실검증 아님"
       },
-      "storyId": "6beda6afc9ed0422ba9a",
-      "headlineType": "보도 제목 · 사실 여부 미검증",
+      "storyId": "6fe61cbe2d5587da4e5c",
+      "headlineType": "전망·가능성 표현 포함",
       "primaryReferences": [],
       "evidenceNotice": "주제 관련 공식 자료이며 기사 내용·발언을 검증한 것은 아님",
       "insight": {
@@ -2183,18 +2182,18 @@
         "check": "현물·기준환율·장중 시세의 시각과 산출 방식을 구분하세요."
       },
       "learningTerms": [
-        "fbc626f7f124c3391b53c9c8",
-        "40f5c8093251f77dd4a5ca8c",
-        "7dbb5ceb4870cdb843a07fec"
+        "7dbb5ceb4870cdb843a07fec",
+        "86a6712d4470ff7d89d6f655",
+        "e30bf984c571cb0c403cccc1"
       ]
     },
     {
-      "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
-      "description": "연합뉴스 경제 | 12-13 05:50 KST | 원문 제목",
-      "url": "https://www.yna.co.kr/view/AKR20261212042200002",
-      "source": "연합뉴스 경제",
-      "owner": "Yonhap",
-      "publishedAt": "2026-12-13T05:50:00+09:00",
+      "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+      "description": "한국경제 | 12-13 10:00 KST | 원문 제목",
+      "url": "https://www.hankyung.com/article/202612125466i",
+      "source": "한국경제",
+      "owner": "Hankyung",
+      "publishedAt": "2026-12-13T10:00:04+09:00",
       "language": "ko",
       "status": "ok",
       "cacheReason": null,
@@ -2210,7 +2209,7 @@
         "industryContext": "기술 투자와 공급망 변화에 대한 기업별 노출 정도를 확인할 필요가 있습니다.",
         "method": "제목 키워드 분류 및 일반 경제원리 · 기사 요약·사실검증 아님"
       },
-      "storyId": "bf529df873074df6e509",
+      "storyId": "6534a3086d47e05adc03",
       "headlineType": "보도 제목 · 사실 여부 미검증",
       "primaryReferences": [],
       "evidenceNotice": "주제 관련 공식 자료이며 기사 내용·발언을 검증한 것은 아님",
@@ -2690,6 +2689,116 @@
     ],
     "유럽중앙은행": [],
     "연합뉴스 경제": [
+      {
+        "title": "그랜드 조선 제주, 육아용품 '유팡' 협업 가족 여행 패키지 선봬",
+        "description": "연합뉴스 경제 | 12-13 11:49 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213024700030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:49:03+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "미국 '중국 부품 세탁' 지적에 차 업계 긴장…통상 불확실성↑",
+        "description": "연합뉴스 경제 | 12-13 11:48 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213024800003",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:48:23+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "신세계면세점, '소비자중심경영' 4회 연속 인증 받아",
+        "description": "연합뉴스 경제 | 12-13 11:27 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213022000030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:27:54+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "현대그린푸드 \"베즐리 크리스마스 케이크 예약 매출 292% 증가\"",
+        "description": "연합뉴스 경제 | 12-13 11:26 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213020200030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:26:22+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "애경산업 루나, 日 '큐텐재팬' 매출 28% 성장…컨실러 호조",
+        "description": "연합뉴스 경제 | 12-13 11:24 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213018500030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:24:23+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "해수부, 수산공익직불금 이달 중순부터 순차 지급",
+        "description": "연합뉴스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261211149300030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:00:05+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "해수부, 어촌뉴딜3.0 개편…시설 조성서 운영·관리 중심으로",
+        "description": "연합뉴스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261211159100030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:00:04+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "송미령 장관, 미국·페루 방문…K푸드 수출 확대·농업협력 강화",
+        "description": "연합뉴스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261211180000030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:00:02+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"기업 3곳 중 2곳 내년 투자계획 미정…2021년 조사 이래 최고\"",
+        "description": "연합뉴스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213013500003",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:00:01+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "[동정] 류진 한국경제인협회 회장, 글로벌 비즈니스 리더스 서밋 참석",
+        "description": "연합뉴스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213018600003",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T11:00:01+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "[연합뉴스 이 시각 헤드라인] - 10:30",
         "description": "연합뉴스 경제 | 12-13 10:30 KST | 원문 제목",
@@ -3936,6 +4045,127 @@
     ],
     "한국경제": [
       {
+        "title": "올겨울 과일 실컷 먹나…겨울비에 우박 쏟아졌는데 '반전' [박상경의 영수증 리뷰]",
+        "description": "한국경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612113906g",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T11:00:04+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "2억 넘는 SUV 내놓더니…제네시스가 확 바꾼 '파격 신차' [최수진의 모빌리티톡]",
+        "description": "한국경제 | 12-13 10:30 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612115034g",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T10:30:01+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "대학생 자녀 등록금 135만원 돌려받으려면…달라진 연말정산",
+        "description": "한국경제 | 12-13 10:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612113806i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T10:00:09+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+        "description": "한국경제 | 12-13 10:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612125466i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T10:00:04+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "재산분할로 받은 50억, 주식 샀다가 손실…40대 여성의 투자 전략",
+        "description": "한국경제 | 12-13 10:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612114447i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T10:00:02+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "노후에 쓰려고 1억 모아놨는데…20년 뒤 성적표에 '충격' [김연지의 연금빌드업]",
+        "description": "한국경제 | 12-13 09:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/2026121142816",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T09:00:09+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "이더리움, 양자컴퓨터 방어 속도…'양자 쇼크' 반전 계기 될까",
+        "description": "한국경제 | 12-13 09:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612115009i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T09:00:03+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "두부 사고 커피 마셨을 뿐인데…12월에만 780만명 털렸다",
+        "description": "한국경제 | 12-13 08:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612125905i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T08:00:06+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "비싸서 먹기 망설였는데…광어보다도 싸진 '겨울 별미' [프라이스&]",
+        "description": "한국경제 | 12-13 08:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612125748i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T08:00:04+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "햇빛으로 돈 버는 마을 늘린다는데…분주해진 한국 기업들",
+        "description": "한국경제 | 12-13 07:32 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612103001i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T07:32:43+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "'맛집 대신 점집 간다고?'…요즘 2030 우르르 몰려간 곳 [박수림의 요즘 여기]",
+        "description": "한국경제 | 12-13 07:30 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612113540g",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-13T07:30:02+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
         "title": "'손님이 눈치채면 안 돼요'…비즈니스석 커튼 뒤 승무원들의 비밀",
         "description": "한국경제 | 12-12 21:00 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/202612113730g",
@@ -3943,8 +4173,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T21:00:02+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "'이거 방송사고야' 했는데 일부러?…20일 만에 1300만뷰 '대박' [류은혁의 유통기한]",
@@ -3954,8 +4184,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T20:00:05+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "너도나도 심더니 '헐값' 됐는데 대반전…'이 과일' 무슨 일이 [프라이스&]",
@@ -3965,8 +4195,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T20:00:02+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "불황에 더 잘 팔렸다…코스트코 '깜짝 실적'에도 웃지 못하는 이유",
@@ -3976,8 +4206,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T19:55:46+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "컵라면이 3900원인데 20만개 팔렸다…성시경 두번째 승부수",
@@ -3987,8 +4217,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T19:20:59+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "일본 사진 올렸다가 뭇매 맞은 김유정…'48만원 점퍼' 알고 보니 [트렌드+]",
@@ -3998,8 +4228,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T16:20:20+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "내년 국민연금 또 오른다는데…'월 300만원' 직장인 얼마나 더 내나",
@@ -4009,8 +4239,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T15:35:47+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "\"집 현관 비번까지 털렸다\"…풀무원 고객 57만명 정보 유출",
@@ -4020,8 +4250,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T15:15:23+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "주담대 한도로 좁아진 상급지 선택지, 이주비 승계로 넓힌다",
@@ -4031,8 +4261,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T15:00:02+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "\"이게 된다고?\" 열일 영상 찍었을 뿐인데…4년차 알바의 '기적' [김소연의 얼굴전략]",
@@ -4042,8 +4272,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T13:00:04+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "무역전쟁이 기업의 미래를 빼앗는 방식 [경제학 산책]﻿",
@@ -4053,8 +4283,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T13:00:03+09:00",
         "language": "ko",
-        "status": "previous",
-        "cacheReason": "source_error"
+        "status": "ok",
+        "cacheReason": null
       },
       {
         "title": "'이재용 장녀' 이원주, 구글 입사…실리콘밸리 본사 근무",
@@ -4065,7 +4295,7 @@
         "publishedAt": "2026-12-12T10:58:13+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "아이들 장난감까지 싹쓸이…어른들의 씁쓸한 '해피밀 쟁탈전' [권용훈의 트렌드워치]",
@@ -4076,7 +4306,7 @@
         "publishedAt": "2026-12-12T10:00:02+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "정의선 '아틀라스' 숨은 주역…\"주가 2배 뛴다\" 파격 전망 [강경주의 테크X]",
@@ -4087,7 +4317,7 @@
         "publishedAt": "2026-12-12T09:30:02+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "글로벌 방산 전문가들 서울 집결…\"유럽 재무장에 K방산 역할 커질 것\"",
@@ -4098,7 +4328,7 @@
         "publishedAt": "2026-12-12T09:14:31+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "코인 해킹당하면 거래소가 물어준다?…무과실 배상책임의 범위[디지털자산법 대해부⑧]",
@@ -4109,7 +4339,7 @@
         "publishedAt": "2026-12-12T09:00:10+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "\"AI도 공장에서 찍어낸다\"…75개 공정 돌리는 中 AI 공장",
@@ -4120,7 +4350,7 @@
         "publishedAt": "2026-12-12T09:00:03+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "\"회사에 주식 팔았다가 날벼락\"…50대 공무원 당황한 이유 [고정삼의 절세GPT]",
@@ -4131,7 +4361,7 @@
         "publishedAt": "2026-12-12T07:30:02+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "특정 질병 걸리면 '자동 산재'…비상 걸린 기업들",
@@ -4142,7 +4372,7 @@
         "publishedAt": "2026-12-12T06:00:06+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "\"감자 좀 외상으로 될까요\"…통장에 20만원 있던 청년의 반전 [권용훈의 직업불만족(族)]",
@@ -4153,7 +4383,7 @@
         "publishedAt": "2026-12-12T06:00:02+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "숨겨왔던 워시의 매파 본능…흔들리는 연말 랠리 기대감 [월가 백브리핑]",
@@ -4164,7 +4394,7 @@
         "publishedAt": "2026-12-12T05:02:36+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "[포토] 쌍둥이 판다 “이젠 안녕”",
@@ -4175,7 +4405,7 @@
         "publishedAt": "2026-12-12T00:32:42+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "\"삼성이 선택한 이유는…\" 마케팅 전문가가 본 '갤럭시 이어폰'",
@@ -4186,7 +4416,7 @@
         "publishedAt": "2026-12-11T20:04:04+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "태광그룹, 케이조선 인수 철회",
@@ -4197,7 +4427,7 @@
         "publishedAt": "2026-12-11T19:47:47+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "조원태 한진그룹 회장, 한진칼 최대주주 되찾아",
@@ -4208,7 +4438,7 @@
         "publishedAt": "2026-12-11T19:37:32+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "이재용 장남 이지호, 美 국적 포기 이어 '위험지역 파병' 자원",
@@ -4219,7 +4449,7 @@
         "publishedAt": "2026-12-11T18:13:41+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "조원태, 한 달 만에 한진칼 최대주주 탈환…호반과 격차 0.36%p",
@@ -4230,7 +4460,7 @@
         "publishedAt": "2026-12-11T18:13:15+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "韓로날드맥도날드하우스 이사에 조원태",
@@ -4241,7 +4471,7 @@
         "publishedAt": "2026-12-11T18:12:57+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "LG공익재단 이사장에 이명관 前원장",
@@ -4252,7 +4482,7 @@
         "publishedAt": "2026-12-11T18:12:24+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "BBQ, K치킨 세계화 공로 대통령 표창",
@@ -4263,7 +4493,7 @@
         "publishedAt": "2026-12-11T18:10:58+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "김정관 산업통상부 장관, 자원경제학회 '에너지대상'",
@@ -4274,7 +4504,7 @@
         "publishedAt": "2026-12-11T18:08:55+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "'최태원의 질문…' 16일 출간, AI시대 한국경제 방향 제시",
@@ -4285,7 +4515,7 @@
         "publishedAt": "2026-12-11T18:07:35+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "[단독] \"'퇴사'하니까 기분 끝내주네\"…2030 직장인은 달랐다",
@@ -4296,7 +4526,7 @@
         "publishedAt": "2026-12-11T18:01:39+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "12일부터 L당 휘발유 1724원·경유 1713원…60원씩 싸진다",
@@ -4307,7 +4537,7 @@
         "publishedAt": "2026-12-11T18:00:02+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "최태원 \"대학 등 AI시티 지정해 실험 계속해야\"",
@@ -4318,7 +4548,7 @@
         "publishedAt": "2026-12-11T17:54:39+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "20대 일자리 사라지는데…6070은 33만개 늘어났다",
@@ -4329,7 +4559,7 @@
         "publishedAt": "2026-12-11T17:53:54+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "올해도 '金징어' 두 달새 가격 2배 뛰어",
@@ -4340,7 +4570,7 @@
         "publishedAt": "2026-12-11T17:53:24+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "180만명이 찾는 '피클', 임직원은 6명에 불과",
@@ -4351,7 +4581,7 @@
         "publishedAt": "2026-12-11T17:45:45+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "\"전례 없는 일\"…2.6조원 과징금 철퇴에 애플 반발",
@@ -4362,7 +4592,7 @@
         "publishedAt": "2026-12-11T17:45:44+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "현대차그룹, 협력사에 8.5조 상생 지원",
@@ -4373,7 +4603,7 @@
         "publishedAt": "2026-12-11T17:40:29+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "한투, 2년 고심 끝에 카디프생명 품었다",
@@ -4384,7 +4614,7 @@
         "publishedAt": "2026-12-11T17:39:43+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "'가성비칩'에 사활 건 빅테크…\"자체칩 출하 85% 급증\"",
@@ -4395,7 +4625,7 @@
         "publishedAt": "2026-12-11T17:39:03+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "'두산 5세' 박상수·상우, ㈜두산 상무로 승진",
@@ -4406,7 +4636,7 @@
         "publishedAt": "2026-12-11T17:38:39+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "'원익 2세' 이규민 부사장으로 승진",
@@ -4417,7 +4647,7 @@
         "publishedAt": "2026-12-11T17:38:18+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "포스코홀딩스, 호주 리튬광산 지분 인수 완료",
@@ -4428,7 +4658,7 @@
         "publishedAt": "2026-12-11T17:37:57+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "하나금융 \"인천 경제단체와 협력 강화\"",
@@ -4439,7 +4669,7 @@
         "publishedAt": "2026-12-11T17:37:49+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "막오른 중기회장 선거, 내달 1일부터 후보 등록",
@@ -4450,7 +4680,7 @@
         "publishedAt": "2026-12-11T17:37:30+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "中, 수출보다 내수·고용 '무게추'…경제 불균형 바로잡는다",
@@ -4461,7 +4691,7 @@
         "publishedAt": "2026-12-11T17:35:43+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "美 의회, 對中 'AI칩·장비 통제' 패키지 입법 예고",
@@ -4472,7 +4702,7 @@
         "publishedAt": "2026-12-11T17:35:14+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "푸틴 \"북극 탄광에 데이터센터 지을 것\"…美 빅테크에 러브콜",
@@ -4483,7 +4713,7 @@
         "publishedAt": "2026-12-11T17:34:08+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "제대로 열 받은 지구…\"내년 역대 가장 덥다\"",
@@ -4494,7 +4724,7 @@
         "publishedAt": "2026-12-11T17:33:50+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "\"반도체, 영업익 90% 쓸어담았다\"…AI 기업 '하드웨어 쏠림'",
@@ -4505,7 +4735,7 @@
         "publishedAt": "2026-12-11T17:23:59+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "여객기만 띄우는 줄 알았더니…\"방산도 잘한다\" 대한항공의 숨은 자신감 [현장+]",
@@ -4516,7 +4746,7 @@
         "publishedAt": "2026-12-11T17:21:30+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "올리브영엔 \"갈아타영\", 유니클로엔 \"고맙제\"…무신사의 '도발'? [영상]",
@@ -4527,7 +4757,7 @@
         "publishedAt": "2026-12-11T17:13:17+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "한·호주 장관 만난 자리서 '고려아연' 등장한 사연",
@@ -4538,7 +4768,7 @@
         "publishedAt": "2026-12-11T17:11:40+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "코렌스 알티엑스, '올해의 산업기술혁신상' 산업통상부 장관상 수상",
@@ -4549,7 +4779,7 @@
         "publishedAt": "2026-12-11T16:47:25+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "[속보] 한화오션 원청 노조 '금속노조 탈퇴안' 부결…찬성률 53.77%",
@@ -4560,7 +4790,7 @@
         "publishedAt": "2026-12-11T16:31:59+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "김정관 산업부 장관, 한국자원경제학회 '에너지산업대상' 수상",
@@ -4571,7 +4801,7 @@
         "publishedAt": "2026-12-11T16:31:21+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "오마하의 현인은 전략을 바꿀 줄 알았다(The Oracle Knew How to Pivot) [이번주 WSJ]",
@@ -4582,7 +4812,7 @@
         "publishedAt": "2026-12-11T16:15:36+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "[포토] 2026 한국국제치과의료기기 전시회... 한자리에 모인 첨단 치과 의료기술",
@@ -4593,7 +4823,7 @@
         "publishedAt": "2026-12-11T16:14:38+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       },
       {
         "title": "부켈레와 기존 국제 질서의 실패(Bukele and the Failure of the Old Order) [이번주 WSJ]",
@@ -4604,10 +4834,109 @@
         "publishedAt": "2026-12-11T16:10:16+09:00",
         "language": "ko",
         "status": "previous",
-        "cacheReason": "source_error"
+        "cacheReason": "older"
       }
     ],
     "뉴시스 경제": [
+      {
+        "title": "美, 멕시코 제조업 관행 부당 판정…\"무역법 301조 대응 조치\"",
+        "description": "뉴시스 경제 | 12-13 11:27 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261213_0003906720",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:27:46+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+        "description": "뉴시스 경제 | 12-13 11:26 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261213_0003906659",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:26:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "내년 개관 국립도시건축박물관 서울에서 미리 만난다",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261213_0003906599",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"어촌 특성에 맞게 세밀 지원\"…해수부, 어촌뉴딜3.0 개편",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261213_0003906579",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "해수부, 소규모어가·어선원에 공익직불금 지급 개시",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261213_0003906588",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "농진청, 차세대 농림위성 개발…현장 활용도 향상 도모",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906292",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "딸기 재배 에너지 부담 낮춘다…농진청, 태양에너지 활용 기술 개발",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906295",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "농촌 일터 안전사고 막는다…농진청, 전문인력·현장 컨설팅 확대",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906290",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "노동감독관 늘리지만…'체불·괴롭힘' 숙련 인력 확보 관건[노동청은 처리 중③]",
+        "description": "뉴시스 경제 | 12-13 11:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906500",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T11:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "트럼프, 임시예산안 정식 서명…美 연방정부 셧다운 모면",
         "description": "뉴시스 경제 | 12-13 10:33 KST | 원문 제목",
@@ -4968,8 +5297,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T11:56:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "서울 마지막 간이역의 변신…폐열차 활용한 이색 카페·철도공원[짤막영상]",
@@ -4979,8 +5308,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T11:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "생활비에 빠듯한 살림, 연말정산 공제 빠뜨리지 않으려면 [양극화 가계부③]",
@@ -4990,8 +5319,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T11:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"강남은 더 빠질 수도\"…서울 집값 하락에도 중저가는 올랐다",
@@ -5001,8 +5330,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-12T10:54:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "고소득층 車구입비 34% 늘릴 때…저소득층은 식비·주거에 절반 쓴다 [양극화 가계부②]",
@@ -5507,43 +5836,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 43,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "count": 53,
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "한국경제": {
-      "status": "error",
-      "count": null,
-      "lastSuccess": "2026-12-13T08:29:00.919783+09:00",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 22,
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 36,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "count": 41,
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     }
   },
   "glossary": [
@@ -7040,7 +7368,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-13",
-      "updatedAt": "2026-12-13 10:51 KST",
+      "updatedAt": "2026-12-13 12:01 KST",
       "news": [
         {
           "title": "\"기준금리 3.5% 넘으면 집값 압박↑\"…전문가가 꼽은 2027년 부동산 변수",
@@ -7057,17 +7385,17 @@
           "status": "ok"
         },
         {
-          "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-          "url": "https://www.yna.co.kr/view/AKR20261212046500002",
-          "source": "연합뉴스 경제",
-          "publishedAt": "2026-12-13T07:05:01+09:00",
+          "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906659",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-13T11:26:00+09:00",
           "status": "ok"
         },
         {
-          "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
-          "url": "https://www.yna.co.kr/view/AKR20261212042200002",
-          "source": "연합뉴스 경제",
-          "publishedAt": "2026-12-13T05:50:00+09:00",
+          "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+          "url": "https://www.hankyung.com/article/202612125466i",
+          "source": "한국경제",
+          "publishedAt": "2026-12-13T10:00:04+09:00",
           "status": "ok"
         },
         {
@@ -7187,7 +7515,7 @@
       "articleCount": 2,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 2,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7200,7 +7528,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         },
         {
           "title": "[연합뉴스 이 시각 헤드라인] - 10:30",
@@ -7211,6 +7539,566 @@
           "publishedAt": "2026-12-12T10:30:00+09:00",
           "status": "previous",
           "cacheReason": "older",
+          "topic": "기타 경제",
+          "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "d8360d91e3f23e7f685b",
+      "title": "그랜드 조선 제주, 육아용품 '유팡' 협업 가족 여행 패키지 선봬",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:49:03+09:00",
+      "lastAt": "2026-12-13T11:49:03+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "그랜드 조선 제주, 육아용품 '유팡' 협업 가족 여행 패키지 선봬",
+          "url": "https://www.yna.co.kr/view/AKR20261213024700030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:49:03+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "6fa0cc88df3d083598a4",
+      "title": "미국 '중국 부품 세탁' 지적에 차 업계 긴장…통상 불확실성↑",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:48:23+09:00",
+      "lastAt": "2026-12-13T11:48:23+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "미국 '중국 부품 세탁' 지적에 차 업계 긴장…통상 불확실성↑",
+          "url": "https://www.yna.co.kr/view/AKR20261213024800003",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:48:23+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "1103164bff297d624e8c",
+      "title": "신세계면세점, '소비자중심경영' 4회 연속 인증 받아",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:27:54+09:00",
+      "lastAt": "2026-12-13T11:27:54+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "신세계면세점, '소비자중심경영' 4회 연속 인증 받아",
+          "url": "https://www.yna.co.kr/view/AKR20261213022000030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:27:54+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "adaf77be34e26bbe89c9",
+      "title": "美, 멕시코 제조업 관행 부당 판정…\"무역법 301조 대응 조치\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:27:46+09:00",
+      "lastAt": "2026-12-13T11:27:46+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "美, 멕시코 제조업 관행 부당 판정…\"무역법 301조 대응 조치\"",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906720",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:27:46+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "d82feec1d2a16c34f126",
+      "title": "현대그린푸드 \"베즐리 크리스마스 케이크 예약 매출 292% 증가\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:26:22+09:00",
+      "lastAt": "2026-12-13T11:26:22+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "현대그린푸드 \"베즐리 크리스마스 케이크 예약 매출 292% 증가\"",
+          "url": "https://www.yna.co.kr/view/AKR20261213020200030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:26:22+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "6fe61cbe2d5587da4e5c",
+      "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+      "topic": "환율·외환",
+      "firstAt": "2026-12-13T11:26:00+09:00",
+      "lastAt": "2026-12-13T11:26:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906659",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:26:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "환율·외환",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "b92aaaaaf7704a0cae3b",
+      "title": "애경산업 루나, 日 '큐텐재팬' 매출 28% 성장…컨실러 호조",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:24:23+09:00",
+      "lastAt": "2026-12-13T11:24:23+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "애경산업 루나, 日 '큐텐재팬' 매출 28% 성장…컨실러 호조",
+          "url": "https://www.yna.co.kr/view/AKR20261213018500030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:24:23+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "b2ca5b7ce03f7ee77a0f",
+      "title": "해수부, 수산공익직불금 이달 중순부터 순차 지급",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:05+09:00",
+      "lastAt": "2026-12-13T11:00:05+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "해수부, 수산공익직불금 이달 중순부터 순차 지급",
+          "url": "https://www.yna.co.kr/view/AKR20261211149300030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:05+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "8f467cbf946f3bd5e829",
+      "title": "올겨울 과일 실컷 먹나…겨울비에 우박 쏟아졌는데 '반전' [박상경의 영수증 리뷰]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:04+09:00",
+      "lastAt": "2026-12-13T11:00:04+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "올겨울 과일 실컷 먹나…겨울비에 우박 쏟아졌는데 '반전' [박상경의 영수증 리뷰]",
+          "url": "https://www.hankyung.com/article/202612113906g",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:04+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "1ece0f9ac61da6eb705a",
+      "title": "해수부, 어촌뉴딜3.0 개편…시설 조성서 운영·관리 중심으로",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:04+09:00",
+      "lastAt": "2026-12-13T11:00:04+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "해수부, 어촌뉴딜3.0 개편…시설 조성서 운영·관리 중심으로",
+          "url": "https://www.yna.co.kr/view/AKR20261211159100030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:04+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "5ede67aa5abb70d09a8f",
+      "title": "송미령 장관, 미국·페루 방문…K푸드 수출 확대·농업협력 강화",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:02+09:00",
+      "lastAt": "2026-12-13T11:00:02+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "송미령 장관, 미국·페루 방문…K푸드 수출 확대·농업협력 강화",
+          "url": "https://www.yna.co.kr/view/AKR20261211180000030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:02+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "b0e5b20ac67bed9554a1",
+      "title": "\"기업 3곳 중 2곳 내년 투자계획 미정…2021년 조사 이래 최고\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:01+09:00",
+      "lastAt": "2026-12-13T11:00:01+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"기업 3곳 중 2곳 내년 투자계획 미정…2021년 조사 이래 최고\"",
+          "url": "https://www.yna.co.kr/view/AKR20261213013500003",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:01+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "9643f0506775d13e0b34",
+      "title": "[동정] 류진 한국경제인협회 회장, 글로벌 비즈니스 리더스 서밋 참석",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:01+09:00",
+      "lastAt": "2026-12-13T11:00:01+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "[동정] 류진 한국경제인협회 회장, 글로벌 비즈니스 리더스 서밋 참석",
+          "url": "https://www.yna.co.kr/view/AKR20261213018600003",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:01+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "5776fabc77c5b1f22879",
+      "title": "농촌 일터 안전사고 막는다…농진청, 전문인력·현장 컨설팅 확대",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "농촌 일터 안전사고 막는다…농진청, 전문인력·현장 컨설팅 확대",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906290",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "1fbda9acde56dc52ec26",
+      "title": "농진청, 차세대 농림위성 개발…현장 활용도 향상 도모",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "농진청, 차세대 농림위성 개발…현장 활용도 향상 도모",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906292",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "9ff60c9d5e99f941f818",
+      "title": "딸기 재배 에너지 부담 낮춘다…농진청, 태양에너지 활용 기술 개발",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "딸기 재배 에너지 부담 낮춘다…농진청, 태양에너지 활용 기술 개발",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906295",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "635d7e5da2e3dc6bbd47",
+      "title": "노동감독관 늘리지만…'체불·괴롭힘' 숙련 인력 확보 관건[노동청은 처리 중③]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "노동감독관 늘리지만…'체불·괴롭힘' 숙련 인력 확보 관건[노동청은 처리 중③]",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906500",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "4ffe0d8f43724fb0758a",
+      "title": "\"어촌 특성에 맞게 세밀 지원\"…해수부, 어촌뉴딜3.0 개편",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"어촌 특성에 맞게 세밀 지원\"…해수부, 어촌뉴딜3.0 개편",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906579",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "913f4539361fe2a04f90",
+      "title": "해수부, 소규모어가·어선원에 공익직불금 지급 개시",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "해수부, 소규모어가·어선원에 공익직불금 지급 개시",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906588",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "40d111ff804018721823",
+      "title": "내년 개관 국립도시건축박물관 서울에서 미리 만난다",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T11:00:00+09:00",
+      "lastAt": "2026-12-13T11:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "내년 개관 국립도시건축박물관 서울에서 미리 만난다",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906599",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T11:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
           "topic": "기타 경제",
           "newlyObserved": true
         }
@@ -7227,7 +8115,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7237,6 +8125,34 @@
           "owner": "Newsis",
           "language": "ko",
           "publishedAt": "2026-12-13T10:33:28+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "1f193a2738eb0b2da604",
+      "title": "2억 넘는 SUV 내놓더니…제네시스가 확 바꾼 '파격 신차' [최수진의 모빌리티톡]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T10:30:01+09:00",
+      "lastAt": "2026-12-13T10:30:01+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "2억 넘는 SUV 내놓더니…제네시스가 확 바꾼 '파격 신차' [최수진의 모빌리티톡]",
+          "url": "https://www.hankyung.com/article/202612115034g",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T10:30:01+09:00",
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
@@ -7255,7 +8171,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7268,7 +8184,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7283,7 +8199,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7296,7 +8212,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7311,7 +8227,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7324,7 +8240,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7339,7 +8255,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7349,6 +8265,90 @@
           "owner": "Yonhap",
           "language": "ko",
           "publishedAt": "2026-12-13T10:10:58+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "bd47035e7c8b762614e5",
+      "title": "대학생 자녀 등록금 135만원 돌려받으려면…달라진 연말정산",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T10:00:09+09:00",
+      "lastAt": "2026-12-13T10:00:09+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "대학생 자녀 등록금 135만원 돌려받으려면…달라진 연말정산",
+          "url": "https://www.hankyung.com/article/202612113806i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T10:00:09+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "6534a3086d47e05adc03",
+      "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+      "topic": "산업·기술",
+      "firstAt": "2026-12-13T10:00:04+09:00",
+      "lastAt": "2026-12-13T10:00:04+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+          "url": "https://www.hankyung.com/article/202612125466i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T10:00:04+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "산업·기술",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "50bf4a8fa52941099812",
+      "title": "재산분할로 받은 50억, 주식 샀다가 손실…40대 여성의 투자 전략",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T10:00:02+09:00",
+      "lastAt": "2026-12-13T10:00:02+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "재산분할로 받은 50억, 주식 샀다가 손실…40대 여성의 투자 전략",
+          "url": "https://www.hankyung.com/article/202612114447i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T10:00:02+09:00",
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
@@ -7367,7 +8367,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7380,7 +8380,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7395,7 +8395,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7408,7 +8408,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7423,7 +8423,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7436,7 +8436,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7451,7 +8451,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7464,7 +8464,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7479,7 +8479,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7492,7 +8492,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7507,7 +8507,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7520,7 +8520,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7535,7 +8535,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7548,7 +8548,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7563,7 +8563,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7573,6 +8573,34 @@
           "owner": "Yonhap",
           "language": "ko",
           "publishedAt": "2026-12-13T09:11:22+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "a9d2043476e5cdd0327a",
+      "title": "노후에 쓰려고 1억 모아놨는데…20년 뒤 성적표에 '충격' [김연지의 연금빌드업]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T09:00:09+09:00",
+      "lastAt": "2026-12-13T09:00:09+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "노후에 쓰려고 1억 모아놨는데…20년 뒤 성적표에 '충격' [김연지의 연금빌드업]",
+          "url": "https://www.hankyung.com/article/2026121142816",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T09:00:09+09:00",
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
@@ -7591,7 +8619,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7601,6 +8629,34 @@
           "owner": "Yonhap",
           "language": "ko",
           "publishedAt": "2026-12-13T09:00:08+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "500859518a2938fa7889",
+      "title": "이더리움, 양자컴퓨터 방어 속도…'양자 쇼크' 반전 계기 될까",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T09:00:03+09:00",
+      "lastAt": "2026-12-13T09:00:03+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "이더리움, 양자컴퓨터 방어 속도…'양자 쇼크' 반전 계기 될까",
+          "url": "https://www.hankyung.com/article/202612115009i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T09:00:03+09:00",
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
@@ -7619,7 +8675,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7632,7 +8688,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7647,7 +8703,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7660,7 +8716,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7675,7 +8731,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7688,7 +8744,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7703,7 +8759,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7716,7 +8772,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7731,7 +8787,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7744,7 +8800,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7773,6 +8829,62 @@
           "cacheReason": null,
           "topic": "기타 경제",
           "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "fae38dad7c7da6c5ac9f",
+      "title": "두부 사고 커피 마셨을 뿐인데…12월에만 780만명 털렸다",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T08:00:06+09:00",
+      "lastAt": "2026-12-13T08:00:06+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "두부 사고 커피 마셨을 뿐인데…12월에만 780만명 털렸다",
+          "url": "https://www.hankyung.com/article/202612125905i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T08:00:06+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "54f12e9eea7663ee5140",
+      "title": "비싸서 먹기 망설였는데…광어보다도 싸진 '겨울 별미' [프라이스&]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T08:00:04+09:00",
+      "lastAt": "2026-12-13T08:00:04+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "비싸서 먹기 망설였는데…광어보다도 싸진 '겨울 별미' [프라이스&]",
+          "url": "https://www.hankyung.com/article/202612125748i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T08:00:04+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
         }
       ],
       "attention": false,
@@ -7857,6 +8969,62 @@
           "cacheReason": null,
           "topic": "기타 경제",
           "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "d82abec289db66bfb8c0",
+      "title": "햇빛으로 돈 버는 마을 늘린다는데…분주해진 한국 기업들",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T07:32:43+09:00",
+      "lastAt": "2026-12-13T07:32:43+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "햇빛으로 돈 버는 마을 늘린다는데…분주해진 한국 기업들",
+          "url": "https://www.hankyung.com/article/202612103001i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T07:32:43+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "1edde57e74e88b95e36f",
+      "title": "'맛집 대신 점집 간다고?'…요즘 2030 우르르 몰려간 곳 [박수림의 요즘 여기]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T07:30:02+09:00",
+      "lastAt": "2026-12-13T07:30:02+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "'맛집 대신 점집 간다고?'…요즘 2030 우르르 몰려간 곳 [박수림의 요즘 여기]",
+          "url": "https://www.hankyung.com/article/202612113540g",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-13T07:30:02+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
         }
       ],
       "attention": false,
@@ -7973,846 +9141,6 @@
       ],
       "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5d0987e5f42fe87b6d25",
-      "title": "형편 어려울수록 '읽기' 약해…하위 25% 학생 4명 중 1명은 '저성취'",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:01:00+09:00",
-      "lastAt": "2026-12-13T07:01:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "형편 어려울수록 '읽기' 약해…하위 25% 학생 4명 중 1명은 '저성취'",
-          "url": "https://www.newsis.com/view/NISX20261209_0003902363",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:01:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "6f829aa746591ce86d21",
-      "title": "'15년째 빈집 방치' 대전 공동관리아파트 개발계획 또 해넘긴다",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:00:08+09:00",
-      "lastAt": "2026-12-13T07:00:08+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'15년째 빈집 방치' 대전 공동관리아파트 개발계획 또 해넘긴다",
-          "url": "https://www.yna.co.kr/view/AKR20261211131600063",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:00:08+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "4b59bf9e34b61b6c0180",
-      "title": "기획처 직원들이 뽑은 '닮고 싶은 상사'에 김명중·김정애",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:00:05+09:00",
-      "lastAt": "2026-12-13T07:00:05+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "기획처 직원들이 뽑은 '닮고 싶은 상사'에 김명중·김정애",
-          "url": "https://www.yna.co.kr/view/AKR20261212045800002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:00:05+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "e91ad8459c5b0ff85e8e",
-      "title": "올해 건설사 폐업 5000곳 육박…20년 만에 최악의 한파",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:00:00+09:00",
-      "lastAt": "2026-12-13T07:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "올해 건설사 폐업 5000곳 육박…20년 만에 최악의 한파",
-          "url": "https://www.newsis.com/view/NISX20261211_0003905138",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "366155824d7a4484f3f5",
-      "title": "일자리 70% 책임지는 서비스업, 성장기여도 '0'…서발법은 15년째 표류 [세쓸통]",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:00:00+09:00",
-      "lastAt": "2026-12-13T07:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "일자리 70% 책임지는 서비스업, 성장기여도 '0'…서발법은 15년째 표류 [세쓸통]",
-          "url": "https://www.newsis.com/view/NISX20261212_0003906491",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "373957f8ee7385f9a5ea",
-      "title": "농협금융 회장 최종 후보군에 금감원 임원 포함…이해충돌 우려",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:37:00+09:00",
-      "lastAt": "2026-12-13T06:37:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "농협금융 회장 최종 후보군에 금감원 임원 포함…이해충돌 우려",
-          "url": "https://www.yna.co.kr/view/AKR20261212047800002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:37:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "f130859e5030a7ff7769",
-      "title": "회계사시험 AI 부정 차단…스마트기기 금지·10년 응시제한 검토",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:33:00+09:00",
-      "lastAt": "2026-12-13T06:33:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "회계사시험 AI 부정 차단…스마트기기 금지·10년 응시제한 검토",
-          "url": "https://www.yna.co.kr/view/AKR20261212044000002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:33:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "53d4715feedbde971117",
-      "title": "비트코인 폭락에 저가매수?…'대량보유' 스트래티지 등에 자금유입",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:30:01+09:00",
-      "lastAt": "2026-12-13T06:30:01+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "비트코인 폭락에 저가매수?…'대량보유' 스트래티지 등에 자금유입",
-          "url": "https://www.yna.co.kr/view/AKR20261212028000008",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:30:01+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "dbc9ea7dfae20cdf23e4",
-      "title": "조정 장세속 소외업종 '반짝'…K팝·바이오·2차전지 ETF 반등",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:25:01+09:00",
-      "lastAt": "2026-12-13T06:25:01+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "조정 장세속 소외업종 '반짝'…K팝·바이오·2차전지 ETF 반등",
-          "url": "https://www.yna.co.kr/view/AKR20261212024500008",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:25:01+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5f9d04d08bd17caaefde",
-      "title": "아이폰 듀오 참전에도 갈길 먼 폴더블 대중화…\"200만원의 벽\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:15:00+09:00",
-      "lastAt": "2026-12-13T06:15:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "아이폰 듀오 참전에도 갈길 먼 폴더블 대중화…\"200만원의 벽\"",
-          "url": "https://www.yna.co.kr/view/AKR20261212036200017",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:15:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "73fb20a5f88f7bf8d40e",
-      "title": "의무공개매수제 손질 속도 내는데…금융입법은 제동",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:13:00+09:00",
-      "lastAt": "2026-12-13T06:13:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "의무공개매수제 손질 속도 내는데…금융입법은 제동",
-          "url": "https://www.yna.co.kr/view/AKR20261212044400002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:13:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "05347b2644b9941a8730",
-      "title": "'저PBR 공표' 효과? 주가 평균 4.7%↑…주주환원 기업은 16% '쑥'",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:10:00+09:00",
-      "lastAt": "2026-12-13T06:10:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'저PBR 공표' 효과? 주가 평균 4.7%↑…주주환원 기업은 16% '쑥'",
-          "url": "https://www.yna.co.kr/view/AKR20261212030500008",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:10:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "c3b387992bb60c0cf954",
-      "title": "[뉴시스 선정 2026 국제 10대뉴스⑨] 美, 마두로 체포·축출…돈로주의 논란",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:08:00+09:00",
-      "lastAt": "2026-12-13T06:08:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[뉴시스 선정 2026 국제 10대뉴스⑨] 美, 마두로 체포·축출…돈로주의 논란",
-          "url": "https://www.newsis.com/view/NISX20261211_0003905016",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:08:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "4eca194ea2b9e449f6e1",
-      "title": "[뉴시스 선정 2026 국제 10대뉴스④] 美 대법원 제동 뚫은 트럼프 관세",
-      "topic": "무역·통상",
-      "firstAt": "2026-12-13T06:03:00+09:00",
-      "lastAt": "2026-12-13T06:03:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[뉴시스 선정 2026 국제 10대뉴스④] 美 대법원 제동 뚫은 트럼프 관세",
-          "url": "https://www.newsis.com/view/NISX20261211_0003905366",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:03:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "무역·통상",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "b65e422704db44f5f7df",
-      "title": "또다시 '5천피' 턱걸이…美기술주 반등에 저가매수 유입되나",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:00:02+09:00",
-      "lastAt": "2026-12-13T06:00:02+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "또다시 '5천피' 턱걸이…美기술주 반등에 저가매수 유입되나",
-          "url": "https://www.yna.co.kr/view/AKR20261212029000008",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:00:02+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "25e3ecf5d09990297db7",
-      "title": "강남권 냉기, 외곽·경기 남부 온기…내년 집값 차별화 계속되나[2027 부동산 전망②]",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:00:00+09:00",
-      "lastAt": "2026-12-13T06:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "강남권 냉기, 외곽·경기 남부 온기…내년 집값 차별화 계속되나[2027 부동산 전망②]",
-          "url": "https://www.newsis.com/view/NISX20261211_0003905272",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "b73f53cec300296968c4",
-      "title": "배달앱 수수료 규제법 연내 입법 무산…'15% 상한제' 이해 충돌",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T06:00:00+09:00",
-      "lastAt": "2026-12-13T06:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "배달앱 수수료 규제법 연내 입법 무산…'15% 상한제' 이해 충돌",
-          "url": "https://www.yna.co.kr/view/AKR20261212026100030",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T06:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "f204bcc3bd12be869a3b",
-      "title": "[통합 대한항공 D-4] ④ 아시아나 마일리지 10년간 그대로 사용",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:55:07+09:00",
-      "lastAt": "2026-12-13T05:55:07+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[통합 대한항공 D-4] ④ 아시아나 마일리지 10년간 그대로 사용",
-          "url": "https://www.yna.co.kr/view/AKR20261211145600003",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:55:07+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "46896ea88971f7d7e17c",
-      "title": "한국 국민부담률 26.2%로 반등…OECD 38개국 중 32위",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:53:21+09:00",
-      "lastAt": "2026-12-13T05:53:21+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "한국 국민부담률 26.2%로 반등…OECD 38개국 중 32위",
-          "url": "https://www.yna.co.kr/view/AKR20261212045500002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:53:21+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "9e08f4a307fca24ac835",
-      "title": "한국 재산 관련 세수 비중 OECD 1위…부동산 보유세는 12위",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:53:11+09:00",
-      "lastAt": "2026-12-13T05:53:11+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "한국 재산 관련 세수 비중 OECD 1위…부동산 보유세는 12위",
-          "url": "https://www.yna.co.kr/view/AKR20261212030900002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:53:11+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "e71e227f1888f7cdbaae",
-      "title": "부동산이 가른 자산 격차…경기 84% 뛸 때 대구는 3%↑",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:53:02+09:00",
-      "lastAt": "2026-12-13T05:53:02+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "부동산이 가른 자산 격차…경기 84% 뛸 때 대구는 3%↑",
-          "url": "https://www.yna.co.kr/view/AKR20261212043300002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:53:02+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "6d831d7bafb7fa30e8d4",
-      "title": "'부익부' 심화…상위 20%가 전체 순자산 65.5% 차지",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:53:01+09:00",
-      "lastAt": "2026-12-13T05:53:01+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'부익부' 심화…상위 20%가 전체 순자산 65.5% 차지",
-          "url": "https://www.yna.co.kr/view/AKR20261211179500002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:53:01+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "bf529df873074df6e509",
-      "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
-      "topic": "산업·기술",
-      "firstAt": "2026-12-13T05:50:00+09:00",
-      "lastAt": "2026-12-13T05:50:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
-          "url": "https://www.yna.co.kr/view/AKR20261212042200002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:50:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "산업·기술",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5a44e99884711efaa22f",
-      "title": "[일문일답] 국토장관 \"중국산 테슬라 FSD, 자료 받아야 안전성 검토\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:31:30+09:00",
-      "lastAt": "2026-12-13T05:31:30+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[일문일답] 국토장관 \"중국산 테슬라 FSD, 자료 받아야 안전성 검토\"",
-          "url": "https://www.yna.co.kr/view/AKR20261212045000003",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:31:30+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "9207fc5e20d24534931f",
-      "title": "국토장관 \"내년 예산 44%가 공적주택…정책은 결국 예산\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:31:20+09:00",
-      "lastAt": "2026-12-13T05:31:20+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "국토장관 \"내년 예산 44%가 공적주택…정책은 결국 예산\"",
-          "url": "https://www.yna.co.kr/view/AKR20261212045100003",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:31:20+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "1478b603231e59f58e29",
-      "title": "국토장관 \"서울 주택시장 아직 안정 아냐…공급속도 획기적으로\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:31:10+09:00",
-      "lastAt": "2026-12-13T05:31:10+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "국토장관 \"서울 주택시장 아직 안정 아냐…공급속도 획기적으로\"",
-          "url": "https://www.yna.co.kr/view/AKR20261212042100003",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:31:10+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "a9c5eab59d54f4075485",
-      "title": "\"농축산 가격 안정이 물가 잡았다\"…물가상승률 3개월 연속 둔화",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T05:31:04+09:00",
-      "lastAt": "2026-12-13T05:31:04+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "\"농축산 가격 안정이 물가 잡았다\"…물가상승률 3개월 연속 둔화",
-          "url": "https://www.yna.co.kr/view/AKR20261212046700030",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T05:31:04+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "79ad659f853f907f6781",
-      "title": "\"GTX 호재 믿고 집 사도 될까\"…부동산 전문가가 '신중론' 펼친 이유",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T00:00:00+09:00",
-      "lastAt": "2026-12-13T00:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "\"GTX 호재 믿고 집 사도 될까\"…부동산 전문가가 '신중론' 펼친 이유",
-          "url": "https://www.newsis.com/view/NISX20261211_0003904814",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T00:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "d3f99a376f4a41d6418a",
-      "title": "'불법업소 논란' 대성 310억 빌딩…장기 보유 끝 시세 보니 '대반전'",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T00:00:00+09:00",
-      "lastAt": "2026-12-13T00:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'불법업소 논란' 대성 310억 빌딩…장기 보유 끝 시세 보니 '대반전'",
-          "url": "https://www.newsis.com/view/NISX20261211_0003905276",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T00:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5879fcd94dcbe8d49059",
-      "title": "'나인투식스' 박민영의 이웃들…BTS 뷔·박서준·차은우·아이유·지드래곤",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T00:00:00+09:00",
-      "lastAt": "2026-12-13T00:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'나인투식스' 박민영의 이웃들…BTS 뷔·박서준·차은우·아이유·지드래곤",
-          "url": "https://www.newsis.com/view/NISX20261212_0003906522",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T00:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     }
   ],
   "topicWatch": [
@@ -8838,13 +9166,19 @@
     },
     {
       "topic": "무역·통상",
-      "articleCount": 1,
+      "articleCount": 2,
       "articles": [
         {
           "title": "[뉴시스 선정 2026 국제 10대뉴스④] 美 대법원 제동 뚫은 트럼프 관세",
           "source": "뉴시스 경제",
           "publishedAt": "2026-12-13T06:03:00+09:00",
           "url": "https://www.newsis.com/view/NISX20261211_0003905366"
+        },
+        {
+          "title": "무역전쟁이 기업의 미래를 빼앗는 방식 [경제학 산책]﻿",
+          "source": "한국경제",
+          "publishedAt": "2026-12-12T13:00:03+09:00",
+          "url": "https://www.hankyung.com/article/202612099722i"
         }
       ],
       "score": 8,
@@ -8852,8 +9186,14 @@
     },
     {
       "topic": "환율·외환",
-      "articleCount": 1,
+      "articleCount": 2,
       "articles": [
+        {
+          "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-13T11:26:00+09:00",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906659"
+        },
         {
           "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
           "source": "연합뉴스 경제",
@@ -8866,8 +9206,14 @@
     },
     {
       "topic": "산업·기술",
-      "articleCount": 2,
+      "articleCount": 3,
       "articles": [
+        {
+          "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+          "source": "한국경제",
+          "publishedAt": "2026-12-13T10:00:04+09:00",
+          "url": "https://www.hankyung.com/article/202612125466i"
+        },
         {
           "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
           "source": "연합뉴스 경제",
@@ -9008,8 +9354,8 @@
     {
       "code": "005930",
       "topic": "환율·외환",
-      "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-      "url": "https://www.yna.co.kr/view/AKR20261212046500002",
+      "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906659",
       "positiveIf": "외화 매출의 원화 환산액 증가 가능",
       "negativeIf": "외화 조달비·환헤지 비용 증가 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -9017,8 +9363,8 @@
     {
       "code": "005380",
       "topic": "환율·외환",
-      "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-      "url": "https://www.yna.co.kr/view/AKR20261212046500002",
+      "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906659",
       "positiveIf": "외화 매출의 원화 환산액 증가 가능",
       "negativeIf": "외화 원재료·현지 비용 증가 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -9026,8 +9372,8 @@
     {
       "code": "003490",
       "topic": "환율·외환",
-      "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-      "url": "https://www.yna.co.kr/view/AKR20261212046500002",
+      "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906659",
       "positiveIf": "원화 강세 시 외화 연료비·부채 부담 완화 가능",
       "negativeIf": "원화 약세 시 외화 비용 부담 증가 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -9035,8 +9381,8 @@
     {
       "code": "005930",
       "topic": "산업·기술",
-      "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
-      "url": "https://www.yna.co.kr/view/AKR20261212042200002",
+      "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+      "url": "https://www.hankyung.com/article/202612125466i",
       "positiveIf": "제품 수요 증가 시 사업 기회 확대 가능",
       "negativeIf": "설비투자 비용·경쟁 심화 부담 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -9044,8 +9390,8 @@
     {
       "code": "000660",
       "topic": "산업·기술",
-      "title": "가계부채 비율 80% 목표 조기 달성…반도체 특수 빼면 88%",
-      "url": "https://www.yna.co.kr/view/AKR20261212042200002",
+      "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+      "url": "https://www.hankyung.com/article/202612125466i",
       "positiveIf": "메모리 수요 증가 시 사업 기회 확대 가능",
       "negativeIf": "공급 과잉·투자비용 증가 부담 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -9069,15 +9415,7 @@
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
     }
   ],
-  "attentionCandidates": [
-    {
-      "title": "잡히지 않는 전셋값, 줄어드는 입주 물량…내년 세입자들 '비상'[2027 부동산 전망③]",
-      "url": "https://www.newsis.com/view/NISX20261211_0003905826",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-13T08:00:00+09:00",
-      "method": "최근 4시간 제목 표현 감지 · 긴급 사실 및 영향 미확인"
-    }
-  ],
+  "attentionCandidates": [],
   "calendarBySource": {
     "BLS": [
       {
@@ -9257,6 +9595,19 @@
         "previousValue": null,
         "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
         "status": "scheduled"
+      },
+      {
+        "id": "4867ea321fb6e7fea1183b31",
+        "source": "BEA",
+        "title": "U.S. International Trade in Goods and Services, November 2026",
+        "label": "무역·대외거래",
+        "importance": "중간",
+        "scheduledAt": "2027-01-07T22:30:00+09:00",
+        "sourceUrl": "https://www.bea.gov/news/schedule/next-year",
+        "actual": null,
+        "previousValue": null,
+        "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+        "status": "scheduled"
       }
     ],
     "BOK": [
@@ -9388,14 +9739,14 @@
     },
     "BEA": {
       "status": "ok",
-      "count": 6,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00",
+      "count": 7,
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00",
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00",
       "error": null
     }
   },
@@ -9680,6 +10031,19 @@
       "status": "previous"
     },
     {
+      "id": "4867ea321fb6e7fea1183b31",
+      "source": "BEA",
+      "title": "U.S. International Trade in Goods and Services, November 2026",
+      "label": "무역·대외거래",
+      "importance": "중간",
+      "scheduledAt": "2027-01-07T22:30:00+09:00",
+      "sourceUrl": "https://www.bea.gov/news/schedule/next-year",
+      "actual": null,
+      "previousValue": null,
+      "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
+      "status": "scheduled"
+    },
+    {
       "id": "9ead53e656a795c726b8de7d",
       "source": "BLS",
       "title": "미국 고용보고서 (2026년 12월)",
@@ -9746,11 +10110,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-13T10:51:51.530637+09:00",
+    "lastSuccess": "2026-12-13T12:01:19.037881+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-13T10:51:51.530637+09:00",
+    "checkedAt": "2026-12-13T12:01:19.037881+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -9773,9 +10137,9 @@
         "recovered": false
       },
       "뉴스 · 한국경제": {
-        "status": "error",
-        "consecutiveFailures": 1,
-        "recovered": false
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": true
       },
       "뉴스 · 뉴시스 경제": {
         "status": "ok",
@@ -9794,7 +10158,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 38,
+        "consecutiveFailures": 39,
         "recovered": false
       },
       "일정 · BEA": {
@@ -9901,11 +10265,82 @@
         "status": "ok",
         "consecutiveFailures": 0,
         "recovered": false
+      },
+      "DART · 재무": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "DART · 영업현금흐름": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "DART · 공시 제목": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "지역 부동산 · 아파트": {
+        "status": "unconfigured",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "지역 부동산 · 토지": {
+        "status": "unconfigured",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "지역 부동산 · 공장·창고": {
+        "status": "unconfigured",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 아파트 매매가격지수 변동률": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 아파트 실거래가격지수 변동률": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 오피스텔 매매가격지수 변동률": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 아파트 매매거래호수": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 아파트 전세가격지수 변동률": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 지가변동률": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 중대형상가 임대가격지수 변동률": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
+      },
+      "전국 부동산 · 토지 매매거래 필지수": {
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": false
       }
     },
-    "degraded": 2,
-    "unconfigured": 6,
-    "method": "수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"
+    "degraded": 1,
+    "unconfigured": 9,
+    "pending": 0,
+    "method": "출처·분석 단위별 수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"
   },
   "macroIndicators": [
     {
@@ -10125,17 +10560,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     }
   },
   "koreaIndicators": [
@@ -10330,26 +10765,300 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T10:51:51.530637+09:00"
+      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "d8360d91e3f23e7f685b13b8",
+      "url": "https://www.yna.co.kr/view/AKR20261213024700030",
+      "title": "그랜드 조선 제주, 육아용품 '유팡' 협업 가족 여행 패키지 선봬",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:49:03+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "6fa0cc88df3d083598a4b039",
+      "url": "https://www.yna.co.kr/view/AKR20261213024800003",
+      "title": "미국 '중국 부품 세탁' 지적에 차 업계 긴장…통상 불확실성↑",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:48:23+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미국",
+        "중국"
+      ]
+    },
+    {
+      "id": "1103164bff297d624e8c0958",
+      "url": "https://www.yna.co.kr/view/AKR20261213022000030",
+      "title": "신세계면세점, '소비자중심경영' 4회 연속 인증 받아",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:27:54+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "adaf77be34e26bbe89c9e85b",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906720",
+      "title": "美, 멕시코 제조업 관행 부당 판정…\"무역법 301조 대응 조치\"",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:27:46+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "d82feec1d2a16c34f126b80b",
+      "url": "https://www.yna.co.kr/view/AKR20261213020200030",
+      "title": "현대그린푸드 \"베즐리 크리스마스 케이크 예약 매출 292% 증가\"",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:26:22+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "6fe61cbe2d5587da4e5c1526",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906659",
+      "title": "\"1500원대 다시 보기 어려울 수도\"…전문가 분석한 환율 전망",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:26:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "환율·외환",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "b92aaaaaf7704a0cae3b58a1",
+      "url": "https://www.yna.co.kr/view/AKR20261213018500030",
+      "title": "애경산업 루나, 日 '큐텐재팬' 매출 28% 성장…컨실러 호조",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:24:23+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "b2ca5b7ce03f7ee77a0f18e3",
+      "url": "https://www.yna.co.kr/view/AKR20261211149300030",
+      "title": "해수부, 수산공익직불금 이달 중순부터 순차 지급",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:00:05+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "8f467cbf946f3bd5e829775b",
+      "url": "https://www.hankyung.com/article/202612113906g",
+      "title": "올겨울 과일 실컷 먹나…겨울비에 우박 쏟아졌는데 '반전' [박상경의 영수증 리뷰]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T11:00:04+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "1ece0f9ac61da6eb705a8e83",
+      "url": "https://www.yna.co.kr/view/AKR20261211159100030",
+      "title": "해수부, 어촌뉴딜3.0 개편…시설 조성서 운영·관리 중심으로",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:00:04+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "5ede67aa5abb70d09a8f4e84",
+      "url": "https://www.yna.co.kr/view/AKR20261211180000030",
+      "title": "송미령 장관, 미국·페루 방문…K푸드 수출 확대·농업협력 강화",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:00:02+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미국"
+      ]
+    },
+    {
+      "id": "b0e5b20ac67bed9554a19f82",
+      "url": "https://www.yna.co.kr/view/AKR20261213013500003",
+      "title": "\"기업 3곳 중 2곳 내년 투자계획 미정…2021년 조사 이래 최고\"",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:00:01+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "9643f0506775d13e0b340810",
+      "url": "https://www.yna.co.kr/view/AKR20261213018600003",
+      "title": "[동정] 류진 한국경제인협회 회장, 글로벌 비즈니스 리더스 서밋 참석",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T11:00:01+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "한국"
+      ]
+    },
+    {
+      "id": "40d111ff80401872182332f7",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906599",
+      "title": "내년 개관 국립도시건축박물관 서울에서 미리 만난다",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "4ffe0d8f43724fb0758a158c",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906579",
+      "title": "\"어촌 특성에 맞게 세밀 지원\"…해수부, 어촌뉴딜3.0 개편",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "913f4539361fe2a04f9094be",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906588",
+      "title": "해수부, 소규모어가·어선원에 공익직불금 지급 개시",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "1fbda9acde56dc52ec261b1b",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906292",
+      "title": "농진청, 차세대 농림위성 개발…현장 활용도 향상 도모",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "9ff60c9d5e99f941f81834be",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906295",
+      "title": "딸기 재배 에너지 부담 낮춘다…농진청, 태양에너지 활용 기술 개발",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "5776fabc77c5b1f22879a7be",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906290",
+      "title": "농촌 일터 안전사고 막는다…농진청, 전문인력·현장 컨설팅 확대",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "635d7e5da2e3dc6bbd47f7ce",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906500",
+      "title": "노동감독관 늘리지만…'체불·괴롭힘' 숙련 인력 확보 관건[노동청은 처리 중③]",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T11:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "dfb589d51b62b893e170e18a",
       "url": "https://www.newsis.com/view/NISX20261213_0003906680",
       "title": "트럼프, 임시예산안 정식 서명…美 연방정부 셧다운 모면",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-13T10:33:28+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "1f193a2738eb0b2da604ead8",
+      "url": "https://www.hankyung.com/article/202612115034g",
+      "title": "2억 넘는 SUV 내놓더니…제네시스가 확 바꾼 '파격 신차' [최수진의 모빌리티톡]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T10:30:01+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -10415,6 +11124,45 @@
       "title": "세븐일레븐, 연말 맞아 글로벌 디저트 7종 할인",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-13T10:10:58+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "bd47035e7c8b762614e50c11",
+      "url": "https://www.hankyung.com/article/202612113806i",
+      "title": "대학생 자녀 등록금 135만원 돌려받으려면…달라진 연말정산",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T10:00:09+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "6534a3086d47e05adc038f11",
+      "url": "https://www.hankyung.com/article/202612125466i",
+      "title": "'보석'인 줄만 알았는데…반도체 판 바꿀 '꿈의 소재' 되나",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T10:00:04+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "산업·기술",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "50bf4a8fa529410998125fb4",
+      "url": "https://www.hankyung.com/article/202612114447i",
+      "title": "재산분할로 받은 50억, 주식 샀다가 손실…40대 여성의 투자 전략",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T10:00:02+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -10527,11 +11275,37 @@
       ]
     },
     {
+      "id": "a9d2043476e5cdd0327a9da4",
+      "url": "https://www.hankyung.com/article/2026121142816",
+      "title": "노후에 쓰려고 1억 모아놨는데…20년 뒤 성적표에 '충격' [김연지의 연금빌드업]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T09:00:09+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
       "id": "fe6d5defdb7b8a2b53bd7c34",
       "url": "https://www.yna.co.kr/view/AKR20261211128100054",
       "title": "전남대, 글로컬사업 학술교수에도 총장 정책보좌 업무 맡겨",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-13T09:00:08+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "500859518a2938fa7889ff47",
+      "url": "https://www.hankyung.com/article/202612115009i",
+      "title": "이더리움, 양자컴퓨터 방어 속도…'양자 쇼크' 반전 계기 될까",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T09:00:03+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -10618,6 +11392,32 @@
       ]
     },
     {
+      "id": "fae38dad7c7da6c5ac9f1224",
+      "url": "https://www.hankyung.com/article/202612125905i",
+      "title": "두부 사고 커피 마셨을 뿐인데…12월에만 780만명 털렸다",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T08:00:06+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "54f12e9eea7663ee5140a664",
+      "url": "https://www.hankyung.com/article/202612125748i",
+      "title": "비싸서 먹기 망설였는데…광어보다도 싸진 '겨울 별미' [프라이스&]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T08:00:04+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
       "id": "b8c5256364e7f66ba7af4b38",
       "url": "https://www.yna.co.kr/view/AKR20261212048200002",
       "title": "수은, 연말 맞아 청년·난치성질환자에 12억5천만원 후원",
@@ -10662,6 +11462,32 @@
       "title": "전기 보낼 길 막혀 年 3000억…동서울변환소 결국 특별법 [전력 갈림길①]",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-13T08:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "d82abec289db66bfb8c01f2f",
+      "url": "https://www.hankyung.com/article/202612103001i",
+      "title": "햇빛으로 돈 버는 마을 늘린다는데…분주해진 한국 기업들",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T07:32:43+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "한국"
+      ]
+    },
+    {
+      "id": "1edde57e74e88b95e36f1166",
+      "url": "https://www.hankyung.com/article/202612113540g",
+      "title": "'맛집 대신 점집 간다고?'…요즘 2030 우르르 몰려간 곳 [박수림의 요즘 여기]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-13T07:30:02+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -11126,6 +11952,19 @@
       ]
     },
     {
+      "id": "fa065413d7e47f8c73106375",
+      "url": "https://www.hankyung.com/article/202612113730g",
+      "title": "'손님이 눈치채면 안 돼요'…비즈니스석 커튼 뒤 승무원들의 비밀",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T21:00:02+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
       "id": "255cd4a0e3ed8eb830c9f296",
       "url": "https://www.newsis.com/view/NISX20261207_0003899042",
       "title": "\"2030은 저축에 올인, 40대는 사교육비 반으로\"…김경필의 세대별 돈 모으는 법",
@@ -11144,6 +11983,58 @@
       "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
       "source": "BBC 경제",
       "publishedAt": "2026-12-12T20:14:55+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "92ab0db92f2b687c56c83f23",
+      "url": "https://www.hankyung.com/article/202612115395i",
+      "title": "'이거 방송사고야' 했는데 일부러?…20일 만에 1300만뷰 '대박' [류은혁의 유통기한]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T20:00:05+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "28877a4c091b9fc297778a54",
+      "url": "https://www.hankyung.com/article/202612125740i",
+      "title": "너도나도 심더니 '헐값' 됐는데 대반전…'이 과일' 무슨 일이 [프라이스&]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T20:00:02+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "a1d7b960b5593df5eb56ec18",
+      "url": "https://www.hankyung.com/article/2026121259397",
+      "title": "불황에 더 잘 팔렸다…코스트코 '깜짝 실적'에도 웃지 못하는 이유",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T19:55:46+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "fb62531b1e92a2fdcc103960",
+      "url": "https://www.hankyung.com/article/2026121259157",
+      "title": "컵라면이 3900원인데 20만개 팔렸다…성시경 두번째 승부수",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T19:20:59+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -11256,6 +12147,19 @@
       ]
     },
     {
+      "id": "705fd483675bd569c2df4f8e",
+      "url": "https://www.hankyung.com/article/2026121258477",
+      "title": "일본 사진 올렸다가 뭇매 맞은 김유정…'48만원 점퍼' 알고 보니 [트렌드+]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T16:20:20+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "일본"
+      ]
+    },
+    {
       "id": "1a5181290b9873caf2742ab4",
       "url": "https://www.bbc.co.uk/news/articles/c65y1zlv5l9eo?at_campaign=rss&at_medium=RSS",
       "title": "Recycling centre looking to make Christmas more affordable",
@@ -11282,11 +12186,50 @@
       ]
     },
     {
+      "id": "f1ef761a1f92f1e7c8ecb2d4",
+      "url": "https://www.hankyung.com/article/2026121258297",
+      "title": "내년 국민연금 또 오른다는데…'월 300만원' 직장인 얼마나 더 내나",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T15:35:47+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
       "id": "7a8db80c5794f209e490320e",
       "url": "https://www.yna.co.kr/view/AKR20261212036100055",
       "title": "전북대, '서울대 10개 만들기' 추가 선정 촉구 서명운동 나선다",
       "source": "연합뉴스 경제",
       "publishedAt": "2026-12-12T15:22:59+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "cc0ff935fd27f4a936df9e92",
+      "url": "https://www.hankyung.com/article/2026121258247",
+      "title": "\"집 현관 비번까지 털렸다\"…풀무원 고객 57만명 정보 유출",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T15:15:23+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "5bc54f59b06a00c752fac4c7",
+      "url": "https://www.hankyung.com/article/202612099656i",
+      "title": "주담대 한도로 좁아진 상급지 선택지, 이주비 승계로 넓힌다",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T15:00:02+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -11347,6 +12290,32 @@
       ]
     },
     {
+      "id": "e620e7789b78154283869245",
+      "url": "https://www.hankyung.com/article/202612114294g",
+      "title": "\"이게 된다고?\" 열일 영상 찍었을 뿐인데…4년차 알바의 '기적' [김소연의 얼굴전략]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T13:00:04+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "487c2f8fbe195a7bbf57a197",
+      "url": "https://www.hankyung.com/article/202612099722i",
+      "title": "무역전쟁이 기업의 미래를 빼앗는 방식 [경제학 산책]﻿",
+      "source": "한국경제",
+      "publishedAt": "2026-12-12T13:00:03+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "무역·통상",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
       "id": "5b260c13adae30094a7a7e05",
       "url": "https://www.yna.co.kr/view/AKR20261211175700002",
       "title": "[코인프리즘] 가상자산 시장에 눈 돌리는 핀테크·은행·증권사",
@@ -11404,8 +12373,8 @@
       "title": "95주 만에 꺾인 서울 집값…전문가 \"내년 말까지 강남 불패 없다\"",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T11:56:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11417,8 +12386,8 @@
       "title": "서울 마지막 간이역의 변신…폐열차 활용한 이색 카페·철도공원[짤막영상]",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T11:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11430,165 +12399,9 @@
       "title": "생활비에 빠듯한 살림, 연말정산 공제 빠뜨리지 않으려면 [양극화 가계부③]",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-12T11:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "e684f2101b2b3b76077d8d1c",
-      "url": "https://www.newsis.com/view/NISX20261212_0003906241",
-      "title": "\"강남은 더 빠질 수도\"…서울 집값 하락에도 중저가는 올랐다",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-12T10:54:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "fa065413d7e47f8c73106375",
-      "url": "https://www.hankyung.com/article/202612113730g",
-      "title": "'손님이 눈치채면 안 돼요'…비즈니스석 커튼 뒤 승무원들의 비밀",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T21:00:02+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "92ab0db92f2b687c56c83f23",
-      "url": "https://www.hankyung.com/article/202612115395i",
-      "title": "'이거 방송사고야' 했는데 일부러?…20일 만에 1300만뷰 '대박' [류은혁의 유통기한]",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T20:00:05+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "28877a4c091b9fc297778a54",
-      "url": "https://www.hankyung.com/article/202612125740i",
-      "title": "너도나도 심더니 '헐값' 됐는데 대반전…'이 과일' 무슨 일이 [프라이스&]",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T20:00:02+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "a1d7b960b5593df5eb56ec18",
-      "url": "https://www.hankyung.com/article/2026121259397",
-      "title": "불황에 더 잘 팔렸다…코스트코 '깜짝 실적'에도 웃지 못하는 이유",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T19:55:46+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "fb62531b1e92a2fdcc103960",
-      "url": "https://www.hankyung.com/article/2026121259157",
-      "title": "컵라면이 3900원인데 20만개 팔렸다…성시경 두번째 승부수",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T19:20:59+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "705fd483675bd569c2df4f8e",
-      "url": "https://www.hankyung.com/article/2026121258477",
-      "title": "일본 사진 올렸다가 뭇매 맞은 김유정…'48만원 점퍼' 알고 보니 [트렌드+]",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T16:20:20+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "일본"
-      ]
-    },
-    {
-      "id": "f1ef761a1f92f1e7c8ecb2d4",
-      "url": "https://www.hankyung.com/article/2026121258297",
-      "title": "내년 국민연금 또 오른다는데…'월 300만원' 직장인 얼마나 더 내나",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T15:35:47+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "cc0ff935fd27f4a936df9e92",
-      "url": "https://www.hankyung.com/article/2026121258247",
-      "title": "\"집 현관 비번까지 털렸다\"…풀무원 고객 57만명 정보 유출",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T15:15:23+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "5bc54f59b06a00c752fac4c7",
-      "url": "https://www.hankyung.com/article/202612099656i",
-      "title": "주담대 한도로 좁아진 상급지 선택지, 이주비 승계로 넓힌다",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T15:00:02+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "e620e7789b78154283869245",
-      "url": "https://www.hankyung.com/article/202612114294g",
-      "title": "\"이게 된다고?\" 열일 영상 찍었을 뿐인데…4년차 알바의 '기적' [김소연의 얼굴전략]",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T13:00:04+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "487c2f8fbe195a7bbf57a197",
-      "url": "https://www.hankyung.com/article/202612099722i",
-      "title": "무역전쟁이 기업의 미래를 빼앗는 방식 [경제학 산책]﻿",
-      "source": "한국경제",
-      "publishedAt": "2026-12-12T13:00:03+09:00",
-      "status": "previous",
-      "cacheReason": "source_error",
-      "topic": "무역·통상",
       "regions": [
         "미분류"
       ]
@@ -11600,7 +12413,20 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T10:58:13+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "e684f2101b2b3b76077d8d1c",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906241",
+      "title": "\"강남은 더 빠질 수도\"…서울 집값 하락에도 중저가는 올랐다",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-12T10:54:00+09:00",
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11665,7 +12491,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T10:00:02+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11717,7 +12543,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T09:30:02+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11730,7 +12556,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T09:14:31+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "유럽"
@@ -11756,7 +12582,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T09:00:10+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11769,7 +12595,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T09:00:03+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11860,7 +12686,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T07:30:02+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -11990,7 +12816,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T06:00:06+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12003,7 +12829,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T06:00:02+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12055,7 +12881,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T05:02:36+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미국"
@@ -12133,7 +12959,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-12T00:32:42+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12263,7 +13089,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T20:04:04+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12289,7 +13115,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T19:47:47+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12328,7 +13154,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T19:37:32+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12446,7 +13272,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:13:41+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12459,7 +13285,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:13:15+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12472,7 +13298,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:12:57+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12485,7 +13311,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:12:24+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12511,7 +13337,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:10:58+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12537,7 +13363,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:08:55+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12550,7 +13376,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:07:35+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "한국"
@@ -12576,7 +13402,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:01:39+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12589,7 +13415,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T18:00:02+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12641,7 +13467,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:54:39+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12654,7 +13480,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:53:54+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12667,7 +13493,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:53:24+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12706,7 +13532,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:45:45+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12719,7 +13545,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:45:44+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12732,7 +13558,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:40:29+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12745,7 +13571,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:39:43+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12758,7 +13584,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:39:03+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12771,7 +13597,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:38:39+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12784,7 +13610,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:38:18+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12797,7 +13623,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:37:57+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12810,7 +13636,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:37:49+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12823,7 +13649,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:37:30+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12836,7 +13662,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:35:43+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12849,7 +13675,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:35:14+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12875,7 +13701,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:34:08+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12888,7 +13714,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:33:50+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12927,7 +13753,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:23:59+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "산업·기술",
       "regions": [
         "미분류"
@@ -12953,7 +13779,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:21:30+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -12992,7 +13818,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:13:17+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13005,7 +13831,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T17:11:40+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13148,7 +13974,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T16:47:25+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13239,7 +14065,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T16:31:59+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13265,7 +14091,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T16:31:21+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "한국"
@@ -13330,7 +14156,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T16:15:36+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13343,7 +14169,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T16:14:38+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "한국"
@@ -13369,7 +14195,7 @@
       "source": "한국경제",
       "publishedAt": "2026-12-11T16:10:16+09:00",
       "status": "previous",
-      "cacheReason": "source_error",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
