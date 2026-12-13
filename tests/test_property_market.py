@@ -87,3 +87,17 @@ class Property(unittest.TestCase):
         c=collect({"propertyMarket":b},NOW+timedelta(hours=3),"key",success)
         self.assertEqual(calls,["land"]*10)
         self.assertTrue(all(r["status"]=="ok" for r in c["rows"]))
+
+    def test_manual_retry_and_safe_reason(self):
+        def denied(*a):
+            return b"<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode><returnAuthMsg>secret</returnAuthMsg></cmmMsgHeader></OpenAPI_ServiceResponse>"
+        a=collect({},NOW,"key",denied)
+        self.assertTrue(all(r["errorDetail"]=="api_30" for r in a["rows"]))
+        b=collect({"propertyMarket":a},NOW+timedelta(minutes=1),"key",lambda k,c,t,m,p:xml(c,m),force_retry=True)
+        self.assertTrue(all(r["status"]=="ok" for r in b["rows"]))
+        self.assertTrue(all("errorDetail" not in r for r in b["rows"]))
+    def test_migration_retries_old_failure(self):
+        a=collect({},NOW,"key",lambda *args: b"invalid")
+        a.pop("collectionRevision")
+        b=collect({"propertyMarket":a},NOW+timedelta(minutes=1),"key",lambda k,c,t,m,p:xml(c,m))
+        self.assertTrue(all(r["status"]=="ok" for r in b["rows"]))
