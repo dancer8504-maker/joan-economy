@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from scripts.dart_risk import collect,validate
 NOW=datetime(2026,12,13,tzinfo=timezone.utc)
 SCREEN={"status":"ok","period":"2026-09-30","attemptDay":"2026-12-12","rows":[{"code":"000250","corp":"00128546","market":"코스닥"}]}
@@ -31,3 +31,10 @@ class RiskTest(unittest.TestCase):
             if d["status"]=="000":d["list"]=[dict(ROW,rcept_no="20261210000001")]
             return d
         self.assertEqual(collect(SCREEN,{},NOW,"key",True,wrong)["status"],"error")
+
+    def test_stale_cache_refresh(self):
+        old=collect(SCREEN,{},NOW,"key",True,get)
+        later=NOW+timedelta(hours=4)
+        new=collect(SCREEN,old,later,"key",True,lambda *_:{"status":"013"})
+        self.assertEqual(new["checkedAt"],later.isoformat())
+        self.assertEqual(new["events"],[])
