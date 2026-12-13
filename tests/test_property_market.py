@@ -101,3 +101,34 @@ class Property(unittest.TestCase):
         a.pop("collectionRevision")
         b=collect({"propertyMarket":a},NOW+timedelta(minutes=1),"key",lambda k,c,t,m,p:xml(c,m))
         self.assertTrue(all(r["status"]=="ok" for r in b["rows"]))
+
+    def test_complex_groups_exact_area_and_location(self):
+        raw=xml("31200","202610",n=6).decode()
+        raw=raw.replace("<item>","<item><umdNm>송정동</umdNm><jibun>123</jibun><aptNm>가상단지</aptNm><buildYear>2020</buildYear>")
+        raw=raw.replace("<excluUseAr>80</excluUseAr>","<excluUseAr>84.91</excluUseAr>",3)
+        r=query("key","31200","apt","202610",lambda *a:raw.encode())
+        self.assertEqual(len(r["aptGroups"]["groups"]),2)
+        self.assertEqual({g["area"] for g in r["aptGroups"]["groups"]},{"80","84.91"})
+        self.assertTrue(all(g["medianManwon"]==40000 and g["count"]==3 for g in r["aptGroups"]["groups"]))
+        self.assertEqual(r["aptGroups"]["unassignedCount"],0)
+        raw=raw.replace("<jibun>123</jibun>","<jibun>456</jibun>",1)
+        r=query("key","31200","apt","202610",lambda *a:raw.encode())
+        self.assertEqual(len(r["aptGroups"]["groups"]),3)
+        self.assertTrue(all(g["medianManwon"] is None for g in r["aptGroups"]["groups"] if g["count"]<3))
+    def test_complex_missing_and_cancel(self):
+        r=query("key","31200","apt","202610",lambda *a:xml("31200","202610",cancel=True))
+        self.assertEqual(r["aptGroups"],{"groups":[],"unassignedCount":5})
+    def test_complex_count_validation_and_migration(self):
+        a=collect({},NOW,"key",lambda k,c,t,m,p:xml(c,m))
+        a["rows"][0]["aptGroups"]["unassignedCount"]=999
+        with self.assertRaises(ValueError):validate(a,NOW)
+        a=collect({},NOW,"key",lambda k,c,t,m,p:xml(c,m))
+        for r in a["rows"]:
+            r.pop("aptGroups",None)
+        calls=[]
+        def fetch(k,c,t,m,p):
+            calls.append(t)
+            return xml(c,m)
+        b=collect({"propertyMarket":a},NOW+timedelta(minutes=1),"key",fetch)
+        self.assertEqual(calls,["apt"]*10)
+        self.assertTrue(all("aptGroups" in r for r in b["rows"] if r["kind"]=="apt"))
