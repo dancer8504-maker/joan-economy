@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 19:42 KST",
+  "updatedAt": "2026-12-13 20:42 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:42:04.464076+09:00",
+      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:42:04.464076+09:00",
+      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:42:04.464076+09:00",
+      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:42:04.464076+09:00",
+      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:42:04.464076+09:00",
+      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:42:04.464076+09:00",
+      "fetchedAt": "2026-12-13T20:42:50.013266+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2403,8 +2403,8 @@
       "owner": "BBC",
       "publishedAt": "2026-12-12T20:14:55+09:00",
       "language": "other",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "related": [],
       "verification": "단일 출처 · 사실 검증 전"
     },
@@ -2526,8 +2526,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-12T20:14:55+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Free kids' Christmas events at 'challenging time'",
@@ -4330,7 +4330,7 @@
         "cacheReason": null
       },
       {
-        "title": "대형마트 죽 쑤는데 '8조 잭팟'…코스트코가 눈 돌린 곳",
+        "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
         "description": "한국경제 | 12-13 18:11 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367291",
         "source": "한국경제",
@@ -4788,8 +4788,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T20:00:05+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "너도나도 심더니 '헐값' 됐는데 대반전…'이 과일' 무슨 일이 [프라이스&]",
@@ -4799,8 +4799,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T20:00:02+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "불황에 더 잘 팔렸다…코스트코 '깜짝 실적'에도 웃지 못하는 이유",
@@ -4810,8 +4810,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T19:55:46+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "컵라면이 3900원인데 20만개 팔렸다…성시경 두번째 승부수",
@@ -6605,42 +6605,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 6,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "count": 5,
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 65,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "한국경제": {
       "status": "ok",
-      "count": 50,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "count": 48,
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 46,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     }
   },
   "glossary": [
@@ -8137,7 +8137,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-13",
-      "updatedAt": "2026-12-13 19:42 KST",
+      "updatedAt": "2026-12-13 20:42 KST",
       "news": [
         {
           "title": "개편된 소비자물가 촉각…금통위 의사록도 공개",
@@ -8653,7 +8653,7 @@
     },
     {
       "id": "eefc0ee5ffb49c58f46f",
-      "title": "대형마트 죽 쑤는데 '8조 잭팟'…코스트코가 눈 돌린 곳",
+      "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T18:11:24+09:00",
       "lastAt": "2026-12-13T18:11:24+09:00",
@@ -8664,7 +8664,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "대형마트 죽 쑤는데 '8조 잭팟'…코스트코가 눈 돌린 곳",
+          "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
           "url": "https://www.hankyung.com/article/2026121367291",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -10541,13 +10541,13 @@
     "BEA": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00",
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00",
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00",
       "error": null
     }
   },
@@ -10911,11 +10911,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-13T19:42:04.464076+09:00",
+    "lastSuccess": "2026-12-13T20:42:50.013266+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-13T19:42:04.464076+09:00",
+    "checkedAt": "2026-12-13T20:42:50.013266+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -10959,7 +10959,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 48,
+        "consecutiveFailures": 49,
         "recovered": false
       },
       "일정 · BEA": {
@@ -11361,17 +11361,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     }
   },
   "koreaIndicators": [
@@ -11566,17 +11566,17 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:42:04.464076+09:00"
+      "lastSuccess": "2026-12-13T20:42:50.013266+09:00"
     }
   },
   "searchIndex": [
@@ -11726,14 +11726,14 @@
     {
       "id": "eefc0ee5ffb49c58f46f1a83",
       "url": "https://www.hankyung.com/article/2026121367291",
-      "title": "대형마트 죽 쑤는데 '8조 잭팟'…코스트코가 눈 돌린 곳",
+      "title": "연회비 내고 발품까지 파는데…한국서 '8조 대박' 난 이유",
       "source": "한국경제",
       "publishedAt": "2026-12-13T18:11:24+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
       "regions": [
-        "미분류"
+        "한국"
       ]
     },
     {
@@ -13722,8 +13722,8 @@
       "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
       "source": "BBC 경제",
       "publishedAt": "2026-12-12T20:14:55+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13735,8 +13735,8 @@
       "title": "'이거 방송사고야' 했는데 일부러?…20일 만에 1300만뷰 '대박' [류은혁의 유통기한]",
       "source": "한국경제",
       "publishedAt": "2026-12-12T20:00:05+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13748,8 +13748,8 @@
       "title": "너도나도 심더니 '헐값' 됐는데 대반전…'이 과일' 무슨 일이 [프라이스&]",
       "source": "한국경제",
       "publishedAt": "2026-12-12T20:00:02+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -13761,8 +13761,8 @@
       "title": "불황에 더 잘 팔렸다…코스트코 '깜짝 실적'에도 웃지 못하는 이유",
       "source": "한국경제",
       "publishedAt": "2026-12-12T19:55:46+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -37034,7 +37034,7 @@
         "note": "코"
       }
     ],
-    "checkedAt": "2026-12-13T17:30:54.604457+09:00"
+    "checkedAt": "2026-12-13T20:42:50.013266+09:00"
   },
   "dartCashflow": {
     "version": 1,
