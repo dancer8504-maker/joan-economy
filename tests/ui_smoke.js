@@ -278,5 +278,5 @@ assert.equal(go('aptGroupRows(aptFixture).length'),2);
 assert.equal(go('Math.round(aptGroupChange(aptGroupRows(aptFixture)[0],aptFixture))'),10);
 assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[1],aptFixture)'),null);
 assert.ok(go('aptComplexView(aptFixture)').includes('가격 변화 판단 보류'));
-assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[0],[aptFixture[0],{...aptFixture[1],status:"previous"}])')!==null,true); // actual source states carried in grouped values
+assert.equal(go('aptGroupChange(aptGroupRows(aptFixture)[0],[aptFixture[0],{...aptFixture[1],status:"previous"}])'),null);
 assert.equal(go('aptGroupChange(aptGroupRows([aptFixture[0],{...aptFixture[1],status:"previous"}])[0],aptFixture)'),null);
