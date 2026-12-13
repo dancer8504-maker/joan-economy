@@ -15,10 +15,13 @@ BASE="https://apis.data.go.kr/1613000/"
 PAGE_SIZE=1000
 MAX_PAGES=5
 MIN_SAMPLE=5
+COLLECTION_REVISION=2
+DETAILS={'key_format','http_401','http_403','http_429','api_20','api_21','api_22','api_30','api_31','api_32'}
 ERRORS={'authorization','quota','upstream','network','response','validation'}
 class APIError(ValueError):
-    def __init__(self,category):
+    def __init__(self,category,detail=None):
         self.category=category
+        self.detail=detail if detail in DETAILS else None
         super().__init__(category)
 def error_category(exc):
     if isinstance(exc,APIError):return exc.category
@@ -29,6 +32,12 @@ def error_category(exc):
     if isinstance(exc,(URLError,TimeoutError,OSError)):return 'network'
     if isinstance(exc,ET.ParseError):return 'response'
     return 'validation'
+def error_detail(exc):
+    if isinstance(exc,APIError):return exc.detail
+    if isinstance(exc,HTTPError):
+        detail="http_"+str(exc.code)
+        return detail if detail in DETAILS else None
+    return None
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
@@ -50,9 +59,10 @@ def normalized_key(key):
     # urlencode then encodes the parameter exactly once. Never log either form.
     key=key.strip()
     if "%" in key:
-        if re.search(r"%(?![0-9a-fA-F]{2})",key):raise APIError("authorization")
-        key=unquote(key,errors="strict")
-    if not re.fullmatch(r"[A-Za-z0-9+/=_-]+",key):raise APIError("authorization")
+        if re.search(r"%(?![0-9a-fA-F]{2})",key):raise APIError("authorization","key_format")
+        try:key=unquote(key,errors="strict")
+        except UnicodeError:raise APIError("authorization","key_format") from None
+    if not re.fullmatch(r"[A-Za-z0-9+/=_-]+",key):raise APIError("authorization","key_format")
     return key
 def fetch_page(key,code,kind,month,page):
     svc=TYPES[kind][1]
@@ -70,7 +80,7 @@ def parse_page(raw,page):
     if root.tag!="response" or result not in ("00","000"):
         code=result.lstrip("0")
         # Publish an allowlisted category only, never response body or URL.
-        raise APIError("authorization" if code in ("20","21","30","31","32") else "quota" if code=="22" else "upstream" if code in ("1","2","3","4","5","12","99") else "response")
+        raise APIError("authorization" if code in ("20","21","30","31","32") else "quota" if code=="22" else "upstream" if code in ("1","2","3","4","5","12","99") else "response","api_"+code)
     body=root.find("body")
     if body is None:raise ValueError("missing body")
     total=int(body.findtext("totalCount","-1"))
@@ -131,6 +141,7 @@ def valid_row(row,now):
         if (code,kind,month) not in keys(now.date()):return False
         status=row["status"]
         if row.get("errorCategory") is not None and (status not in ("error","previous") or row["errorCategory"] not in ERRORS):return False
+        if row.get("errorDetail") is not None and (row.get("errorCategory") not in ERRORS or row["errorDetail"] not in DETAILS):return False
         cols=("reportedCount","cancelledCount","sampleCount","invalidPriceCount","amountSampleCount","invalidAmountCount")
         v=row["medianManwonM2"]
         amount=row["medianDealManwon"]
@@ -164,7 +175,7 @@ def validate(snapshot,now):
         if stamp.tzinfo is None or stamp>now or stamp.date().isoformat()!=snapshot.get("attemptDay"):raise ValueError("property attempt timestamp")
     if snapshot.get("attemptDay")!=now.date().isoformat() and snapshot.get("attemptDay") is not None:
         raise ValueError("property attempt day")
-def collect(previous,now,key,fetch=fetch_page):
+def collect(previous,now,key,fetch=fetch_page,force_retry=False):
     wanted=keys(now.date())
     prior=previous.get("propertyMarket",{})
     if not isinstance(prior,dict):prior={}
@@ -172,17 +183,19 @@ def collect(previous,now,key,fetch=fetch_page):
     def blank(k,status):
         return dict(meta(*k),status=status,observedAt=None,reportedCount=None,cancelledCount=None,sampleCount=None,invalidPriceCount=None,amountSampleCount=None,invalidAmountCount=None,medianDealManwon=None,medianManwonM2=None)
     day=now.date().isoformat()
+    stamp=None
     if not key:
         rows=[blank(k,"unconfigured") for k in wanted];attempt=None
     elif prior.get("attemptDay")==day and set(old)==set(wanted) and all(r["status"]=="ok" for r in old.values()):
         rows=[old[k] for k in wanted];attempt=day
+        stamp=prior.get("attemptAt")
     else:
         # Keep successful same-day observations; retry failed slots only.
         # Bound repeated unsuccessful requests to one batch per three hours,
         # unless migrating from the old snapshot without a receipt.
         try:
             last=datetime.fromisoformat(prior.get("attemptAt",""))
-            recent=last.tzinfo is not None and timedelta(0)<=now-last<timedelta(hours=3)
+            recent=not force_retry and prior.get("collectionRevision")==COLLECTION_REVISION and last.tzinfo is not None and timedelta(0)<=now-last<timedelta(hours=3)
         except (ValueError,TypeError):recent=False
         def one(k):
             prev=old.get(k)
@@ -193,11 +206,12 @@ def collect(previous,now,key,fetch=fetch_page):
             except Exception as exc:
                 prev=old.get(k)
                 err=error_category(exc)
-                return dict(prev,status="previous",errorCategory=err) if prev and prev["status"] in ("ok","previous") else dict(blank(k,"error"),errorCategory=err)
+                detail=error_detail(exc)
+                return dict(prev,status="previous",errorCategory=err,errorDetail=detail) if prev and prev["status"] in ("ok","previous") else dict(blank(k,"error"),errorCategory=err,errorDetail=detail)
         with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(one,wanted))
         attempt=day
-    stamp=None if not key else prior.get("attemptAt") if prior.get("attemptDay")==day and (all(r["status"]=="ok" for r in old.values()) and set(old)==set(wanted) or locals().get("recent",False) and set(old)==set(wanted)) else now.isoformat()
-    out={"version":1,"scope":"울산 5개 구·군 시범","attemptDay":attempt,"attemptAt":stamp,"rows":rows}
+        stamp=prior.get("attemptAt") if recent and prior.get("attemptDay")==day and set(old)==set(wanted) else now.isoformat()
+    out={"version":1,"collectionRevision":COLLECTION_REVISION,"scope":"울산 5개 구·군 시범","attemptDay":attempt,"attemptAt":stamp,"rows":rows}
     validate(out,now)
     # Safe operational receipt: counts and category only.
     for kind in TYPES:
