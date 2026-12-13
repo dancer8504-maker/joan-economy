@@ -7,6 +7,7 @@ if __package__:
     from .search_index import validate_index
     from .learning import validate_learning
     from .property_market import validate as validate_property
+    from .apt_pooled import validate as validate_apt_pooled
     from .rone import validate as validate_rone
     from .dart_screen import validate as validate_dart
 else:
@@ -14,6 +15,7 @@ else:
     from search_index import validate_index
     from learning import validate_learning
     from property_market import validate as validate_property
+    from apt_pooled import validate as validate_apt_pooled
     from rone import validate as validate_rone
     from dart_screen import validate as validate_dart
 
@@ -44,6 +46,7 @@ def validate(d,now):
     validate_index(d,now)
     validate_learning(d)
     if 'propertyMarket' in d:validate_property(d['propertyMarket'],now)
+    if 'aptPooled' in d:validate_apt_pooled(d['aptPooled'],now)
     if 'rone' in d:validate_rone(d['rone'],now)
     if 'dartScreen' in d:validate_dart(d['dartScreen'],now)
     news=d["news"]
