@@ -47,3 +47,10 @@ class Pooled(unittest.TestCase):
         d=collect({},NOW,"key",fetch)
         d["regions"]["31200"]["groups"][0]["count"]=4
         with self.assertRaises(ValueError):validate(d,NOW)
+
+    def test_invalid_cache_recovers(self):
+        d=collect({},NOW,"key",fetch)
+        d["regions"]=list(REGIONS)
+        recovered=collect({"aptPooled":d},NOW,"key",fetch)
+        validate(recovered,NOW)
+        self.assertTrue(all(r["status"]=="ok" for r in recovered["regions"].values()))
