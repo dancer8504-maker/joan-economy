@@ -21,3 +21,17 @@ class TestQuality(unittest.TestCase):
         self.assertEqual(old["systemHealth"]["sources"]["공식 원문 · FOMC"]["consecutiveFailures"],1)
         a["evidenceHealth"]["status"]="ok"
         self.assertTrue(diagnostics(a,old,NOW)["sources"]["공식 원문 · FOMC"]["recovered"])
+
+    def test_research_and_property_visible(self):
+        d=sample()
+        d["dartScreen"]={"status":"ok"}
+        d["dartCashflow"]={"status":"pending"}
+        d["dartRisk"]={"status":"partial"}
+        d["propertyMarket"]={"rows":[{"kind":k,"status":"unconfigured"} for k in ("apt","land","industrial")]}
+        d["rone"]={"rows":[{"name":"매매가격","status":"previous"}]}
+        h=diagnostics(d,{},NOW)
+        self.assertEqual(h["unconfigured"],15)
+        self.assertEqual(h["pending"],1)
+        self.assertEqual(h["degraded"],3)
+        self.assertEqual(h["sources"]["지역 부동산 · 토지"]["status"],"unconfigured")
+        self.assertEqual(h["sources"]["DART · 영업현금흐름"]["consecutiveFailures"],0)
