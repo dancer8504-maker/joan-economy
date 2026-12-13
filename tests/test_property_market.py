@@ -53,3 +53,16 @@ class Property(unittest.TestCase):
         a=collect({},NOW,"")
         a["rows"][0]["reportedCount"]=0
         with self.assertRaises(ValueError):validate(a,NOW)
+
+    def test_safe_api_error_categories(self):
+        def denied(*a):
+            return b"<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode><returnAuthMsg>secret response</returnAuthMsg></cmmMsgHeader></OpenAPI_ServiceResponse>"
+        d=collect({},NOW,"key",denied)
+        self.assertTrue(all(r["status"]=="error" and r["errorCategory"]=="authorization" for r in d["rows"]))
+        self.assertNotIn("secret response",str(d))
+    def test_http_error_does_not_publish_url(self):
+        from urllib.error import HTTPError
+        def denied(*a):raise HTTPError("https://example.com/?serviceKey=secret",403,"denied",{},None)
+        d=collect({},NOW,"key",denied)
+        self.assertTrue(all(r["errorCategory"]=="authorization" for r in d["rows"]))
+        self.assertNotIn("serviceKey=secret",str(d))
