@@ -4,6 +4,7 @@ from decimal import Decimal,InvalidOperation
 from statistics import median
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
+from urllib.error import HTTPError,URLError
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 import xml.etree.ElementTree as ET
 import re
@@ -14,6 +15,20 @@ BASE="https://apis.data.go.kr/1613000/"
 PAGE_SIZE=1000
 MAX_PAGES=5
 MIN_SAMPLE=5
+ERRORS={'authorization','quota','upstream','network','response','validation'}
+class APIError(ValueError):
+    def __init__(self,category):
+        self.category=category
+        super().__init__(category)
+def error_category(exc):
+    if isinstance(exc,APIError):return exc.category
+    if isinstance(exc,HTTPError):
+        if exc.code in (401,403):return 'authorization'
+        if exc.code==429:return 'quota'
+        return 'upstream'
+    if isinstance(exc,(URLError,TimeoutError,OSError)):return 'network'
+    if isinstance(exc,ET.ParseError):return 'response'
+    return 'validation'
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
@@ -42,7 +57,11 @@ def parse_page(raw,page):
     upper=raw.upper().replace(b"\x00",b"")
     if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:raise ValueError("unsafe XML")
     root=ET.fromstring(raw)
-    if root.tag!="response" or root.findtext("./header/resultCode","").strip() not in ("00","000"):raise ValueError("API result")
+    result=root.findtext("./header/resultCode","").strip() or root.findtext(".//returnReasonCode","").strip()
+    if root.tag!="response" or result not in ("00","000"):
+        code=result.lstrip("0")
+        # Publish an allowlisted category only, never response body or URL.
+        raise APIError("authorization" if code in ("20","21","30","31","32") else "quota" if code=="22" else "upstream" if code in ("1","2","3","4","5","12","99") else "response")
     body=root.find("body")
     if body is None:raise ValueError("missing body")
     total=int(body.findtext("totalCount","-1"))
@@ -102,6 +121,7 @@ def valid_row(row,now):
         if any(row[k]!=v for k,v in meta(code,kind,month).items()):return False
         if (code,kind,month) not in keys(now.date()):return False
         status=row["status"]
+        if row.get("errorCategory") is not None and (status not in ("error","previous") or row["errorCategory"] not in ERRORS):return False
         cols=("reportedCount","cancelledCount","sampleCount","invalidPriceCount","amountSampleCount","invalidAmountCount")
         v=row["medianManwonM2"]
         amount=row["medianDealManwon"]
@@ -148,11 +168,16 @@ def collect(previous,now,key,fetch=fetch_page):
         def one(k):
             try:
                 return dict(meta(*k),status="ok",observedAt=now.isoformat(),**query(key,*k,fetch=fetch))
-            except Exception:
+            except Exception as exc:
                 prev=old.get(k)
-                return dict(prev,status="previous") if prev and prev["status"] in ("ok","previous") else blank(k,"error")
+                err=error_category(exc)
+                return dict(prev,status="previous",errorCategory=err) if prev and prev["status"] in ("ok","previous") else dict(blank(k,"error"),errorCategory=err)
         with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(one,wanted))
         attempt=day
     out={"version":1,"scope":"울산 5개 구·군 시범","attemptDay":attempt,"rows":rows}
     validate(out,now)
+    # Safe operational receipt: counts and category only.
+    for kind in TYPES:
+        subset=[r for r in rows if r["kind"]==kind]
+        print("MOLIT",kind,"status", {v:sum(r["status"]==v for r in subset) for v in ("ok","previous","error","unconfigured")}, "errors", {v:sum(r.get("errorCategory")==v for r in subset) for v in sorted(ERRORS) if any(r.get("errorCategory")==v for r in subset)})
     return out
