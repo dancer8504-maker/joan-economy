@@ -309,3 +309,15 @@ assert.equal(go('aptEstimate(proxyGroup,refMonths,proxyPeers.map((x,i)=>i===2?{.
 assert.equal(go('aptEstimate(proxyGroup,refMonths,proxyPeers.map((x,i)=>i?{...x,values:{"202601":{status:"ok",count:3,median:42000}}}:x))'),null);
 assert.ok(go('aptEstimateView(proxyGroup,refMonths,proxyPeers)').includes('검증된 예측구간 아님'));
 console.log("Apartment reference: observed, stale, proxy, missing and boundary checks OK");
+
+ctx.pooledFixture={version:1,throughMonth:"202610",attemptAt:new Date().toISOString(),regions:Object.fromEntries(["31110","31140","31170","31200","31710"].map(c=>[c,{status:"ok",observedAt:new Date().toISOString(),groups:[]}]))};
+ctx.pooledFixture.regions["31200"].observedAt=ctx.pooledFixture.attemptAt;
+for(const r of Object.values(ctx.pooledFixture.regions))r.observedAt=ctx.pooledFixture.attemptAt;
+ctx.pooledFixture.regions["31200"].groups=[{dong:ctx.refGroup.dong,lot:ctx.refGroup.lot,name:ctx.refGroup.name,buildYear:ctx.refGroup.buildYear,area:ctx.refGroup.area,window:3,fromMonth:"202608",throughMonth:"202610",lastTradeMonth:"202610",activeMonths:2,count:5,medianManwon:42000}];
+assert.equal(go('validAptPooled(pooledFixture)'),true);
+assert.equal(go('aptPooledMap(refMonths,pooledFixture,"31200").size'),1);
+assert.ok(go('aptPooledView(refGroup,refMonths,[refGroup],aptPooledMap(refMonths,pooledFixture,"31200"))').includes('3개월 누적 실거래 참고가격'));
+assert.equal(go('aptPooledMap(refMonths,{...pooledFixture,throughMonth:"202609"},"31200").size'),0);
+go('pooledFixture.regions["31200"].groups[0].count=4');
+assert.equal(go('validAptPooled(pooledFixture)'),false);
+console.log("Pooled price display and sample guard OK");
