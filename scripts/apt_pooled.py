@@ -3,8 +3,8 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timedelta
 from statistics import median
-from decimal import Decimal
 import math
+from time import monotonic
 if __package__:
     from .property_market import REGIONS,history_keys,query_items,fetch_page,aggregate,apt_identity,value,positive
 else:
@@ -82,10 +82,14 @@ def collect(previous,now,key,fetch=fetch_page):
         if r and r["status"] in ("previous","error") and now-datetime.fromisoformat(prior["attemptAt"])<timedelta(days=1):continue
         due.append(c)
     if not due:return prior
+    deadline=monotonic()+120
+    def bounded_fetch(*args):
+        if monotonic()>=deadline:raise TimeoutError('pooled batch budget')
+        return fetch(*args)
     def one(pair):
         c,m=pair
         try:
-            items=query_items(key,c,"apt",m,fetch)
+            items=query_items(key,c,"apt",m,bounded_fetch)
             aggregate(items,c,"apt",m)
             return c,m,items
         except Exception:
