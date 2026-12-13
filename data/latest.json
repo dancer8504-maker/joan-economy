@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 19:15 KST",
+  "updatedAt": "2026-12-13 19:25 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
+      "fetchedAt": "2026-12-13T19:25:25.963972+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
+      "fetchedAt": "2026-12-13T19:25:25.963972+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
+      "fetchedAt": "2026-12-13T19:25:25.963972+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
+      "fetchedAt": "2026-12-13T19:25:25.963972+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
+      "fetchedAt": "2026-12-13T19:25:25.963972+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
+      "fetchedAt": "2026-12-13T19:25:25.963972+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -4821,8 +4821,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-12T19:20:59+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "일본 사진 올렸다가 뭇매 맞은 김유정…'48만원 점퍼' 알고 보니 [트렌드+]",
@@ -6594,42 +6594,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 65,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 45,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     }
   },
   "glossary": [
@@ -8126,7 +8126,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-13",
-      "updatedAt": "2026-12-13 19:15 KST",
+      "updatedAt": "2026-12-13 19:25 KST",
       "news": [
         {
           "title": "개편된 소비자물가 촉각…금통위 의사록도 공개",
@@ -8341,7 +8341,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8354,7 +8354,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10530,13 +10530,13 @@
     "BEA": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00",
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00",
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00",
       "error": null
     }
   },
@@ -10900,11 +10900,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-13T19:15:39.644296+09:00",
+    "lastSuccess": "2026-12-13T19:25:25.963972+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-13T19:15:39.644296+09:00",
+    "checkedAt": "2026-12-13T19:25:25.963972+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -10948,7 +10948,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 44,
+        "consecutiveFailures": 45,
         "recovered": false
       },
       "일정 · BEA": {
@@ -11072,19 +11072,19 @@
         "recovered": false
       },
       "지역 부동산 · 아파트": {
-        "status": "error",
-        "consecutiveFailures": 2,
-        "recovered": false
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": true
       },
       "지역 부동산 · 토지": {
-        "status": "error",
-        "consecutiveFailures": 2,
-        "recovered": false
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": true
       },
       "지역 부동산 · 공장·창고": {
-        "status": "error",
-        "consecutiveFailures": 2,
-        "recovered": false
+        "status": "ok",
+        "consecutiveFailures": 0,
+        "recovered": true
       },
       "전국 부동산 · 아파트 매매가격지수 변동률": {
         "status": "ok",
@@ -11127,7 +11127,7 @@
         "recovered": false
       }
     },
-    "degraded": 4,
+    "degraded": 1,
     "unconfigured": 6,
     "pending": 0,
     "method": "출처·분석 단위별 수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"
@@ -11350,17 +11350,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     }
   },
   "koreaIndicators": [
@@ -11555,17 +11555,17 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
+      "lastSuccess": "2026-12-13T19:25:25.963972+09:00"
     }
   },
   "searchIndex": [
@@ -13750,8 +13750,8 @@
       "title": "컵라면이 3900원인데 20만개 팔렸다…성시경 두번째 승부수",
       "source": "한국경제",
       "publishedAt": "2026-12-12T19:20:59+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -16445,9 +16445,10 @@
   },
   "propertyMarket": {
     "version": 1,
+    "collectionRevision": 2,
     "scope": "울산 5개 구·군 시범",
     "attemptDay": "2026-12-13",
-    "attemptAt": "2026-12-13T19:15:39.644296+09:00",
+    "attemptAt": "2026-12-13T19:25:25.963972+09:00",
     "rows": [
       {
         "regionCode": "31110",
@@ -16457,17 +16458,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 122,
+        "cancelledCount": 5,
+        "sampleCount": 122,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 122,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 36700.0,
+        "medianManwonM2": 466.01
       },
       {
         "regionCode": "31110",
@@ -16477,17 +16477,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 162,
+        "cancelledCount": 4,
+        "sampleCount": 162,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 162,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 38500.0,
+        "medianManwonM2": 502.18
       },
       {
         "regionCode": "31110",
@@ -16497,17 +16496,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 19,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 19,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 3700.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31110",
@@ -16517,17 +16515,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 19,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 19,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 11960.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31110",
@@ -16537,17 +16534,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 1,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 1,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31110",
@@ -16557,17 +16553,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 0,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 0,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31140",
@@ -16577,17 +16572,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 243,
+        "cancelledCount": 22,
+        "sampleCount": 243,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 243,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 39000.0,
+        "medianManwonM2": 501.23
       },
       {
         "regionCode": "31140",
@@ -16597,17 +16591,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 297,
+        "cancelledCount": 16,
+        "sampleCount": 297,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 297,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 38500.0,
+        "medianManwonM2": 531.93
       },
       {
         "regionCode": "31140",
@@ -16617,17 +16610,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 19,
+        "cancelledCount": 1,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 19,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 21100.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31140",
@@ -16637,17 +16629,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 17,
+        "cancelledCount": 2,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 17,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 46100.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31140",
@@ -16657,17 +16648,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 1,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 1,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31140",
@@ -16677,17 +16667,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 0,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 0,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31170",
@@ -16697,17 +16686,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 91,
+        "cancelledCount": 5,
+        "sampleCount": 91,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 91,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 15500.0,
+        "medianManwonM2": 228.12
       },
       {
         "regionCode": "31170",
@@ -16717,17 +16705,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 106,
+        "cancelledCount": 3,
+        "sampleCount": 106,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 106,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 20000.0,
+        "medianManwonM2": 263.78
       },
       {
         "regionCode": "31170",
@@ -16737,17 +16724,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 0,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 0,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31170",
@@ -16757,17 +16743,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 4,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 4,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31170",
@@ -16777,17 +16762,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 0,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 0,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31170",
@@ -16797,17 +16781,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 0,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 0,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31200",
@@ -16817,17 +16800,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 189,
+        "cancelledCount": 15,
+        "sampleCount": 189,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 189,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 30000.0,
+        "medianManwonM2": 368.29
       },
       {
         "regionCode": "31200",
@@ -16837,17 +16819,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 215,
+        "cancelledCount": 9,
+        "sampleCount": 215,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 215,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 30000.0,
+        "medianManwonM2": 362.56
       },
       {
         "regionCode": "31200",
@@ -16857,17 +16838,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 31,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 31,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 3500.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31200",
@@ -16877,17 +16857,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 30,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 30,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 15246.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31200",
@@ -16897,17 +16876,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 0,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 0,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31200",
@@ -16917,17 +16895,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 1,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 1,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -16937,17 +16914,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 154,
+        "cancelledCount": 4,
+        "sampleCount": 154,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 154,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 23500.0,
+        "medianManwonM2": 284.79
       },
       {
         "regionCode": "31710",
@@ -16957,17 +16933,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 161,
+        "cancelledCount": 5,
+        "sampleCount": 161,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 161,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 16700.0,
+        "medianManwonM2": 244.73
       },
       {
         "regionCode": "31710",
@@ -16977,17 +16952,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 265,
+        "cancelledCount": 1,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 265,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 13260.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -16997,17 +16971,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
-        "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 199,
+        "cancelledCount": 2,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 199,
+        "invalidAmountCount": 0,
+        "medianDealManwon": 4752.0,
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -17017,17 +16990,16 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 4,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 4,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -17037,17 +17009,16 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "error",
-        "observedAt": null,
-        "reportedCount": null,
-        "cancelledCount": null,
-        "sampleCount": null,
-        "invalidPriceCount": null,
-        "amountSampleCount": null,
-        "invalidAmountCount": null,
+        "status": "ok",
+        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "reportedCount": 2,
+        "cancelledCount": 0,
+        "sampleCount": 0,
+        "invalidPriceCount": 0,
+        "amountSampleCount": 2,
+        "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "authorization"
+        "medianManwonM2": null
       }
     ]
   },
