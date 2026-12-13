@@ -132,3 +132,33 @@ class Property(unittest.TestCase):
         b=collect({"propertyMarket":a},NOW+timedelta(minutes=1),"key",fetch)
         self.assertEqual(calls,["apt"]*10)
         self.assertTrue(all("aptGroups" in r for r in b["rows"] if r["kind"]=="apt"))
+
+    def test_annual_history_rollover_cache_and_reuse(self):
+        from scripts.property_market import history_keys,collect_history
+        self.assertEqual(len(history_keys(NOW.date())),60)
+        self.assertEqual(history_keys(NOW.date())[0],("31110","apt","202511"))
+        def fetch(k,c,t,m,p):return xml(c,m)
+        market=collect({},NOW,"key",fetch)
+        calls=[]
+        def history_fetch(k,c,t,m,p):
+            calls.append((c,t,m))
+            return xml(c,m)
+        a=collect_history({},market,NOW,"key",history_fetch)
+        self.assertEqual(len(calls),50)
+        self.assertTrue(all(r["status"]=="ok" for r in a["rows"]))
+        calls.clear()
+        b=collect_history({"aptHistory":a},market,NOW+timedelta(hours=1),"key",history_fetch)
+        self.assertEqual(a,b)
+        self.assertEqual(calls,[])
+        c=collect_history({"aptHistory":a},market,NOW+timedelta(days=7),"key",history_fetch)
+        self.assertEqual(len(calls),50)
+    def test_history_missing_key_and_failed_refresh(self):
+        from scripts.property_market import collect_history
+        market=collect({},NOW,"key",lambda k,c,t,m,p:xml(c,m))
+        a=collect_history({},market,NOW,"key",lambda k,c,t,m,p:xml(c,m))
+        disabled=collect_history({"aptHistory":a},market,NOW,"",lambda *args:self.fail("network"))
+        self.assertTrue(all(r["status"]=="unconfigured" for r in disabled["rows"]))
+        def fail(*args):raise OSError("never publish raw error")
+        b=collect_history({"aptHistory":a},market,NOW+timedelta(days=7),"key",fail)
+        self.assertEqual(sum(r["status"]=="previous" for r in b["rows"]),50)
+        self.assertNotIn("never publish",str(b))
