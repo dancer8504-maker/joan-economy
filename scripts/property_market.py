@@ -15,7 +15,8 @@ BASE="https://apis.data.go.kr/1613000/"
 PAGE_SIZE=1000
 MAX_PAGES=5
 MIN_SAMPLE=5
-COLLECTION_REVISION=2
+COLLECTION_REVISION=3
+APT_MIN_SAMPLE=3
 DETAILS={'key_format','http_401','http_403','http_429','api_20','api_21','api_22','api_30','api_31','api_32'}
 ERRORS={'authorization','quota','upstream','network','response','validation'}
 class APIError(ValueError):
@@ -98,6 +99,56 @@ def positive(text):
         v=Decimal(text.replace(",",""))
         return v if 0<v<=Decimal("1e12") else None
     except InvalidOperation:return None
+def apt_identity(item):
+    # Basic API has no guaranteed stable complex ID. Use all available location
+    # identity fields, and exact declared area (never rounded to 84 m²).
+    fields=tuple(value(item,k) for k in ("umdNm","jibun","aptNm","buildYear"))
+    if any(not x or len(x)>120 or any(ord(c)<32 for c in x) for x in fields):return None
+    if not re.fullmatch(r"\d{4}",fields[3]) or not 1800<=int(fields[3])<=2100:return None
+    ar=positive(value(item,"excluUseAr"))
+    if ar is None or ar>10000:return None
+    return (*fields,format(ar.normalize(),"f"))
+
+def apt_groups(items):
+    groups={};unassigned=0
+    for item in items:
+        if value(item,"cdealType") or value(item,"cdealDay"):continue
+        ident=apt_identity(item)
+        if ident is None:
+            unassigned+=1
+            continue
+        groups.setdefault(ident,[]).append(positive(value(item,"dealAmount")))
+    out=[]
+    for (dong,lot,name,year,area),prices in sorted(groups.items()):
+        valid=[x for x in prices if x is not None]
+        out.append({"dong":dong,"lot":lot,"name":name,"buildYear":int(year),"area":area,
+                    "count":len(prices),"validCount":len(valid),
+                    "medianManwon":round(float(median(valid)),2) if len(valid)>=APT_MIN_SAMPLE and len(valid)==len(prices) else None})
+    return {"groups":out,"unassignedCount":unassigned}
+
+def valid_apt_groups(d,count):
+    try:
+        if not isinstance(d,dict) or not isinstance(d["groups"],list) or len(d["groups"])>count:return False
+        missing=d["unassignedCount"]
+        if type(missing) is not int or not 0<=missing<=count:return False
+        seen=set();total=missing
+        for r in d["groups"]:
+            if set(r)!={"dong","lot","name","buildYear","area","count","validCount","medianManwon"}:return False
+            if any(not isinstance(r[k],str) or not 0<len(r[k])<=120 or any(ord(c)<32 for c in r[k]) for k in ("dong","lot","name","area")):return False
+            ar=positive(r["area"])
+            if ar is None or ar>10000 or format(ar.normalize(),"f")!=r["area"] or type(r["buildYear"]) is not int or not 1800<=r["buildYear"]<=2100:return False
+            ident=tuple(r[k] for k in ("dong","lot","name","buildYear","area"))
+            if ident in seen:return False
+            seen.add(ident)
+            n,v,m=r["count"],r["validCount"],r["medianManwon"]
+            if type(n) is not int or type(v) is not int or not 0<=v<=n<=count or n==0:return False
+            if v>=APT_MIN_SAMPLE and v==n:
+                if type(m) not in (float,int) or not 0<m<=1e12:return False
+            elif m is not None:return False
+            total+=n
+        return total==count
+    except (KeyError,TypeError,ValueError,OverflowError,InvalidOperation):return False
+
 def aggregate(items,code,kind,month):
     count=cancelled=invalid_price=0
     prices=[]
@@ -122,7 +173,7 @@ def aggregate(items,code,kind,month):
     return {"reportedCount":count,"cancelledCount":cancelled,"sampleCount":len(prices),"invalidPriceCount":invalid_price,
             "amountSampleCount":len(amounts),"invalidAmountCount":invalid_amount,
             "medianDealManwon":round(float(median(amounts)),2) if len(amounts)>=MIN_SAMPLE and invalid_amount==0 else None,
-            "medianManwonM2":round(float(median(prices)),2) if kind=="apt" and len(prices)>=MIN_SAMPLE and invalid_price==0 else None}
+            "medianManwonM2":round(float(median(prices)),2) if kind=="apt" and len(prices)>=MIN_SAMPLE and invalid_price==0 else None,**({"aptGroups":apt_groups(items)} if kind=="apt" else {})}
 def query(key,code,kind,month,fetch=fetch_page):
     total,items=parse_page(fetch(key,code,kind,month,1),1)
     # Repeated whole pages indicate an unstable or ignored pagination parameter.
@@ -146,6 +197,7 @@ def valid_row(row,now):
         v=row["medianManwonM2"]
         amount=row["medianDealManwon"]
         if status in ("unconfigured","error"):
+            if row.get("aptGroups") is not None:return False
             return all(row[k] is None for k in cols) and v is None and amount is None and row["observedAt"] is None
         if status not in ("ok","previous"):return False
         stamp=datetime.fromisoformat(row["observedAt"])
@@ -158,11 +210,12 @@ def valid_row(row,now):
         elif amount is not None:return False
         if count+cancel>PAGE_SIZE*MAX_PAGES:return False
         if kind=="apt":
+            if "aptGroups" in row and not valid_apt_groups(row["aptGroups"],count):return False
             if sample+invalid!=count:return False
             if sample>=MIN_SAMPLE and invalid==0:
                 return type(v) in (float,int) and 0<v<=1e12
             return v is None
-        return sample==invalid==0 and v is None
+        return sample==invalid==0 and v is None and row.get("aptGroups") is None
     except (KeyError,TypeError,ValueError,OverflowError):return False
 def validate(snapshot,now):
     rows=snapshot["rows"]
@@ -183,10 +236,11 @@ def collect(previous,now,key,fetch=fetch_page,force_retry=False):
     def blank(k,status):
         return dict(meta(*k),status=status,observedAt=None,reportedCount=None,cancelledCount=None,sampleCount=None,invalidPriceCount=None,amountSampleCount=None,invalidAmountCount=None,medianDealManwon=None,medianManwonM2=None)
     day=now.date().isoformat()
+    def complete(r):return r["status"]=="ok" and (r["kind"]!="apt" or "aptGroups" in r)
     stamp=None
     if not key:
         rows=[blank(k,"unconfigured") for k in wanted];attempt=None
-    elif prior.get("attemptDay")==day and set(old)==set(wanted) and all(r["status"]=="ok" for r in old.values()):
+    elif prior.get("attemptDay")==day and set(old)==set(wanted) and all(complete(r) for r in old.values()):
         rows=[old[k] for k in wanted];attempt=day
         stamp=prior.get("attemptAt")
     else:
@@ -199,7 +253,7 @@ def collect(previous,now,key,fetch=fetch_page,force_retry=False):
         except (ValueError,TypeError):recent=False
         def one(k):
             prev=old.get(k)
-            if prior.get("attemptDay")==day and prev and (prev["status"]=="ok" or (recent and prev["status"] in ("error","previous"))):
+            if prior.get("attemptDay")==day and prev and (complete(prev) or (recent and prev["status"] in ("error","previous"))):
                 return prev
             try:
                 return dict(meta(*k),status="ok",observedAt=now.isoformat(),**query(key,*k,fetch=fetch))
