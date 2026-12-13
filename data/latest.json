@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 19:11 KST",
+  "updatedAt": "2026-12-13 19:15 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:11:18.878836+09:00",
+      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:11:18.878836+09:00",
+      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:11:18.878836+09:00",
+      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:11:18.878836+09:00",
+      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:11:18.878836+09:00",
+      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-13T19:11:18.878836+09:00",
+      "fetchedAt": "2026-12-13T19:15:39.644296+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2721,6 +2721,17 @@
     ],
     "유럽중앙은행": [],
     "연합뉴스 경제": [
+      {
+        "title": "[부고] 김대경(쥬비스다이어트 대표이사)씨 부친상(종합)",
+        "description": "연합뉴스 경제 | 12-13 19:12 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261213044551030",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-13T19:12:29+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "[부고] 김대경(쥬비스다이어트 대표이사)씨 부친상",
         "description": "연합뉴스 경제 | 12-13 18:42 KST | 원문 제목",
@@ -6583,42 +6594,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 64,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "count": 65,
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 45,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     }
   },
   "glossary": [
@@ -8115,7 +8126,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-13",
-      "updatedAt": "2026-12-13 19:11 KST",
+      "updatedAt": "2026-12-13 19:15 KST",
       "news": [
         {
           "title": "개편된 소비자물가 촉각…금통위 의사록도 공개",
@@ -8206,7 +8217,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8219,7 +8230,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": true,
@@ -8322,6 +8333,34 @@
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
+      "id": "972ce1d413fb4a724754",
+      "title": "[부고] 김대경(쥬비스다이어트 대표이사)씨 부친상(종합)",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T19:12:29+09:00",
+      "lastAt": "2026-12-13T19:12:29+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "[부고] 김대경(쥬비스다이어트 대표이사)씨 부친상(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20261213044551030",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-13T19:12:29+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
       "id": "7f711982cd44e2ef9a4d",
       "title": "[부고] 김대경(쥬비스다이어트 대표이사)씨 부친상",
       "topic": "기타 경제",
@@ -8330,7 +8369,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8343,7 +8382,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8358,7 +8397,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8371,7 +8410,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8386,7 +8425,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8399,7 +8438,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8414,7 +8453,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8427,7 +8466,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8442,7 +8481,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8455,7 +8494,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8470,7 +8509,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8483,7 +8522,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8498,7 +8537,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8511,7 +8550,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8526,7 +8565,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8539,7 +8578,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8554,7 +8593,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8567,7 +8606,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "금리·통화정책",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8582,7 +8621,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8595,7 +8634,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8610,7 +8649,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8623,7 +8662,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8638,7 +8677,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8651,7 +8690,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8666,7 +8705,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8679,7 +8718,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8694,7 +8733,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8707,7 +8746,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8722,7 +8761,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8735,7 +8774,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8750,7 +8789,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8763,7 +8802,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8778,7 +8817,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8791,7 +8830,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8806,7 +8845,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8819,7 +8858,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8834,7 +8873,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8847,7 +8886,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8862,7 +8901,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8875,7 +8914,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8890,7 +8929,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8903,7 +8942,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8918,7 +8957,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8931,7 +8970,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8946,7 +8985,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8959,7 +8998,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8974,7 +9013,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8987,7 +9026,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "무역·통상",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9002,7 +9041,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9015,7 +9054,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9030,7 +9069,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9043,7 +9082,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9058,7 +9097,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9071,7 +9110,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9086,7 +9125,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9099,7 +9138,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9142,7 +9181,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9155,7 +9194,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9860,34 +9899,6 @@
       ],
       "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5632f0335648c9430afb",
-      "title": "노동부, 제도 개편 반영한 사업장 위험성 평가 안내서 배포",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T12:00:09+09:00",
-      "lastAt": "2026-12-13T12:00:09+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "노동부, 제도 개편 반영한 사업장 위험성 평가 안내서 배포",
-          "url": "https://www.yna.co.kr/view/AKR20261212028900530",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T12:00:09+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     }
   ],
   "topicWatch": [
@@ -10519,13 +10530,13 @@
     "BEA": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00",
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00",
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00",
       "error": null
     }
   },
@@ -10889,11 +10900,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-13T19:11:18.878836+09:00",
+    "lastSuccess": "2026-12-13T19:15:39.644296+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-13T19:11:18.878836+09:00",
+    "checkedAt": "2026-12-13T19:15:39.644296+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -10937,7 +10948,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 43,
+        "consecutiveFailures": 44,
         "recovered": false
       },
       "일정 · BEA": {
@@ -11062,17 +11073,17 @@
       },
       "지역 부동산 · 아파트": {
         "status": "error",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "지역 부동산 · 토지": {
         "status": "error",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "지역 부동산 · 공장·창고": {
         "status": "error",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "전국 부동산 · 아파트 매매가격지수 변동률": {
@@ -11339,17 +11350,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     }
   },
   "koreaIndicators": [
@@ -11544,20 +11555,33 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T19:11:18.878836+09:00"
+      "lastSuccess": "2026-12-13T19:15:39.644296+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "972ce1d413fb4a72475418a6",
+      "url": "https://www.yna.co.kr/view/AKR20261213044551030",
+      "title": "[부고] 김대경(쥬비스다이어트 대표이사)씨 부친상(종합)",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-13T19:12:29+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "7f711982cd44e2ef9a4d39e5",
       "url": "https://www.yna.co.kr/view/AKR20261213044500030",
@@ -16423,6 +16447,7 @@
     "version": 1,
     "scope": "울산 5개 구·군 시범",
     "attemptDay": "2026-12-13",
+    "attemptAt": "2026-12-13T19:15:39.644296+09:00",
     "rows": [
       {
         "regionCode": "31110",
