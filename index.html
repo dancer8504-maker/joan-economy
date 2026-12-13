@@ -165,7 +165,7 @@ html[data-font="large"] .subnav button,html[data-font="xl"] .subnav button{font-
 </style>
 </head>
 <body>
-<header><div class="header-inner"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg></div><div class="brand"><h1>JOAN ECONOMY</h1><span class="version">경제를 읽는 습관 · v1.8.2.9</span></div>
+<header><div class="header-inner"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg></div><div class="brand"><h1>JOAN ECONOMY</h1><span class="version">경제를 읽는 습관 · v1.9.0</span></div>
 <button class="icon-button" onclick="loadData();loadBreaking()" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 10a7 7 0 0 1 12-5l3 3M19 14a7 7 0 0 1-12 5l-3-3"/></svg></button>
 <button class="icon-button" onclick="toggleSettings()" aria-controls="settings-panel" id="settings-toggle" aria-expanded="false" aria-label="설정 및 백업" title="설정 및 백업"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="18" r="2" fill="var(--surface)"/></svg></button></div></header>
 <main><div class="sync-line"><p id="status" role="status">데이터 연결 확인 중</p><button id="install" class="refresh" hidden>앱 설치</button></div>
@@ -1013,27 +1013,27 @@ function aptHistoryChart(g,months){
 function aptEstimate(g,months,groups){
  const ordered=months.slice().sort((a,b)=>a.month.localeCompare(b.month));
  const latest=ordered.at(-1)?.month;
- if(!latest||ordered.at(-1)?.status!=='ok')return null;
+ if(!latest||ordered.at(-1)?.status!=='ok'||!ordered.at(-1)?.aptGroups)return null;
  const ordinal=m=>Number(m.slice(0,4))*12+Number(m.slice(4));
- const recent=ordered.filter(r=>r.status==='ok'&&ordinal(latest)-ordinal(r.month)<=5);
+ const recent=ordered.filter(r=>r.status==='ok'&&ordinal(latest)-ordinal(r.month)<=11);
  const valid=(x,r)=>{const v=x.values[r.month];return v?.status==='ok'&&Number.isFinite(v.median)&&v.median>0&&v.count>=3};
  const median=a=>{const v=a.slice().sort((x,y)=>x-y),i=Math.floor(v.length/2);return v.length%2?v[i]:(v[i-1]+v[i])/2};
  const direct=recent.filter(r=>valid(g,r)).map(r=>({month:r.month,price:g.values[r.month].median,n:g.values[r.month].count}));
- if(direct.length){const last=direct.at(-1);return {price:last.price,month:last.month,n:last.n,method:'동일 단지·면적 최근 유효 월 중앙값',kind:'historical',months:direct.length};}
- // Only compare within the exact same complex; no district-wide extrapolation.
+ if(direct.length){const last=direct.at(-1),age=ordinal(latest)-ordinal(last.month);return {price:last.price,month:last.month,n:last.n,age,method:'동일 단지·면적 최근 유효 월 중앙값',kind:age===0?'observed':'historical'};}
  const area=Number(g.area);
  if(!(area>0))return null;
  const peers=groups.filter(x=>x!==g&&x.dong===g.dong&&x.lot===g.lot&&x.name===g.name&&x.buildYear===g.buildYear&&Number(x.area)>0&&Math.abs(Number(x.area)/area-1)<=0.1&&Number(x.area)!==area);
  const observations=[];
- for(const x of peers){const r=recent.slice(-3).filter(r=>valid(x,r)).at(-1);if(r)observations.push({price:x.values[r.month].median*area/Number(x.area),month:r.month,n:x.values[r.month].count,area:x.area});}
+ for(const x of peers){const r=recent.filter(r=>ordinal(latest)-ordinal(r.month)<=2&&valid(x,r)).at(-1);if(r)observations.push({price:x.values[r.month].median*area/Number(x.area),month:r.month,n:x.values[r.month].count,area:x.area});}
  if(observations.length<2)return null;
- return {price:median(observations.map(x=>x.price)),low:Math.min(...observations.map(x=>x.price)),high:Math.max(...observations.map(x=>x.price)),month:observations.map(x=>x.month).sort().at(-1),n:observations.reduce((n,x)=>n+x.n,0),peers:observations.length,method:'동일 단지 유사 면적 단순 환산',kind:'proxy'};
+ return {price:median(observations.map(x=>x.price)),low:Math.min(...observations.map(x=>x.price)),high:Math.max(...observations.map(x=>x.price)),from:observations.map(x=>x.month).sort()[0],month:observations.map(x=>x.month).sort().at(-1),n:observations.reduce((n,x)=>n+x.n,0),peers:observations.length,method:'동일 단지 유사 면적 단순 환산',kind:'proxy'};
 }
 function aptEstimateView(g,months,groups){
  const e=aptEstimate(g,months,groups);
- if(!e)return '<p class="status">참고가격: 추정 근거 부족</p>';
- if(e.kind==='historical')return '<p><b>참고가격 '+invNum(e.price)+'만원</b></p><p class="status">'+esc(e.method)+' · '+esc(e.month)+' · '+e.n+'건. 현재 시세 예측이 아닌 과거 관측값이며 이후 변동 미반영.</p>';
- return '<p><b>유사 면적 환산 참고가격 '+invNum(e.price)+'만원</b></p><p class="status">'+esc(e.method)+' · '+e.peers+'개 면적 / '+e.n+'건 · 최신 기준월 '+esc(e.month)+' · 환산 관측 범위 '+invNum(e.low)+'~'+invNum(e.high)+'만원. 검증된 예측구간 아님. 층·동·수리·면적별 단가 차이 미보정.</p>';
+ if(!e)return '<p class="status">참고가격: 산정 근거 부족 (임의 시세 생성 안 함)</p>';
+ if(e.kind==='observed')return '<p class="status">최신 비교 계약월 실거래 중앙값 확보 · 별도 추정값 생성 안 함</p>';
+ if(e.kind==='historical')return '<p><b>과거 실거래 참고가격 '+invNum(e.price)+'만원</b></p><p class="status">'+esc(e.method)+' · '+esc(e.month)+' · '+e.n+'건 · 최신 비교월보다 '+e.age+'개월 이전. '+(e.age>=6?'오래된 가격 · 주의. ':'')+'현재 시세 예측이 아니며 이후 변동 미반영.</p>';
+ return '<p><b>유사 면적 환산 참고가격 '+invNum(e.price)+'만원</b></p><p class="status">'+esc(e.method)+' · '+e.peers+'개 면적 / '+e.n+'건 · 기준월 '+esc(e.from)+'~'+esc(e.month)+' · 환산 관측 범위 '+invNum(e.low)+'~'+invNum(e.high)+'만원. 검증된 예측구간 아님. 층·동·수리·면적별 단가 차이 미보정.</p>';
 }
 function aptComplexView(rows){
  const months=aptHistoryRows(rows).slice().sort((a,b)=>a.month.localeCompare(b.month)), groups=aptGroupRows(months);
@@ -1049,7 +1049,7 @@ function aptComplexView(rows){
    return '<p>'+monthLabel(r)+' · '+(v?esc(v.count)+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>';
   }).join('')+aptEstimateView(g,months,groups)+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p>'+(peak?'<p>관측 월 중앙값 최고 '+price(peak.value)+' ('+esc(peak.month)+', '+peak.n+'개월 유효) · 최고 중앙값 대비 최근 월 '+(peak.change===null?'미확보':invNum(peak.change)+'%')+'</p>':'<p class="status">기간 내 월 중앙값 비교 자료 부족</p>')+'<details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
  }).join('')+(filtered.length>aptLimit?'<button class="refresh" onclick="aptMore()">30개 더 보기</button>':''):'<p>조건에 맞는 단지별 자료 없음 또는 수집 대기.</p>')+
- '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
+ '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다. 참고가격은 최대 12개월 동일 면적 관측값 또는 최근 3개 비교월의 같은 단지 유사 면적 2개 이상(면적 차이 10% 이내)을 사용합니다. 현재 시세나 예측 오차 범위가 아닙니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
 }
 function propertyDashboard(){
  const rows=propertyRows(), selected=rows.filter(r=>r.kind===propertyKind&&r.regionCode===propertyRegion).sort((a,b)=>b.month.localeCompare(a.month));
