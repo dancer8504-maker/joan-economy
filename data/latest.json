@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 12:01 KST",
+  "updatedAt": "2026-12-13 12:03 KST",
   "summary": "시장지표 정상 6/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
+      "fetchedAt": "2026-12-13T12:03:16.946457+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
+      "fetchedAt": "2026-12-13T12:03:16.946457+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
+      "fetchedAt": "2026-12-13T12:03:16.946457+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
+      "fetchedAt": "2026-12-13T12:03:16.946457+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "ok",
-      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
+      "fetchedAt": "2026-12-13T12:03:16.946457+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-13T12:01:19.037881+09:00",
+      "fetchedAt": "2026-12-13T12:03:16.946457+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -4839,6 +4839,50 @@
     ],
     "뉴시스 경제": [
       {
+        "title": "정부, 야간 외환거래 인센티브 검토…종가 단일가 매매 감시기준도 완화",
+        "description": "뉴시스 경제 | 12-13 12:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261213_0003906743",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T12:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "기후부, 장례식장 등 다회용기 확산에 예산 201억원 투입",
+        "description": "뉴시스 경제 | 12-13 12:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906284",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T12:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "기후부, 전기기술기준 제·개정 추진…안전성 강화",
+        "description": "뉴시스 경제 | 12-13 12:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906274",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T12:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"내년부터 위험성평가 의무 위반 시 1천만원\"…안내서 전면 개정",
+        "description": "뉴시스 경제 | 12-13 12:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261212_0003906506",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-13T12:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
         "title": "美, 멕시코 제조업 관행 부당 판정…\"무역법 301조 대응 조치\"",
         "description": "뉴시스 경제 | 12-13 11:27 KST | 원문 제목",
         "url": "https://www.newsis.com/view/NISX20261213_0003906720",
@@ -5836,42 +5880,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 53,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 22,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 41,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "count": 45,
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     }
   },
   "glossary": [
@@ -7368,7 +7412,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-13",
-      "updatedAt": "2026-12-13 12:01 KST",
+      "updatedAt": "2026-12-13 12:03 KST",
       "news": [
         {
           "title": "\"기준금리 3.5% 넘으면 집값 압박↑\"…전문가가 꼽은 2027년 부동산 변수",
@@ -7547,6 +7591,118 @@
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
+      "id": "235f67df52658aeb4388",
+      "title": "기후부, 전기기술기준 제·개정 추진…안전성 강화",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T12:00:00+09:00",
+      "lastAt": "2026-12-13T12:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "기후부, 전기기술기준 제·개정 추진…안전성 강화",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906274",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T12:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "bc997aa94d05620f340e",
+      "title": "기후부, 장례식장 등 다회용기 확산에 예산 201억원 투입",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T12:00:00+09:00",
+      "lastAt": "2026-12-13T12:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "기후부, 장례식장 등 다회용기 확산에 예산 201억원 투입",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906284",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T12:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "c1c5ff063dce9a58c01e",
+      "title": "\"내년부터 위험성평가 의무 위반 시 1천만원\"…안내서 전면 개정",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T12:00:00+09:00",
+      "lastAt": "2026-12-13T12:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"내년부터 위험성평가 의무 위반 시 1천만원\"…안내서 전면 개정",
+          "url": "https://www.newsis.com/view/NISX20261212_0003906506",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T12:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "ad07183fc3c6d7699f97",
+      "title": "정부, 야간 외환거래 인센티브 검토…종가 단일가 매매 감시기준도 완화",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-13T12:00:00+09:00",
+      "lastAt": "2026-12-13T12:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "정부, 야간 외환거래 인센티브 검토…종가 단일가 매매 감시기준도 완화",
+          "url": "https://www.newsis.com/view/NISX20261213_0003906743",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-13T12:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
       "id": "d8360d91e3f23e7f685b",
       "title": "그랜드 조선 제주, 육아용품 '유팡' 협업 가족 여행 패키지 선봬",
       "topic": "기타 경제",
@@ -7555,7 +7711,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7568,7 +7724,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7583,7 +7739,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7596,7 +7752,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7611,7 +7767,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7624,7 +7780,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7639,7 +7795,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7652,7 +7808,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7667,7 +7823,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7680,7 +7836,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7695,7 +7851,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7708,7 +7864,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "환율·외환",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7723,7 +7879,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7736,7 +7892,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7751,7 +7907,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7764,7 +7920,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7779,7 +7935,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7792,7 +7948,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7807,7 +7963,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7820,7 +7976,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7835,7 +7991,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7848,7 +8004,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7863,7 +8019,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7876,7 +8032,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7891,7 +8047,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7904,7 +8060,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7919,7 +8075,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7932,7 +8088,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7947,7 +8103,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7960,7 +8116,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -7975,7 +8131,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -7988,7 +8144,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8003,7 +8159,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8016,7 +8172,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8031,7 +8187,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8044,7 +8200,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8059,7 +8215,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8072,7 +8228,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8087,7 +8243,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8100,7 +8256,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8143,7 +8299,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8156,7 +8312,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8283,7 +8439,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8296,7 +8452,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8311,7 +8467,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8324,7 +8480,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "산업·기술",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8339,7 +8495,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8352,7 +8508,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8591,7 +8747,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8604,7 +8760,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8647,7 +8803,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8660,7 +8816,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8843,7 +8999,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8856,7 +9012,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8871,7 +9027,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8884,7 +9040,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8983,7 +9139,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8996,7 +9152,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -9011,7 +9167,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9024,118 +9180,6 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "016f203c4ab0e9834488",
-      "title": "석탄은 끄는데…빈자리 채울 전기는 어디서 [전력 갈림길②]",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:30:00+09:00",
-      "lastAt": "2026-12-13T07:30:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "석탄은 끄는데…빈자리 채울 전기는 어디서 [전력 갈림길②]",
-          "url": "https://www.newsis.com/view/NISX20261211_0003904708",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:30:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "d2d3d34b92c79182f489",
-      "title": "\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:15:00+09:00",
-      "lastAt": "2026-12-13T07:15:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "\"일본은 신입 채용 선호\"…취업난에 눈돌리는 한국 청년들",
-          "url": "https://www.yna.co.kr/view/AKR20261212046600004",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:15:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5d57ed035ed52e7a4a79",
-      "title": "부산시민공원 인근 재개발구역서 문화재 정밀 발굴조사",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-13T07:10:04+09:00",
-      "lastAt": "2026-12-13T07:10:04+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "부산시민공원 인근 재개발구역서 문화재 정밀 발굴조사",
-          "url": "https://www.yna.co.kr/view/AKR20261211108300051",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:10:04+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "6beda6afc9ed0422ba9a",
-      "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-      "topic": "환율·외환",
-      "firstAt": "2026-12-13T07:05:01+09:00",
-      "lastAt": "2026-12-13T07:05:01+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "달러 강세에도 원화는 왜 강세인가…반도체 수출의 힘",
-          "url": "https://www.yna.co.kr/view/AKR20261212046500002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-13T07:05:01+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "환율·외환",
           "newlyObserved": false
         }
       ],
@@ -9740,13 +9784,13 @@
     "BEA": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00",
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00",
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00",
       "error": null
     }
   },
@@ -10110,11 +10154,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-13T12:01:19.037881+09:00",
+    "lastSuccess": "2026-12-13T12:03:16.946457+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-13T12:01:19.037881+09:00",
+    "checkedAt": "2026-12-13T12:03:16.946457+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -10139,7 +10183,7 @@
       "뉴스 · 한국경제": {
         "status": "ok",
         "consecutiveFailures": 0,
-        "recovered": true
+        "recovered": false
       },
       "뉴스 · 뉴시스 경제": {
         "status": "ok",
@@ -10158,7 +10202,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 39,
+        "consecutiveFailures": 40,
         "recovered": false
       },
       "일정 · BEA": {
@@ -10560,17 +10604,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     }
   },
   "koreaIndicators": [
@@ -10765,20 +10809,72 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-13T12:01:19.037881+09:00"
+      "lastSuccess": "2026-12-13T12:03:16.946457+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "ad07183fc3c6d7699f973ef8",
+      "url": "https://www.newsis.com/view/NISX20261213_0003906743",
+      "title": "정부, 야간 외환거래 인센티브 검토…종가 단일가 매매 감시기준도 완화",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T12:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "bc997aa94d05620f340e7359",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906284",
+      "title": "기후부, 장례식장 등 다회용기 확산에 예산 201억원 투입",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T12:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "235f67df52658aeb43887bbc",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906274",
+      "title": "기후부, 전기기술기준 제·개정 추진…안전성 강화",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T12:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "c1c5ff063dce9a58c01e4028",
+      "url": "https://www.newsis.com/view/NISX20261212_0003906506",
+      "title": "\"내년부터 위험성평가 의무 위반 시 1천만원\"…안내서 전면 개정",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-13T12:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "d8360d91e3f23e7f685b13b8",
       "url": "https://www.yna.co.kr/view/AKR20261213024700030",
@@ -22882,7 +22978,8 @@
         ],
         "note": "코"
       }
-    ]
+    ],
+    "checkedAt": "2026-12-13T12:03:16.946457+09:00"
   },
   "dartCashflow": {
     "version": 1,
