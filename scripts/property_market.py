@@ -3,7 +3,7 @@ from datetime import date,datetime,timedelta
 from decimal import Decimal,InvalidOperation
 from statistics import median
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlencode
+from urllib.parse import urlencode,unquote
 from urllib.error import HTTPError,URLError
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 import xml.etree.ElementTree as ET
@@ -45,9 +45,18 @@ def meta(code,kind,month):
             "source":"국토교통부 실거래 신고자료","url":"https://www.data.go.kr/data/"+ident+"/openapi.do"}
 def keys(today):
     return [(code,kind,month) for code in REGIONS for kind in TYPES for month in months(today)]
+def normalized_key(key):
+    # Portal provides raw and percent-encoded variants. Decode exactly once;
+    # urlencode then encodes the parameter exactly once. Never log either form.
+    key=key.strip()
+    if "%" in key:
+        if re.search(r"%(?![0-9a-fA-F]{2})",key):raise APIError("authorization")
+        key=unquote(key,errors="strict")
+    if not re.fullmatch(r"[A-Za-z0-9+/=_-]+",key):raise APIError("authorization")
+    return key
 def fetch_page(key,code,kind,month,page):
     svc=TYPES[kind][1]
-    url=BASE+svc+"/get"+svc+"?"+urlencode({"serviceKey":key,"LAWD_CD":code,"DEAL_YMD":month,"pageNo":page,"numOfRows":PAGE_SIZE})
+    url=BASE+svc+"/get"+svc+"?"+urlencode({"serviceKey":normalized_key(key),"LAWD_CD":code,"DEAL_YMD":month,"pageNo":page,"numOfRows":PAGE_SIZE})
     # Never follow a redirect carrying credentials; do not emit the request URL or response.
     with build_opener(NoRedirect()).open(Request(url,headers={"User-Agent":"JOAN-Economy/1.8.2.4","Accept":"application/xml"}),timeout=8) as r:
         raw=r.read(4_000_001)
@@ -150,6 +159,9 @@ def validate(snapshot,now):
         raise ValueError("property schema")
     if [(r.get("regionCode"),r.get("kind"),r.get("month")) for r in rows]!=keys(now.date()) or not all(valid_row(r,now) for r in rows):
         raise ValueError("property rows")
+    if snapshot.get("attemptAt") is not None:
+        stamp=datetime.fromisoformat(snapshot["attemptAt"])
+        if stamp.tzinfo is None or stamp>now or stamp.date().isoformat()!=snapshot.get("attemptDay"):raise ValueError("property attempt timestamp")
     if snapshot.get("attemptDay")!=now.date().isoformat() and snapshot.get("attemptDay") is not None:
         raise ValueError("property attempt day")
 def collect(previous,now,key,fetch=fetch_page):
@@ -162,10 +174,20 @@ def collect(previous,now,key,fetch=fetch_page):
     day=now.date().isoformat()
     if not key:
         rows=[blank(k,"unconfigured") for k in wanted];attempt=None
-    elif prior.get("attemptDay")==day and set(old)==set(wanted) and all(r["status"]!="unconfigured" for r in old.values()):
+    elif prior.get("attemptDay")==day and set(old)==set(wanted) and all(r["status"]=="ok" for r in old.values()):
         rows=[old[k] for k in wanted];attempt=day
     else:
+        # Keep successful same-day observations; retry failed slots only.
+        # Bound repeated unsuccessful requests to one batch per three hours,
+        # unless migrating from the old snapshot without a receipt.
+        try:
+            last=datetime.fromisoformat(prior.get("attemptAt",""))
+            recent=last.tzinfo is not None and timedelta(0)<=now-last<timedelta(hours=3)
+        except (ValueError,TypeError):recent=False
         def one(k):
+            prev=old.get(k)
+            if prior.get("attemptDay")==day and prev and (prev["status"]=="ok" or (recent and prev["status"] in ("error","previous"))):
+                return prev
             try:
                 return dict(meta(*k),status="ok",observedAt=now.isoformat(),**query(key,*k,fetch=fetch))
             except Exception as exc:
@@ -174,7 +196,8 @@ def collect(previous,now,key,fetch=fetch_page):
                 return dict(prev,status="previous",errorCategory=err) if prev and prev["status"] in ("ok","previous") else dict(blank(k,"error"),errorCategory=err)
         with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(one,wanted))
         attempt=day
-    out={"version":1,"scope":"울산 5개 구·군 시범","attemptDay":attempt,"rows":rows}
+    stamp=None if not key else prior.get("attemptAt") if prior.get("attemptDay")==day and (all(r["status"]=="ok" for r in old.values()) and set(old)==set(wanted) or locals().get("recent",False) and set(old)==set(wanted)) else now.isoformat()
+    out={"version":1,"scope":"울산 5개 구·군 시범","attemptDay":attempt,"attemptAt":stamp,"rows":rows}
     validate(out,now)
     # Safe operational receipt: counts and category only.
     for kind in TYPES:

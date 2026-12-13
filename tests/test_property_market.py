@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime,date,timedelta,timezone
-from scripts.property_market import months,collect,query,validate
+from scripts.property_market import months,collect,query,validate,normalized_key
 NOW=datetime(2026,12,12,12,tzinfo=timezone(timedelta(hours=9)))
 def xml(code,month,kind="apt",n=6,cancel=False):
     rows=[]
@@ -66,3 +66,24 @@ class Property(unittest.TestCase):
         d=collect({},NOW,"key",denied)
         self.assertTrue(all(r["errorCategory"]=="authorization" for r in d["rows"]))
         self.assertNotIn("serviceKey=secret",str(d))
+
+    def test_key_formats(self):
+        self.assertEqual(normalized_key(" AbC+/= "), "AbC+/=")
+        self.assertEqual(normalized_key("AbC%2B%2F%3D"), "AbC+/=")
+        with self.assertRaises(ValueError):normalized_key("AbC%252B")
+        with self.assertRaises(ValueError):normalized_key("serviceKey=abc&other=x")
+    def test_retry_failed_slots_only(self):
+        calls=[]
+        def first(k,c,t,m,p):
+            if t=="land":raise OSError()
+            return xml(c,m)
+        a=collect({},NOW,"key",first)
+        self.assertEqual(sum(r["status"]=="ok" for r in a["rows"]),20)
+        def success(k,c,t,m,p):
+            calls.append(t)
+            return xml(c,m)
+        b=collect({"propertyMarket":a},NOW+timedelta(hours=1),"key",success)
+        self.assertEqual(a,b);self.assertEqual(calls,[])
+        c=collect({"propertyMarket":b},NOW+timedelta(hours=3),"key",success)
+        self.assertEqual(calls,["land"]*10)
+        self.assertTrue(all(r["status"]=="ok" for r in c["rows"]))
