@@ -30,3 +30,16 @@ class Cashflow(unittest.TestCase):
     def test_permission(self):
         d=collect(SCREEN,NOW,"key",False,lambda *_:self.fail("network"),workers=1)
         self.assertEqual(d["status"],"unconfigured")
+
+    def test_standard_capex_aliases_and_migration(self):
+        rows=[row("CashFlowsFromUsedInOperatingActivities",100),row("PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",-40),row("PurchaseOfPropertyPlantAndEquipment",40),row("PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",10)]
+        d=collect(SCREEN,NOW,"key",True,api(rows),workers=1)
+        self.assertEqual(d["rows"][0]["ppe"],40)
+        self.assertEqual(d["rows"][0]["intangibles"],10)
+        self.assertTrue(due({"dartCashflow":dict(d,methodRevision=1)},SCREEN,NOW))
+        self.assertFalse(due({"dartCashflow":d},SCREEN,NOW))
+    def test_alias_conflict_and_no_inferred_zero(self):
+        rows=[row("CashFlowsFromUsedInOperatingActivities",100),row("PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",40),row("PurchaseOfPropertyPlantAndEquipment",50)]
+        d=collect(SCREEN,NOW,"key",True,api(rows),workers=1)
+        self.assertIsNone(d["rows"][0]["ppe"])
+        self.assertIsNone(d["rows"][0]["intangibles"])

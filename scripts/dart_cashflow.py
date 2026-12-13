@@ -13,12 +13,15 @@ ACCOUNTS={
     ("CF","CashFlowsFromUsedInOperatingActivities"):"ocf",
     ("CF","PurchaseOfPropertyPlantAndEquipment"):"ppe",
     ("CF","PurchaseOfIntangibleAssets"):"intangibles",
+    ("CF","PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"):"ppe",
+    ("CF","PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities"):"intangibles",
     ("BS","CurrentAssets"):"currentAssets",
     ("BS","CurrentLiabilities"):"currentLiabilities",
 }
-KEYS=tuple(ACCOUNTS.values())
+KEYS=tuple(dict.fromkeys(ACCOUNTS.values()))
+METHOD_REVISION=2
 def base(screen):
-    return {"version":1,"period":screen.get("period"),"cohortDay":screen.get("attemptDay"),
+    return {"version":1,"methodRevision":METHOD_REVISION,"period":screen.get("period"),"cohortDay":screen.get("attemptDay"),
             "attemptDay":None,"status":"pending","rows":[],"sourceUrl":GUIDE}
 def identity(r):
     return {k:r[k] for k in ("code","receipt","basis")}
@@ -40,6 +43,8 @@ def extract(raw,r,screen):
             # nonempty accumulation value, require agreement instead of guessing.
             if row.get("sj_div")=="CF" and row.get("thstrm_add_amount") not in (None,"","-"):
                 if money(row["thstrm_add_amount"])!=amount:raise ValueError("period disagreement")
+            # These purchase concepts denote cash outflows; normalize sign before comparing aliases.
+            if key in ("ppe","intangibles"):amount=abs(amount)
             if key in found and found[key]!=amount:raise ValueError("duplicate account disagreement")
             found[key]=amount
         except (ValueError,TypeError):conflicts.add(key)
@@ -71,7 +76,7 @@ def collect(screen,now,key,allowed,get=None,workers=2):
     validate(result,screen,now)
     return result
 def validate(d,screen,now):
-    if not isinstance(d,dict) or d.get("version")!=1 or d.get("sourceUrl")!=GUIDE or d.get("period")!=screen.get("period") or d.get("cohortDay")!=screen.get("attemptDay"):raise ValueError("cashflow scope")
+    if not isinstance(d,dict) or d.get("version")!=1 or d.get("methodRevision")!=METHOD_REVISION or d.get("sourceUrl")!=GUIDE or d.get("period")!=screen.get("period") or d.get("cohortDay")!=screen.get("attemptDay"):raise ValueError("cashflow scope")
     state=d["status"];rows=d["rows"]
     if state in ("pending","unconfigured"):
         if rows or d["attemptDay"] is not None:raise ValueError("cashflow pending")

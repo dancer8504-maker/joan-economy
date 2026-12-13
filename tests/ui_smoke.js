@@ -256,3 +256,11 @@ go('filterDart("quality","all")');
 
 go('data={...data,dartCashflow:null,dartRisk:{...riskFixture,events:[{code:dartFixture.rows[0].code,receipt:kstToday().replaceAll("-","")+"000001",filed:kstToday(),title:"유상증자",flags:["자금조달·희석 확인"],note:""}]}}');
 assert.equal(go('dartResearchPriority(dartFixture.rows[0])'),'reviewRisk');
+
+assert.equal(go('valuationCalc({cap:"1000",earn:"100",equity:"500",day:kstToday()}).pe'),10);
+assert.equal(go('valuationCalc({cap:"1000",earn:"100",equity:"500",day:kstToday()}).pb'),2);
+assert.equal(go('valuationCalc({cap:"1000",earn:"-100",equity:"0",day:kstToday()}).pe'),null);
+assert.equal(go('valuationCalc({cap:"1000",earn:"-100",equity:"0",day:kstToday()}).pb'),null);
+assert.ok(go('valuationCalc({cap:"1000",earn:"100",equity:"500",day:"2000-01-01"}).error'));
+assert.equal(go('valuationCalc({cap:"1000",earn:"",equity:"500",day:kstToday()}).pe'),null);
+assert.equal(go('Object.values(dartPriorityCounts(dartFixture)).reduce((a,b)=>a+b,0)'),12);
