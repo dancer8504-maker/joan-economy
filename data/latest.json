@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 00:37 KST",
+  "updatedAt": "2026-12-14 04:42 KST",
   "summary": "시장지표 정상 4/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-14T00:37:06.692804+09:00",
+      "fetchedAt": "2026-12-14T04:42:59.655389+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-14T00:37:06.692804+09:00",
+      "fetchedAt": "2026-12-14T04:42:59.655389+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-14T00:37:06.692804+09:00",
+      "fetchedAt": "2026-12-14T04:42:59.655389+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1076,7 +1076,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "delayed",
-      "fetchedAt": "2026-12-14T00:37:06.692804+09:00",
+      "fetchedAt": "2026-12-14T04:42:59.655389+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1365,7 +1365,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "delayed",
-      "fetchedAt": "2026-12-14T00:37:06.692804+09:00",
+      "fetchedAt": "2026-12-14T04:42:59.655389+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1658,7 +1658,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-14T00:37:06.692804+09:00",
+      "fetchedAt": "2026-12-14T04:42:59.655389+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -4352,7 +4352,7 @@
         "cacheReason": null
       },
       {
-        "title": "미래기금, '국채 조달금리' 웃도는 수익률 정조준",
+        "title": "미래기금, '국채 조달금리' 웃도는 수익률 목표로",
         "description": "한국경제 | 12-13 18:19 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367861",
         "source": "한국경제",
@@ -4429,7 +4429,7 @@
         "cacheReason": null
       },
       {
-        "title": "BNK증권 대표 김기형…운용 대표 김홍곤",
+        "title": "BNK증권 대표 김기형…운용엔 김홍곤",
         "description": "한국경제 | 12-13 18:00 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367921",
         "source": "한국경제",
@@ -4473,7 +4473,7 @@
         "cacheReason": null
       },
       {
-        "title": "삼성전자, 토종 AI칩 기업 '리벨리온'에 3000억 지분 투자",
+        "title": "토종 AI칩 기업 '리벨리온'에 삼성전자, 3000억 지분 투자",
         "description": "한국경제 | 12-13 17:57 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367991",
         "source": "한국경제",
@@ -4484,7 +4484,7 @@
         "cacheReason": null
       },
       {
-        "title": "규제합리화위 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
+        "title": "규제합리화委 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
         "description": "한국경제 | 12-13 17:56 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367481",
         "source": "한국경제",
@@ -4495,7 +4495,7 @@
         "cacheReason": null
       },
       {
-        "title": "2년 미룬 LNG 열병합발전소 본입찰 시작",
+        "title": "AI發 전력수요 늘자…2년 미룬 LNG 열병합 본입찰",
         "description": "한국경제 | 12-13 17:55 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121367771",
         "source": "한국경제",
@@ -6682,42 +6682,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 65,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 49,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 44,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     }
   },
   "glossary": [
@@ -8214,7 +8214,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-14",
-      "updatedAt": "2026-12-14 00:37 KST",
+      "updatedAt": "2026-12-14 04:42 KST",
       "news": [
         {
           "title": "개편된 소비자물가 촉각…금통위 의사록도 공개",
@@ -8470,7 +8470,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8483,7 +8483,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8498,7 +8498,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8511,7 +8511,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8526,7 +8526,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -8539,7 +8539,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -8855,7 +8855,7 @@
     },
     {
       "id": "04d7715751d736495bbb",
-      "title": "미래기금, '국채 조달금리' 웃도는 수익률 정조준",
+      "title": "미래기금, '국채 조달금리' 웃도는 수익률 목표로",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T18:19:32+09:00",
       "lastAt": "2026-12-13T18:19:32+09:00",
@@ -8866,7 +8866,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "미래기금, '국채 조달금리' 웃도는 수익률 정조준",
+          "title": "미래기금, '국채 조달금리' 웃도는 수익률 목표로",
           "url": "https://www.hankyung.com/article/2026121367861",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -9051,7 +9051,7 @@
     },
     {
       "id": "c9580cd143871cdb2146",
-      "title": "BNK증권 대표 김기형…운용 대표 김홍곤",
+      "title": "BNK증권 대표 김기형…운용엔 김홍곤",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T18:00:58+09:00",
       "lastAt": "2026-12-13T18:00:58+09:00",
@@ -9062,7 +9062,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "BNK증권 대표 김기형…운용 대표 김홍곤",
+          "title": "BNK증권 대표 김기형…운용엔 김홍곤",
           "url": "https://www.hankyung.com/article/2026121367921",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -9135,7 +9135,7 @@
     },
     {
       "id": "0de91c4df1e2c2da547c",
-      "title": "삼성전자, 토종 AI칩 기업 '리벨리온'에 3000억 지분 투자",
+      "title": "토종 AI칩 기업 '리벨리온'에 삼성전자, 3000억 지분 투자",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T17:57:55+09:00",
       "lastAt": "2026-12-13T17:57:55+09:00",
@@ -9146,7 +9146,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "삼성전자, 토종 AI칩 기업 '리벨리온'에 3000억 지분 투자",
+          "title": "토종 AI칩 기업 '리벨리온'에 삼성전자, 3000억 지분 투자",
           "url": "https://www.hankyung.com/article/2026121367991",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -9163,7 +9163,7 @@
     },
     {
       "id": "2711be35cf5e98a19cd6",
-      "title": "규제합리화위 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
+      "title": "규제합리화委 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T17:56:44+09:00",
       "lastAt": "2026-12-13T17:56:44+09:00",
@@ -9174,7 +9174,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "규제합리화위 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
+          "title": "규제합리화委 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
           "url": "https://www.hankyung.com/article/2026121367481",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -9191,7 +9191,7 @@
     },
     {
       "id": "12d9bb15ce2f1347e660",
-      "title": "2년 미룬 LNG 열병합발전소 본입찰 시작",
+      "title": "AI發 전력수요 늘자…2년 미룬 LNG 열병합 본입찰",
       "topic": "기타 경제",
       "firstAt": "2026-12-13T17:55:15+09:00",
       "lastAt": "2026-12-13T17:55:15+09:00",
@@ -9202,7 +9202,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "2년 미룬 LNG 열병합발전소 본입찰 시작",
+          "title": "AI發 전력수요 늘자…2년 미룬 LNG 열병합 본입찰",
           "url": "https://www.hankyung.com/article/2026121367771",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -10651,13 +10651,13 @@
     "BEA": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00",
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 9,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00",
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00",
       "error": null
     }
   },
@@ -11021,11 +11021,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-14T00:37:06.692804+09:00",
+    "lastSuccess": "2026-12-14T04:42:59.655389+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-14T00:37:06.692804+09:00",
+    "checkedAt": "2026-12-14T04:42:59.655389+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -11069,7 +11069,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 51,
+        "consecutiveFailures": 52,
         "recovered": false
       },
       "일정 · BEA": {
@@ -11159,12 +11159,12 @@
       },
       "시장 · WTI": {
         "status": "delayed",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "시장 · 브렌트유": {
         "status": "delayed",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "시장 · 금": {
@@ -11203,8 +11203,8 @@
         "recovered": false
       },
       "지역 부동산 · 공장·창고": {
-        "status": "partial",
-        "consecutiveFailures": 1,
+        "status": "ok",
+        "consecutiveFailures": 0,
         "recovered": false
       },
       "전국 부동산 · 아파트 매매가격지수 변동률": {
@@ -11248,7 +11248,7 @@
         "recovered": false
       }
     },
-    "degraded": 4,
+    "degraded": 3,
     "unconfigured": 6,
     "pending": 0,
     "method": "출처·분석 단위별 수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"
@@ -11471,17 +11471,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     }
   },
   "koreaIndicators": [
@@ -11676,17 +11676,17 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-14T00:37:06.692804+09:00"
+      "lastSuccess": "2026-12-14T04:42:59.655389+09:00"
     }
   },
   "searchIndex": [
@@ -11875,7 +11875,7 @@
     {
       "id": "04d7715751d736495bbba372",
       "url": "https://www.hankyung.com/article/2026121367861",
-      "title": "미래기금, '국채 조달금리' 웃도는 수익률 정조준",
+      "title": "미래기금, '국채 조달금리' 웃도는 수익률 목표로",
       "source": "한국경제",
       "publishedAt": "2026-12-13T18:19:32+09:00",
       "status": "ok",
@@ -11966,7 +11966,7 @@
     {
       "id": "c9580cd143871cdb2146565b",
       "url": "https://www.hankyung.com/article/2026121367921",
-      "title": "BNK증권 대표 김기형…운용 대표 김홍곤",
+      "title": "BNK증권 대표 김기형…운용엔 김홍곤",
       "source": "한국경제",
       "publishedAt": "2026-12-13T18:00:58+09:00",
       "status": "ok",
@@ -12018,7 +12018,7 @@
     {
       "id": "0de91c4df1e2c2da547ca137",
       "url": "https://www.hankyung.com/article/2026121367991",
-      "title": "삼성전자, 토종 AI칩 기업 '리벨리온'에 3000억 지분 투자",
+      "title": "토종 AI칩 기업 '리벨리온'에 삼성전자, 3000억 지분 투자",
       "source": "한국경제",
       "publishedAt": "2026-12-13T17:57:55+09:00",
       "status": "ok",
@@ -12031,7 +12031,7 @@
     {
       "id": "2711be35cf5e98a19cd6d17a",
       "url": "https://www.hankyung.com/article/2026121367481",
-      "title": "규제합리화위 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
+      "title": "규제합리화委 이례적 참석한 이소영 장관…'비대면 문턱' 더 낮춰지나",
       "source": "한국경제",
       "publishedAt": "2026-12-13T17:56:44+09:00",
       "status": "ok",
@@ -12044,7 +12044,7 @@
     {
       "id": "12d9bb15ce2f1347e660456f",
       "url": "https://www.hankyung.com/article/2026121367771",
-      "title": "2년 미룬 LNG 열병합발전소 본입찰 시작",
+      "title": "AI發 전력수요 늘자…2년 미룬 LNG 열병합 본입찰",
       "source": "한국경제",
       "publishedAt": "2026-12-13T17:55:15+09:00",
       "status": "ok",
@@ -16673,7 +16673,7 @@
     "collectionRevision": 3,
     "scope": "울산 5개 구·군 시범",
     "attemptDay": "2026-12-14",
-    "attemptAt": "2026-12-14T00:37:06.692804+09:00",
+    "attemptAt": "2026-12-14T04:42:59.655389+09:00",
     "rows": [
       {
         "regionCode": "31110",
@@ -27300,8 +27300,8 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:25:25.963972+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-14T04:42:59.655389+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27309,9 +27309,7 @@
         "amountSampleCount": 1,
         "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "network",
-        "errorDetail": null
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -37227,7 +37225,7 @@
         "note": "유"
       }
     ],
-    "checkedAt": "2026-12-14T00:37:06.692804+09:00"
+    "checkedAt": "2026-12-14T04:42:59.655389+09:00"
   },
   "dartCashflow": {
     "version": 1,
