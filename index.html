@@ -1056,7 +1056,15 @@ function aptPooledMap(months,p=data?.aptPooled,region=propertyRegion){
  if(!validAptPooled(p)||p.throughMonth!==months.at(-1)?.month||months.at(-1)?.status!=='ok')return new Map();
  const r=p.regions[region],age=Date.now()-Date.parse(r?.observedAt);
  if(r?.status!=='ok'||age<0||age>8*86400000)return new Map();
- return new Map(r.groups.map(g=>[aptGroupKey(g),g]));
+ // Independently collected monthly and pooled snapshots can disagree after corrections.
+ const byMonth=new Map(months.filter(x=>x.status==='ok'&&Array.isArray(x.aptGroups?.groups)).map(x=>[x.month,new Map(x.aptGroups.groups.map(g=>[aptGroupKey(g),g]))]));
+ const eligible=r.groups.filter(g=>{
+  const window=months.filter(x=>x.month>=g.fromMonth&&x.month<=g.throughMonth);
+  if(window.length!==g.window||window.some(x=>!byMonth.has(x.month)))return false;
+  const key=aptGroupKey(g),obs=window.map(x=>({month:x.month,v:byMonth.get(x.month).get(key)})).filter(x=>x.v);
+  return obs.length===g.activeMonths&&obs.at(-1)?.month===g.lastTradeMonth&&obs.every(x=>x.v.validCount===x.v.count)&&obs.reduce((n,x)=>n+x.v.count,0)===g.count;
+ });
+ return new Map(eligible.map(g=>[aptGroupKey(g),g]));
 }
 function aptPooledView(g,months,groups,pooled){
  const direct=aptEstimate(g,months,groups);
@@ -1071,7 +1079,7 @@ function aptComplexView(rows){
  const filtered=groups.filter(g=>[g.dong,g.name,g.lot,g.area].join(' ').normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q)&&(!aptWatchOnly||aptWatch.has(aptWatchId(g)))&&(!aptComparableOnly||aptGroupChange(g,months.slice(-2))!==null));
  const price=x=>x==null?'표본 부족':invNum(x)+'만원';
  const monthLabel=r=>r.month.slice(0,4)+'-'+r.month.slice(4);
- return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><div class="search-controls"><label><input type="checkbox" '+(aptWatchOnly?'checked':'')+' onchange="aptSetFilter(\'watch\',this.checked)"> 관심 면적만</label><label><input type="checkbox" '+(aptComparableOnly?'checked':'')+' onchange="aptSetFilter(\'comparable\',this.checked)"> 두 달 비교 가능만</label></div><p class="status">관심 저장 '+aptWatch.size+'개 (이 기기에만 저장) '+esc(aptWatchError)+'</p><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · 정상 월 '+months.filter(r=>r.status==='ok'&&r.aptGroups).length+'/'+months.length+' · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
+ return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><div class="search-controls"><label><input type="checkbox" '+(aptWatchOnly?'checked':'')+' onchange="aptSetFilter(\'watch\',this.checked)"> 관심 면적만</label><label><input type="checkbox" '+(aptComparableOnly?'checked':'')+' onchange="aptSetFilter(\'comparable\',this.checked)"> 두 달 비교 가능만</label></div><p class="status">관심 저장 '+aptWatch.size+'개 (이 기기에만 저장) '+esc(aptWatchError)+'</p><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · 누적가격 검증 통과 '+pooled.size+'개 · 정상 월 '+months.filter(r=>r.status==='ok'&&r.aptGroups).length+'/'+months.length+' · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
  (filtered.length?filtered.slice(0,aptLimit).map(g=>{
   const diff=aptGroupChange(g,months.slice(-2)),peak=aptPeak(g,months),key=aptWatchId(g);
   return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small><button class="refresh" data-apt-key="'+esc(key)+'" aria-pressed="'+aptWatch.has(key)+'" onclick="aptToggleWatch(this.dataset.aptKey)">'+(aptWatch.has(key)?'관심 해제':'관심 등록')+'</button>' +months.slice(-2).map(r=>{
@@ -1079,7 +1087,7 @@ function aptComplexView(rows){
    return '<p>'+monthLabel(r)+' · '+(v?esc(v.count)+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>';
   }).join('')+aptPooledView(g,months,groups,pooled)+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p>'+(peak?'<p>관측 월 중앙값 최고 '+price(peak.value)+' ('+esc(peak.month)+', '+peak.n+'개월 유효) · 최고 중앙값 대비 최근 월 '+(peak.change===null?'미확보':invNum(peak.change)+'%')+'</p>':'<p class="status">기간 내 월 중앙값 비교 자료 부족</p>')+'<details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
  }).join('')+(filtered.length>aptLimit?'<button class="refresh" onclick="aptMore()">30개 더 보기</button>':''):'<p>조건에 맞는 단지별 자료 없음 또는 수집 대기.</p>')+
- '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다. 참고가격은 최대 12개월 동일 면적 관측값 또는 최근 3개 비교월의 같은 단지 유사 면적 2개 이상(면적 차이 10% 이내)을 사용합니다. 현재 시세나 예측 오차 범위가 아닙니다. 누적 자료가 정상 수집되면 동일 면적 3·6·12개월 중 최소 5건 및 2개 거래월을 충족한 최단 기간의 실제 거래 중앙값을 별도로 표시합니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
+ '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다. 참고가격은 최대 12개월 동일 면적 관측값 또는 최근 3개 비교월의 같은 단지 유사 면적 2개 이상(면적 차이 10% 이내)을 사용합니다. 현재 시세나 예측 오차 범위가 아닙니다. 누적 자료가 정상 수집되면 동일 면적 3·6·12개월 중 최소 5건 및 2개 거래월을 충족한 최단 기간의 실제 거래 중앙값을 별도로 표시합니다. 월별 집계와 거래 건수·거래월이 불일치하면 누적가격은 숨깁니다. 건수 일치만으로 가격 정정까지 검증되는 것은 아닙니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
 }
 function propertyDashboard(){
  const rows=propertyRows(), selected=rows.filter(r=>r.kind===propertyKind&&r.regionCode===propertyRegion).sort((a,b)=>b.month.localeCompare(a.month));
@@ -1171,16 +1179,16 @@ function setAppearance(theme,font){
  catch(e){document.getElementById('appearance-status').textContent='화면 설정 저장 실패';applyAppearance();return false}
 }
 function toggleSettings(){const el=document.getElementById('settings-panel');el.hidden=!el.hidden;const btn=document.getElementById('settings-toggle');if(btn.setAttribute)btn.setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden&&el.scrollIntoView)el.scrollIntoView({block:'start'})}
-const backupKeys=['joan-watch-v1','joan-bookmarks-v1','joan-learning-v1','joan-school-v1'];
+const backupKeys=['joan-watch-v1','joan-bookmarks-v1','joan-learning-v1','joan-school-v1','joan-apt-watch-v1'];
 const uniq=a=>[...new Set(a)];
 const validList=(a,max,fn)=>Array.isArray(a)&&a.length<=max&&a.every(fn)&&new Set(a).size===a.length;
 function backupData(){
- return {format:'JOAN_ECONOMY_PERSONAL',version:1,exportedAt:new Date().toISOString(),watch:uniq([...watch]),bookmarks:bookmarks.map(cleanBookmark),learning:{learned:[...learned],quizPassed:[...quizPassed]},school:{correct:uniq(schoolState.correct),wrong:uniq(schoolState.wrong)}};
+ return {format:'JOAN_ECONOMY_PERSONAL',version:1,exportedAt:new Date().toISOString(),watch:uniq([...watch]),aptWatch:uniq([...aptWatch]),bookmarks:bookmarks.map(cleanBookmark),learning:{learned:[...learned],quizPassed:[...quizPassed]},school:{correct:uniq(schoolState.correct),wrong:uniq(schoolState.wrong)}};
 }
 function cleanBookmark(x){return {id:x.id,title:x.title,source:x.source,url:x.url,publishedAt:x.publishedAt,savedAt:x.savedAt}}
 function validBackup(x){
  return x&&x.format==='JOAN_ECONOMY_PERSONAL'&&x.version===1&&typeof x.exportedAt==='string'&&Number.isFinite(Date.parse(x.exportedAt))&&
- validList(x.watch,100,v=>typeof v==='string'&&/^\d{6}$/.test(v))&&Array.isArray(x.bookmarks)&&x.bookmarks.length<=100&&x.bookmarks.every(validBookmark)&&new Set(x.bookmarks.map(b=>b.id)).size===x.bookmarks.length&&
+ validList(x.watch,100,v=>typeof v==='string'&&/^\d{6}$/.test(v))&&(!Object.hasOwn(x,'aptWatch')||validList(x.aptWatch,100,aptValidWatchId))&&Array.isArray(x.bookmarks)&&x.bookmarks.length<=100&&x.bookmarks.every(validBookmark)&&new Set(x.bookmarks.map(b=>b.id)).size===x.bookmarks.length&&
  x.learning&&validList(x.learning.learned,200,termId)&&validList(x.learning.quizPassed,200,termId)&&
  schoolValid(x.school)&&validList(x.school.correct,SCHOOL.length,id=>SCHOOL.some(q=>q.id===id))&&validList(x.school.wrong,SCHOOL.length,id=>SCHOOL.some(q=>q.id===id));
 }
@@ -1190,9 +1198,9 @@ function mergeBackup(x){
  if(!validBackup(old))throw Error('현재 저장 기록 형식 확인 필요');
  const map=new Map(old.bookmarks.map(b=>[b.id,b]));
  for(const b of x.bookmarks){if(!map.has(b.id))map.set(b.id,cleanBookmark(b))}
- const next={...old,watch:uniq([...old.watch,...x.watch]),bookmarks:[...map.values()],learning:{learned:uniq([...old.learning.learned,...x.learning.learned]),quizPassed:uniq([...old.learning.quizPassed,...x.learning.quizPassed])},school:{correct:uniq([...old.school.correct,...x.school.correct]),wrong:uniq([...old.school.wrong,...x.school.wrong])}};
+ const next={...old,watch:uniq([...old.watch,...x.watch]),aptWatch:uniq([...old.aptWatch,...(x.aptWatch??[])]),bookmarks:[...map.values()],learning:{learned:uniq([...old.learning.learned,...x.learning.learned]),quizPassed:uniq([...old.learning.quizPassed,...x.learning.quizPassed])},school:{correct:uniq([...old.school.correct,...x.school.correct]),wrong:uniq([...old.school.wrong,...x.school.wrong])}};
  if(!validBackup(next))throw Error('합친 기록이 저장 한도를 초과합니다. 기존 기록은 그대로 유지됩니다.');
- const values=[next.watch,next.bookmarks,next.learning,next.school].map(v=>JSON.stringify(v));
+ const values=[next.watch,next.bookmarks,next.learning,next.school,next.aptWatch].map(v=>JSON.stringify(v));
  // Read before writing; rollback attempted on any failure. LocalStorage has no multi-key transaction.
  const before=backupKeys.map(k=>localStorage.getItem(k));
  let written=0;
@@ -1201,7 +1209,7 @@ function mergeBackup(x){
   let rollback=true;for(let i=written-1;i>=0;i--)try{if(before[i]===null)localStorage.removeItem(backupKeys[i]);else localStorage.setItem(backupKeys[i],before[i])}catch(err){rollback=false}
   throw Error(rollback?'저장 실패 · 이전 기록 복구 완료':'저장 및 일부 복구 실패 · 백업 JSON을 보관하고 저장소를 확인하세요.');
  }
- watch=new Set(next.watch);bookmarks=next.bookmarks;learned=new Set(next.learning.learned);quizPassed=new Set(next.learning.quizPassed);schoolState=next.school;
+ watch=new Set(next.watch);aptWatch=new Set(next.aptWatch);aptWatchError='';bookmarks=next.bookmarks;learned=new Set(next.learning.learned);quizPassed=new Set(next.learning.quizPassed);schoolState=next.school;
  schoolIdx=0;schoolAnswered=false;schoolFeedback='';schoolError='';watchError='';bookmarkError='';learnError='';
  render();return next;
 }
@@ -1223,7 +1231,7 @@ async function readBackupFile(input){
 }
 function restoreBackup(){
  const status=document.getElementById('backup-status');
- try{const value=document.getElementById('backup-text').value;if(typeof value!=='string'||value.length>2000000)throw Error('백업 크기 제한 또는 입력 오류');const next=mergeBackup(JSON.parse(value));status.textContent='합치기 완료 · 관심 '+next.watch.length+'개, 기사 '+next.bookmarks.length+'건, 학습 '+next.learning.learned.length+'개';return true}
+ try{const value=document.getElementById('backup-text').value;if(typeof value!=='string'||value.length>2000000)throw Error('백업 크기 제한 또는 입력 오류');const next=mergeBackup(JSON.parse(value));status.textContent='합치기 완료 · 관심 '+next.watch.length+'개, 관심 아파트 '+next.aptWatch.length+'개, 기사 '+next.bookmarks.length+'건, 학습 '+next.learning.learned.length+'개';return true}
  catch(e){status.textContent='합치기 실패 · '+e.message;return false}
 }
 function changeTab(t){if(!tabs.includes(t))return;current=t;render();if(window.scrollTo)window.scrollTo({top:0,behavior:'instant'})}
