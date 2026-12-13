@@ -914,6 +914,60 @@ let propertyKind='apt',propertyRegion='31200';
 function propertyRows(){return Array.isArray(data?.propertyMarket?.rows)?data.propertyMarket.rows:[]}
 function chooseProperty(kind,region){aptQuery='';aptLimit=30;if(['apt','land','industrial'].includes(kind))propertyKind=kind;if(['31110','31140','31170','31200','31710'].includes(region))propertyRegion=region;render(true)}
 let aptQuery='',aptLimit=30;
+let aptWatch=new Set(),aptWatchOnly=false,aptComparableOnly=false,aptWatchError='';
+function aptWatchId(g,region=propertyRegion){return JSON.stringify([region,g.dong,g.lot,g.name,g.buildYear,g.area])}
+function aptValidWatchId(key){
+ try{
+  if(typeof key!=='string'||key.length>700)return false;
+  const v=JSON.parse(key);
+  return Array.isArray(v)&&v.length===6&&['31110','31140','31170','31200','31710'].includes(v[0])&&v.slice(1,4).every(x=>typeof x==='string'&&x.length>0&&x.length<=120)&&Number.isInteger(v[4])&&v[4]>=1800&&v[4]<=2100&&typeof v[5]==='string'&&/^\d+(?:\.\d+)?$/.test(v[5])&&Number(v[5])>0&&Number(v[5])<=10000;
+ }catch(e){return false}
+}
+try{const saved=JSON.parse(localStorage.getItem('joan-apt-watch-v1')||'[]');if(Array.isArray(saved))aptWatch=new Set(saved.filter(aptValidWatchId).slice(0,100))}catch(e){aptWatchError='관심 아파트 저장소 접근 실패'}
+function aptToggleWatch(key){
+ if(!aptValidWatchId(key))return;
+ const next=new Set(aptWatch);
+ if(next.has(key))next.delete(key);
+ else{if(next.size>=100){aptWatchError='최대 100개 면적 그룹까지 저장할 수 있습니다.';render(true);return}next.add(key)}
+ try{localStorage.setItem('joan-apt-watch-v1',JSON.stringify([...next]));aptWatch=next;aptWatchError=''}catch(e){aptWatchError='기기 저장 공간 오류로 변경하지 못했습니다.'}
+ render(true);
+}
+function aptSetFilter(key,v){
+ if(key==='watch')aptWatchOnly=!!v;
+ if(key==='comparable')aptComparableOnly=!!v;
+ aptLimit=30;render(true);
+}
+function aptPeak(g,months){
+ const seen=months.filter(r=>r.status==='ok'&&g.values[r.month]?.status==='ok'&&Number.isFinite(g.values[r.month]?.median)).map(r=>({month:r.month,value:g.values[r.month].median}));
+ if(seen.length<2)return null;
+ const peak=seen.reduce((a,b)=>b.value>a.value?b:a),latest=seen.find(x=>x.month===months.at(-1)?.month);
+ return {...peak,n:seen.length,change:latest?(latest.value/peak.value-1)*100:null};
+}
+function validAptGroupsUI(r){
+ const d=r.aptGroups;
+ if(d==null)return true;
+ if(r.kind!=='apt'||!['ok','previous'].includes(r.status)||!Number.isInteger(r.reportedCount)||r.reportedCount<0||r.reportedCount>5000||!Array.isArray(d.groups)||d.groups.length>r.reportedCount||!Number.isInteger(d.unassignedCount)||d.unassignedCount<0||d.unassignedCount>r.reportedCount)return false;
+ const seen=new Set();let count=d.unassignedCount;
+ for(const g of d.groups){
+  if(!g||!aptValidWatchId(aptWatchId(g,r.regionCode))||!Number.isInteger(g.count)||g.count<1||g.count>r.reportedCount||!Number.isInteger(g.validCount)||g.validCount<0||g.validCount>g.count)return false;
+  const k=aptWatchId(g,r.regionCode);
+  if(seen.has(k))return false;seen.add(k);count+=g.count;
+  if(g.count>=3&&g.validCount===g.count){if(!Number.isFinite(g.medianManwon)||g.medianManwon<=0||g.medianManwon>1e12)return false}
+  else if(g.medianManwon!==null)return false;
+ }
+ return count===r.reportedCount;
+}
+function validAptHistory(d){
+ if(!d||d.version!==1||!Array.isArray(d.rows)||d.rows.length!==60)return false;
+ const regs=['31110','31140','31170','31200','31710'],seen=new Set(),months=new Set();
+ for(const r of d.rows){
+  if(!r||r.kind!=='apt'||!regs.includes(r.regionCode)||typeof r.month!=='string'||!/^\d{4}(0[1-9]|1[0-2])$/.test(r.month)||!['ok','previous','error','unconfigured'].includes(r.status)||!validAptGroupsUI(r)||(['ok','previous'].includes(r.status)&&!r.aptGroups))return false;
+  const k=r.regionCode+':'+r.month;if(seen.has(k))return false;seen.add(k);months.add(r.month);
+ }
+ if(months.size!==12||regs.some(c=>[...months].some(m=>!seen.has(c+':'+m))))return false;
+ const m=[...months].sort().map(x=>Number(x.slice(0,4))*12+Number(x.slice(4)));
+ return m.every((x,i)=>i===0||x===m[i-1]+1);
+}
 function aptGroupKey(g){return JSON.stringify([g.dong,g.lot,g.name,g.buildYear,g.area])}
 function aptGroupRows(rows){
  const months=rows.slice().sort((a,b)=>a.month.localeCompare(b.month)), map=new Map();
@@ -937,7 +991,7 @@ function aptSearch(v){aptQuery=String(v).slice(0,100);aptLimit=30;render(true)}
 function aptMore(){aptLimit+=30;render(true)}
 function aptHistoryRows(selected){
  const history=data?.aptHistory;
- if(history?.version!==1||!Array.isArray(history.rows))return selected;
+ if(!validAptHistory(history))return selected;
  const rows=history.rows.filter(r=>r.regionCode===propertyRegion&&r.kind==='apt');
  if(rows.length!==12||new Set(rows.map(r=>r.month)).size!==12||rows.some(r=>!/^\d{6}$/.test(r.month)))return selected;
  return rows;
@@ -959,16 +1013,16 @@ function aptHistoryChart(g,months){
 function aptComplexView(rows){
  const months=aptHistoryRows(rows).slice().sort((a,b)=>a.month.localeCompare(b.month)), groups=aptGroupRows(months);
  const q=aptQuery.trim().normalize('NFKC').toLocaleLowerCase('ko-KR');
- const filtered=groups.filter(g=>[g.dong,g.name,g.lot,g.area].join(' ').normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q));
+ const filtered=groups.filter(g=>[g.dong,g.name,g.lot,g.area].join(' ').normalize('NFKC').toLocaleLowerCase('ko-KR').includes(q)&&(!aptWatchOnly||aptWatch.has(aptWatchId(g)))&&(!aptComparableOnly||aptGroupChange(g,months.slice(-2))!==null));
  const price=x=>x==null?'표본 부족':invNum(x)+'만원';
  const monthLabel=r=>r.month.slice(0,4)+'-'+r.month.slice(4);
- return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · 정상 월 '+months.filter(r=>r.status==='ok'&&r.aptGroups).length+'/'+months.length+' · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
+ return '<section><h2>아파트 단지·전용면적별 실거래</h2><p class="status">법정동·지번·단지명·건축연도·정확한 전용면적이 동일한 거래만 비교. 해제 거래 제외. 면적 또는 단지 식별 정보 누락 시 제외.</p><label>단지명 / 동 / 면적 검색<input type="search" aria-label="아파트 단지 검색" placeholder="단지명, 법정동, 면적" value="'+esc(aptQuery)+'" onchange="aptSearch(this.value)"></label><div class="search-controls"><label><input type="checkbox" '+(aptWatchOnly?'checked':'')+' onchange="aptSetFilter(\'watch\',this.checked)"> 관심 면적만</label><label><input type="checkbox" '+(aptComparableOnly?'checked':'')+' onchange="aptSetFilter(\'comparable\',this.checked)"> 두 달 비교 가능만</label></div><p class="status">관심 저장 '+aptWatch.size+'개 (이 기기에만 저장) '+esc(aptWatchError)+'</p><p class="status">검색 결과 '+filtered.length+'개 면적 그룹 / 전체 '+groups.length+'개 · 정상 월 '+months.filter(r=>r.status==='ok'&&r.aptGroups).length+'/'+months.length+' · '+months.map(r=>monthLabel(r)+' 미분류 '+(r.aptGroups?.unassignedCount??'미확인')+'건').join(' · ')+'</p>'+
  (filtered.length?filtered.slice(0,aptLimit).map(g=>{
-  const diff=aptGroupChange(g,months.slice(-2));
-  return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small>' +months.slice(-2).map(r=>{
+  const diff=aptGroupChange(g,months.slice(-2)),peak=aptPeak(g,months),key=aptWatchId(g);
+  return '<div class="metric"><strong>'+esc(g.name)+'</strong><small>'+esc(g.dong)+' '+esc(g.lot)+' · '+g.buildYear+'년 · 전용 '+esc(g.area)+'㎡</small><button class="refresh" data-apt-key="'+esc(key)+'" aria-pressed="'+aptWatch.has(key)+'" onclick="aptToggleWatch(this.dataset.aptKey)">'+(aptWatch.has(key)?'관심 해제':'관심 등록')+'</button>' +months.slice(-2).map(r=>{
    const v=g.values[r.month];
    return '<p>'+monthLabel(r)+' · '+(v?esc(v.count)+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>';
-  }).join('')+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p><details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
+  }).join('')+'<p><b>'+ (diff===null?'가격 변화 판단 보류':'동일 면적 거래 중앙값 차이 '+(diff>0?'+':'')+invNum(diff)+'%')+'</b></p>'+(peak?'<p>관측 월 중앙값 최고 '+price(peak.value)+' ('+esc(peak.month)+', '+peak.n+'개월 유효) · 최고 중앙값 대비 최근 월 '+(peak.change===null?'미확보':invNum(peak.change)+'%')+'</p>':'<p class="status">기간 내 월 중앙값 비교 자료 부족</p>')+'<details><summary>월별 가격·거래량 추이 ('+months.length+'개월)</summary>'+aptHistoryChart(g,months)+months.map(r=>{const v=g.values[r.month];return '<p>'+monthLabel(r)+' · '+(v?v.count+'건 · '+price(v.median)+(v.status==='previous'?' (이전 조회)':''):r.status==='ok'&&r.aptGroups?'해당 면적 신고 없음':'자료 미확보')+'</p>'}).join('')+'</details></div>';
  }).join('')+(filtered.length>aptLimit?'<button class="refresh" onclick="aptMore()">30개 더 보기</button>':''):'<p>조건에 맞는 단지별 자료 없음 또는 수집 대기.</p>')+
  '<p class="status">최근 12개 완료 계약월을 목표로 수집하며 과거 10개월은 7일 간격으로 갱신합니다. 각 월 유효 금액 3건 이상, 금액 누락 없음일 때만 중앙값 표시. 그래프에서 미확보·표본 부족 월을 연결하지 않습니다. 두 달 모두 정상 조회일 때만 비교. 층·동·수리 상태·거래 조건이 달라 같은 단지·면적이어도 실제 가격지수나 개별 매물 가치가 아닙니다. 거래 없는 단지는 목록에 없을 수 있습니다.</p>'+safeLink('https://rt.molit.go.kr/','국토교통부 개별 거래 확인')+'</section>';
 }
@@ -1138,6 +1192,8 @@ function validDartSnapshot(d){
  return true;
 }
 function validSnapshot(d){
+ if(d?.aptHistory!=null&&!validAptHistory(d.aptHistory))return false;
+ if(Array.isArray(d?.propertyMarket?.rows)&&!d.propertyMarket.rows.every(r=>r&&validAptGroupsUI(r)))return false;
  const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const objects=x=>Array.isArray(x)&&x.every(object);
  const optionalObjects=x=>x==null||objects(x);
