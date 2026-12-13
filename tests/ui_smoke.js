@@ -230,7 +230,7 @@ assert.equal(go('dartResearch({sales:100,priorSales:80,op:10,priorOp:9,net:2,equ
 assert.equal(go('dartResearch({sales:100,priorSales:80,op:10,priorOp:9,net:2,equity:100,growth:25,opGrowth:11,leverage:90}).risks.length'),3);
 assert.ok(go('dartResearchView(dartFixture.rows[0])').includes('미검증'));
 
-ctx.riskFixture={version:1,status:"ok",period:ctx.dartFixture.period,cohortDay:ctx.dartFixture.attemptDay,from:new Date(Date.parse(go('kstToday()'))-13*86400000).toISOString().slice(0,10),through:go('kstToday()'),codes:ctx.dartFixture.rows.map(r=>r.code),events:[]};
+ctx.riskFixture={version:1,checkedAt:new Date().toISOString(),status:"ok",period:ctx.dartFixture.period,cohortDay:ctx.dartFixture.attemptDay,from:new Date(Date.parse(go('kstToday()'))-13*86400000).toISOString().slice(0,10),through:go('kstToday()'),codes:ctx.dartFixture.rows.map(r=>r.code),events:[]};
 assert.equal(go('validDartRisk(riskFixture)'),true);
 assert.equal(go('dartRiskCurrent(riskFixture,dartFixture)'),true);
 assert.equal(go('dartRiskCurrent({...riskFixture,codes:[]},dartFixture)'),false);
@@ -264,3 +264,11 @@ assert.equal(go('valuationCalc({cap:"1000",earn:"-100",equity:"0",day:kstToday()
 assert.ok(go('valuationCalc({cap:"1000",earn:"100",equity:"500",day:"2000-01-01"}).error'));
 assert.equal(go('valuationCalc({cap:"1000",earn:"",equity:"500",day:kstToday()}).pe'),null);
 assert.equal(go('Object.values(dartPriorityCounts(dartFixture)).reduce((a,b)=>a+b,0)'),12);
+
+assert.equal(go('dartRiskCurrent({...riskFixture,checkedAt:new Date(Date.now()-9*3600000).toISOString()},dartFixture)'),false);
+assert.equal(go('dartFcf({ocf:100,ppe:null,intangibles:5})'),null);
+assert.equal(go('dartFcf({ocf:100,ppe:-20,intangibles:5})'),75);
+go('data={...data,dartRisk:riskFixture,dartCashflow:{...cashFixture,rows:cashFixture.rows.map(r=>({...r,ocf:100,ppe:20,intangibles:5,currentAssets:200}))}}');
+assert.equal(go('dartCashQuality(dartFixture.rows[0])'),true);
+go('filterDart("quality","cashQuality")');assert.equal(go('dartFiltered(dartFixture).length'),12);
+go('filterDart("quality","all")');
