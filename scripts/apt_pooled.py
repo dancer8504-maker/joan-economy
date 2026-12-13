@@ -42,9 +42,9 @@ def validate(snapshot,now):
     if not isinstance(snapshot,dict) or set(snapshot)!={"version","throughMonth","attemptAt","regions"} or snapshot["version"]!=1 or snapshot["throughMonth"]!=months[-1]:raise ValueError("pooled schema")
     stamp=datetime.fromisoformat(snapshot["attemptAt"])
     if stamp.tzinfo is None or stamp>now:raise ValueError("pooled timestamp")
-    if set(snapshot["regions"])!=set(REGIONS):raise ValueError("pooled regions")
+    if not isinstance(snapshot["regions"],dict) or set(snapshot["regions"])!=set(REGIONS):raise ValueError("pooled regions")
     for code,r in snapshot["regions"].items():
-        if set(r)!={"status","observedAt","groups"} or r["status"] not in ("ok","previous","error","unconfigured") or not isinstance(r["groups"],list) or len(r["groups"])>60000:raise ValueError("pooled region")
+        if not isinstance(r,dict) or set(r)!={"status","observedAt","groups"} or r["status"] not in ("ok","previous","error","unconfigured") or not isinstance(r["groups"],list) or len(r["groups"])>60000:raise ValueError("pooled region")
         if r["status"] in ("error","unconfigured"):
             if r["groups"] or r["observedAt"] is not None:raise ValueError("pooled unavailable")
             continue
@@ -52,7 +52,7 @@ def validate(snapshot,now):
         if observed.tzinfo is None or not observed<=stamp:raise ValueError("pooled observation")
         seen=set()
         for g in r["groups"]:
-            if set(g)!={"dong","lot","name","buildYear","area","window","fromMonth","throughMonth","lastTradeMonth","activeMonths","count","medianManwon"}:raise ValueError("pooled group fields")
+            if not isinstance(g,dict) or set(g)!={"dong","lot","name","buildYear","area","window","fromMonth","throughMonth","lastTradeMonth","activeMonths","count","medianManwon"}:raise ValueError("pooled group fields")
             if any(not isinstance(g[k],str) or not 0<len(g[k])<=120 or any(ord(c)<32 for c in g[k]) for k in ("dong","lot","name","area")):raise ValueError("pooled identity")
             ar=positive(g["area"])
             if ar is None or ar>10000 or format(ar.normalize(),"f")!=g["area"] or type(g["buildYear"]) is not int or not 1800<=g["buildYear"]<=2100:raise ValueError("pooled identity")
