@@ -598,8 +598,8 @@ function primarySection(){
 function systemSection(){
  const h=data?.systemHealth;
  if(!h)return '';
- return '<section><h2>수집 상태</h2><p>수집 장애·지연 '+esc(h.degraded)+'개 · 권한/출처 미설정 '+esc(h.unconfigured)+'개</p><p class="status">'+esc(h.checkedAt)+' · '+esc(h.method)+'</p><details><summary>출처별 상태 및 연속 실패 횟수</summary>'+
- Object.entries(h.sources??{}).map(([k,v])=>'<p class="status">'+esc(k)+' · '+esc(({ok:'정상',error:'오류',delayed:'지연',unconfigured:'미설정'})[v.status]??v.status)+' · 연속 실패 '+esc(v.consecutiveFailures)+(v.recovered?' · 복구 확인':'')+'</p>').join('')+'</details></section>';
+ return '<section><h2>수집 상태</h2><p>수집 장애·지연 '+esc(h.degraded)+'개 · 권한/출처 미설정 '+esc(h.unconfigured)+'개 · 수집 대기 '+esc(h.pending??0)+'개</p><p class="status">'+esc(h.checkedAt)+' · '+esc(h.method)+'</p><details><summary>출처별 상태 및 연속 실패 횟수</summary>'+
+ Object.entries(h.sources??{}).map(([k,v])=>'<p class="status">'+esc(k)+' · '+esc(({ok:'정상',error:'오류',delayed:'지연',unconfigured:'미설정',pending:'수집 대기',waiting:'선행 자료 대기',partial:'부분 수집',previous:'이전 값'})[v.status]??v.status)+' · 연속 실패 '+esc(v.consecutiveFailures)+(v.recovered?' · 복구 확인':'')+'</p>').join('')+'</details></section>';
 }
 const iconPaths={
  '홈':'<path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/>',

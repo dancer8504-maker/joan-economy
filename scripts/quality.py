@@ -91,11 +91,20 @@ def diagnostics(d,previous,now):
         for name,v in d.get(key,{}).items(): current[prefix+" · "+name]=v["status"]
     for m in d["markets"]: current["시장 · "+m["name"]]=m["status"]
     current["공식 원문 · FOMC"]=d["evidenceHealth"]["status"]
+    for k,label in (("dartScreen","DART · 재무"),("dartCashflow","DART · 영업현금흐름"),("dartRisk","DART · 공시 제목")):
+        if k in d:current[label]=d[k]["status"]
+    if "propertyMarket" in d:
+        for kind,label in (("apt","아파트"),("land","토지"),("industrial","공장·창고")):
+            states=[r["status"] for r in d["propertyMarket"]["rows"] if r["kind"]==kind]
+            current["지역 부동산 · "+label]="ok" if states and all(s=="ok" for s in states) else "unconfigured" if states and all(s=="unconfigured" for s in states) else "partial" if "ok" in states else "error"
+    if "rone" in d:
+        for row in d["rone"]["rows"]:current["전국 부동산 · "+row["name"]]=row["status"]
     entries={}
     for k,v in current.items():
-        failures=0 if v=="ok" or v=="unconfigured" else old.get(k,{}).get("consecutiveFailures",0)+1
+        failures=old.get(k,{}).get("consecutiveFailures",0)+1 if v in ("error","delayed","partial","previous") else 0
         entries[k]={"status":v,"consecutiveFailures":failures,
                     "recovered":v=="ok" and old.get(k,{}).get("status") in ("error","delayed")}
-    return {"checkedAt":now.isoformat(),"sources":entries,"degraded":sum(x["status"] in ("error","delayed") for x in entries.values()),
+    return {"checkedAt":now.isoformat(),"sources":entries,"degraded":sum(x["status"] in ("error","delayed","partial","previous") for x in entries.values()),
             "unconfigured":sum(x["status"]=="unconfigured" for x in entries.values()),
-            "method":"수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"}
+            "pending":sum(x["status"] in ("pending","waiting") for x in entries.values()),
+            "method":"출처·분석 단위별 수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"}

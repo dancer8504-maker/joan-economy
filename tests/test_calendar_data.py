@@ -97,3 +97,17 @@ class TestCalendar(unittest.TestCase):
         self.assertEqual(len(new["economicCalendar"]),1)
         self.assertNotIn("manualAsOf",new["economicCalendar"][0])
         self.assertEqual(new["calendarChanges"],[])
+
+    def test_bea_year_rollover(self):
+        def get(url):
+            if url.endswith("/full"):
+                return b"<table><tr><th>Year 2026</th></tr><tr><td>December 23<br>8:30 AM</td><td>News</td><td>GDP</td></tr></table>"
+            if url.endswith("/next-year"):
+                return b"<table><tr><th>Year 2027</th></tr><tr><td>January 7<br>8:30 AM</td><td>News</td><td>International Trade</td></tr></table>"
+            raise AssertionError(url)
+        rows=c.fetch_calendar("BEA",NOW,get)
+        self.assertEqual([x["scheduledAt"] for x in rows],["2026-12-23T22:30:00+09:00","2027-01-07T22:30:00+09:00"])
+    def test_bea_wrong_year_rejected(self):
+        raw=b"<table><tr><th>Year 2026</th></tr><tr><td>December 23<br>8:30 AM</td><td>News</td><td>GDP</td></tr></table>"
+        with self.assertRaises(ValueError):
+            c.fetch_calendar("BEA",NOW,lambda _:raw)
