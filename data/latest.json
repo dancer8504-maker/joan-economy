@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 20:12 KST",
+  "updatedAt": "2026-12-17 00:11 KST",
   "summary": "시장지표 정상 4/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -190,20 +190,16 @@
     },
     {
       "name": "원/달러",
-      "value": 1341.5541,
-      "change": "+1.22%",
-      "date": "2026-12-15",
+      "value": 1351.5041,
+      "change": "+0.74%",
+      "date": "2026-12-16",
       "unit": "KRW/USD",
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-16T20:12:25.286505+09:00",
+      "fetchedAt": "2026-12-17T00:11:08.253883+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
-        {
-          "date": "2026-09-17",
-          "value": 1382.5538
-        },
         {
           "date": "2026-09-18",
           "value": 1388.0977
@@ -455,48 +451,48 @@
         {
           "date": "2026-12-15",
           "value": 1341.5541
+        },
+        {
+          "date": "2026-12-16",
+          "value": 1351.5041
         }
       ],
       "trends": {
         "7": {
           "count": 5,
-          "change": 1.6782,
-          "from": "2026-12-09",
-          "to": "2026-12-15",
+          "change": 2.2133,
+          "from": "2026-12-10",
+          "to": "2026-12-16",
           "changeUnit": "%"
         },
         "30": {
           "count": 22,
-          "change": 0.5004,
-          "from": "2026-11-16",
-          "to": "2026-12-15",
+          "change": 1.1447,
+          "from": "2026-11-17",
+          "to": "2026-12-16",
           "changeUnit": "%"
         },
         "90": {
           "count": 64,
-          "change": -2.9655,
-          "from": "2026-09-17",
-          "to": "2026-12-15",
+          "change": -2.6362,
+          "from": "2026-09-18",
+          "to": "2026-12-16",
           "changeUnit": "%"
         }
       }
     },
     {
       "name": "달러/엔",
-      "value": 162.0423,
-      "change": "+0.11%",
-      "date": "2026-12-15",
+      "value": 162.0142,
+      "change": "-0.02%",
+      "date": "2026-12-16",
       "unit": "JPY/USD",
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-16T20:12:25.286505+09:00",
+      "fetchedAt": "2026-12-17T00:11:08.253883+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
-        {
-          "date": "2026-09-17",
-          "value": 155.692
-        },
         {
           "date": "2026-09-18",
           "value": 157.8883
@@ -748,28 +744,32 @@
         {
           "date": "2026-12-15",
           "value": 162.0423
+        },
+        {
+          "date": "2026-12-16",
+          "value": 162.0142
         }
       ],
       "trends": {
         "7": {
           "count": 5,
-          "change": 0.5257,
-          "from": "2026-12-09",
-          "to": "2026-12-15",
+          "change": 0.5066,
+          "from": "2026-12-10",
+          "to": "2026-12-16",
           "changeUnit": "%"
         },
         "30": {
           "count": 22,
-          "change": 1.5322,
-          "from": "2026-11-16",
-          "to": "2026-12-15",
+          "change": 1.7066,
+          "from": "2026-11-17",
+          "to": "2026-12-16",
           "changeUnit": "%"
         },
         "90": {
           "count": 64,
-          "change": 4.0788,
-          "from": "2026-09-17",
-          "to": "2026-12-15",
+          "change": 2.6132,
+          "from": "2026-09-18",
+          "to": "2026-12-16",
           "changeUnit": "%"
         }
       }
@@ -783,7 +783,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-16T20:12:25.286505+09:00",
+      "fetchedAt": "2026-12-17T00:11:08.253883+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1064,7 +1064,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rwtcd.htm",
       "status": "delayed",
-      "fetchedAt": "2026-12-16T20:12:25.286505+09:00",
+      "fetchedAt": "2026-12-17T00:11:08.253883+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1353,7 +1353,7 @@
       "source": "미국 에너지정보청 EIA",
       "sourceUrl": "https://www.eia.gov/dnav/pet/hist/rbrted.htm",
       "status": "delayed",
-      "fetchedAt": "2026-12-16T20:12:25.286505+09:00",
+      "fetchedAt": "2026-12-17T00:11:08.253883+09:00",
       "kind": "일별 현물 가격 (주간 공개 일정)",
       "history": [
         {
@@ -1639,20 +1639,16 @@
     },
     {
       "name": "금",
-      "value": 3730.5,
-      "change": "+1.20%",
-      "date": "2026-12-15",
+      "value": 3657.3,
+      "change": "-1.81%",
+      "date": "2026-12-16",
       "unit": "USD/oz 선물",
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-16T20:12:25.286505+09:00",
+      "fetchedAt": "2026-12-17T00:11:08.253883+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
-        {
-          "date": "2026-09-17",
-          "value": 4380.6
-        },
         {
           "date": "2026-09-18",
           "value": 4415.9
@@ -1903,29 +1899,33 @@
         },
         {
           "date": "2026-12-15",
-          "value": 3730.5
+          "value": 3724.7
+        },
+        {
+          "date": "2026-12-16",
+          "value": 3657.3
         }
       ],
       "trends": {
         "7": {
           "count": 5,
-          "change": -3.3174,
-          "from": "2026-12-09",
-          "to": "2026-12-15",
+          "change": -1.2874,
+          "from": "2026-12-10",
+          "to": "2026-12-16",
           "changeUnit": "%"
         },
         "30": {
           "count": 22,
-          "change": -3.3274,
-          "from": "2026-11-16",
-          "to": "2026-12-15",
+          "change": -5.0373,
+          "from": "2026-11-17",
+          "to": "2026-12-16",
           "changeUnit": "%"
         },
         "90": {
           "count": 64,
-          "change": -14.8404,
-          "from": "2026-09-17",
-          "to": "2026-12-15",
+          "change": -17.1788,
+          "from": "2026-09-18",
+          "to": "2026-12-16",
           "changeUnit": "%"
         }
       }
@@ -2071,9 +2071,9 @@
             "group": "market",
             "key": "원/달러",
             "name": "원/달러",
-            "value": 1341.5541,
+            "value": 1351.5041,
             "unit": "KRW/USD",
-            "period": "2026-12-15",
+            "period": "2026-12-16",
             "source": "ECB / 유로 기준환율로 교차 계산",
             "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
             "kind": "ECB 기준환율로 계산 (실시간 아님)",
@@ -2093,13 +2093,13 @@
       ]
     },
     {
-      "title": "\"유가 내려도 인플레 안 잡히네\"…11월 美근원생산자물가 4.9%↑",
-      "description": "한국경제 | 12-15 23:21 KST | 원문 제목",
-      "url": "https://www.hankyung.com/article/202612152230i",
-      "source": "한국경제",
-      "owner": "Hankyung",
-      "publishedAt": "2026-12-15T23:21:05+09:00",
-      "language": "ko",
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+      "description": "BBC 경제 | 12-16 18:11 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T18:11:30+09:00",
+      "language": "other",
       "status": "ok",
       "cacheReason": null,
       "related": [],
@@ -2114,6 +2114,7 @@
         "industryContext": "물가와 임금 변동에 따라 소비 여력과 기업 원가가 달라질 수 있습니다.",
         "method": "제목 키워드 분류 및 일반 경제원리 · 기사 요약·사실검증 아님"
       },
+      "storyId": "ca43ca122b492094c1d4",
       "headlineType": "보도 제목 · 사실 여부 미검증",
       "primaryReferences": [],
       "evidenceNotice": "주제 관련 공식 자료이며 기사 내용·발언을 검증한 것은 아님",
@@ -2166,9 +2167,9 @@
         "check": "물가의 기준 월·전년비/전월비, 고용 증감과 실업률을 각각 확인하세요."
       },
       "learningTerms": [
+        "65824b5a3cfef9b6a2a4b43a",
         "60b210e1780df81c734bb464",
-        "c3bcce1a75fd7592ff8dd09e",
-        "29b736287a404914aff24736"
+        "c3bcce1a75fd7592ff8dd09e"
       ]
     },
     {
@@ -2206,9 +2207,9 @@
             "group": "market",
             "key": "원/달러",
             "name": "원/달러",
-            "value": 1341.5541,
+            "value": 1351.5041,
             "unit": "KRW/USD",
-            "period": "2026-12-15",
+            "period": "2026-12-16",
             "source": "ECB / 유로 기준환율로 교차 계산",
             "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
             "kind": "ECB 기준환율로 계산 (실시간 아님)",
@@ -2218,9 +2219,9 @@
             "group": "market",
             "key": "달러/엔",
             "name": "달러/엔",
-            "value": 162.0423,
+            "value": 162.0142,
             "unit": "JPY/USD",
-            "period": "2026-12-15",
+            "period": "2026-12-16",
             "source": "ECB / 유로 기준환율로 교차 계산",
             "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
             "kind": "ECB 기준환율로 계산 (실시간 아님)",
@@ -2252,12 +2253,12 @@
       ]
     },
     {
-      "title": "증시 반등에 국고채 금리 혼조…3년물 8개월만 최저(종합)",
-      "description": "연합뉴스 경제 | 12-16 16:57 KST | 원문 제목",
-      "url": "https://www.yna.co.kr/view/AKR20261216153051008",
-      "source": "연합뉴스 경제",
-      "owner": "Yonhap",
-      "publishedAt": "2026-12-16T16:57:15+09:00",
+      "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+      "description": "뉴시스 경제 | 12-16 23:32 KST | 원문 제목",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912269",
+      "source": "뉴시스 경제",
+      "owner": "Newsis",
+      "publishedAt": "2026-12-16T23:32:04+09:00",
       "language": "ko",
       "status": "ok",
       "cacheReason": null,
@@ -2273,6 +2274,7 @@
         "industryContext": "거래량과 자산가격 변동이 사업 실적에 영향을 줄 수 있습니다.",
         "method": "제목 키워드 분류 및 일반 경제원리 · 기사 요약·사실검증 아님"
       },
+      "storyId": "e65df095a4758cdc86d8",
       "headlineType": "보도 제목 · 사실 여부 미검증",
       "primaryReferences": [],
       "evidenceNotice": "주제 관련 공식 자료이며 기사 내용·발언을 검증한 것은 아님",
@@ -2297,9 +2299,9 @@
             "group": "market",
             "key": "원/달러",
             "name": "원/달러",
-            "value": 1341.5541,
+            "value": 1351.5041,
             "unit": "KRW/USD",
-            "period": "2026-12-15",
+            "period": "2026-12-16",
             "source": "ECB / 유로 기준환율로 교차 계산",
             "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
             "kind": "ECB 기준환율로 계산 (실시간 아님)",
@@ -2309,9 +2311,9 @@
             "group": "market",
             "key": "금",
             "name": "금",
-            "value": 3730.5,
+            "value": 3657.3,
             "unit": "USD/oz 선물",
-            "period": "2026-12-15",
+            "period": "2026-12-16",
             "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
             "url": "https://xaudaily.com/en/data/",
             "kind": "일별 관측값 (실시간 아님)",
@@ -2325,9 +2327,9 @@
         "check": "시장별 종가 시각, 지수 구성, 국채금리와 기업 실적을 함께 확인하세요."
       },
       "learningTerms": [
-        "ee872f50a9711510e2d67d7d",
         "c6560c08298a371e7dfd382a",
-        "0f88834dd80fd6363e9ffaff"
+        "0f88834dd80fd6363e9ffaff",
+        "25893ea81f1a53bf67bdf08f"
       ]
     }
   ],
@@ -2337,12 +2339,12 @@
   "version": "1.0",
   "internationalNews": [
     {
-      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
-      "description": "BBC 경제 | 12-16 19:44 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
+      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "description": "BBC 경제 | 12-16 23:30 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC 경제",
       "owner": "BBC",
-      "publishedAt": "2026-12-16T19:44:59+09:00",
+      "publishedAt": "2026-12-16T23:30:12+09:00",
       "language": "other",
       "status": "ok",
       "cacheReason": null,
@@ -2350,7 +2352,85 @@
       "verification": "단일 출처 · 사실 검증 전"
     },
     {
-      "title": "UK inflation rate remains at 3.6% as cheaper fuel offsets higher food costs",
+      "title": "Travelodge criticised for ending bookings for rough sleepers",
+      "description": "BBC 경제 | 12-16 23:12 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/c91436106dleo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T23:12:01+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
+      "title": "'December is our harvest' - the traders making hay at the busiest time of year",
+      "description": "BBC 경제 | 12-16 21:59 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T21:59:23+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
+      "title": "Why cyber hacking is helping revive technology many thought obsolete",
+      "description": "BBC 경제 | 12-16 21:39 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T21:39:36+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
+      "title": "What is happening to UK prices?",
+      "description": "BBC 경제 | 12-16 21:28 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T21:28:25+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
+      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+      "description": "BBC 경제 | 12-16 21:01 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T21:01:59+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
+      "title": "Is Christmas more expensive this year?",
+      "description": "BBC 경제 | 12-16 20:50 KST | 원문 제목",
+      "url": "https://www.bbc.co.uk/news/videos/ckregy49d7nzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC 경제",
+      "owner": "BBC",
+      "publishedAt": "2026-12-16T20:50:47+09:00",
+      "language": "other",
+      "status": "ok",
+      "cacheReason": null,
+      "related": [],
+      "verification": "단일 출처 · 사실 검증 전"
+    },
+    {
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
       "description": "BBC 경제 | 12-16 18:11 KST | 원문 제목",
       "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
       "source": "BBC 경제",
@@ -2387,101 +2467,89 @@
       "cacheReason": null,
       "related": [],
       "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "'December is our harvest' - the traders making hay at the busiest time of year",
-      "description": "BBC 경제 | 12-16 16:41 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-16T16:41:22+09:00",
-      "language": "other",
-      "status": "ok",
-      "cacheReason": null,
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
-      "description": "BBC 경제 | 12-16 14:55 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-16T14:55:59+09:00",
-      "language": "other",
-      "status": "ok",
-      "cacheReason": null,
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
-      "description": "BBC 경제 | 12-16 12:00 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-16T12:00:46+09:00",
-      "language": "other",
-      "status": "ok",
-      "cacheReason": null,
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "Credit union closes as members' savings returned",
-      "description": "BBC 경제 | 12-16 05:12 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/c6d913j8y0vdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-16T05:12:06+09:00",
-      "language": "other",
-      "status": "ok",
-      "cacheReason": null,
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "Millions of drivers face possible payment delays after car finance compensation scheme axed",
-      "description": "BBC 경제 | 12-16 01:46 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-16T01:46:39+09:00",
-      "language": "other",
-      "status": "ok",
-      "cacheReason": null,
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
-    },
-    {
-      "title": "Families rethink festive spend as budgets tighten",
-      "description": "BBC 경제 | 12-16 00:59 KST | 원문 제목",
-      "url": "https://www.bbc.co.uk/news/articles/cqkgr59pvznjo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC 경제",
-      "owner": "BBC",
-      "publishedAt": "2026-12-16T00:59:28+09:00",
-      "language": "other",
-      "status": "ok",
-      "cacheReason": null,
-      "related": [],
-      "verification": "단일 출처 · 사실 검증 전"
     }
   ],
   "newsBySource": {
     "BBC 경제": [
       {
-        "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
-        "description": "BBC 경제 | 12-16 19:44 KST | 원문 제목",
-        "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
+        "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+        "description": "BBC 경제 | 12-16 23:30 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
         "source": "BBC 경제",
         "owner": "BBC",
-        "publishedAt": "2026-12-16T19:44:59+09:00",
+        "publishedAt": "2026-12-16T23:30:12+09:00",
         "language": "other",
         "status": "ok",
         "cacheReason": null
       },
       {
-        "title": "UK inflation rate remains at 3.6% as cheaper fuel offsets higher food costs",
+        "title": "Travelodge criticised for ending bookings for rough sleepers",
+        "description": "BBC 경제 | 12-16 23:12 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/c91436106dleo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-16T23:12:01+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "'December is our harvest' - the traders making hay at the busiest time of year",
+        "description": "BBC 경제 | 12-16 21:59 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-16T21:59:23+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "Why cyber hacking is helping revive technology many thought obsolete",
+        "description": "BBC 경제 | 12-16 21:39 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-16T21:39:36+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "What is happening to UK prices?",
+        "description": "BBC 경제 | 12-16 21:28 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-16T21:28:25+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+        "description": "BBC 경제 | 12-16 21:01 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-16T21:01:59+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "Is Christmas more expensive this year?",
+        "description": "BBC 경제 | 12-16 20:50 KST | 원문 제목",
+        "url": "https://www.bbc.co.uk/news/videos/ckregy49d7nzo?at_medium=RSS&at_campaign=rss",
+        "source": "BBC 경제",
+        "owner": "BBC",
+        "publishedAt": "2026-12-16T20:50:47+09:00",
+        "language": "other",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
         "description": "BBC 경제 | 12-16 18:11 KST | 원문 제목",
         "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
         "source": "BBC 경제",
@@ -2509,28 +2577,6 @@
         "source": "BBC 경제",
         "owner": "BBC",
         "publishedAt": "2026-12-16T16:44:32+09:00",
-        "language": "other",
-        "status": "ok",
-        "cacheReason": null
-      },
-      {
-        "title": "'December is our harvest' - the traders making hay at the busiest time of year",
-        "description": "BBC 경제 | 12-16 16:41 KST | 원문 제목",
-        "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_medium=RSS&at_campaign=rss",
-        "source": "BBC 경제",
-        "owner": "BBC",
-        "publishedAt": "2026-12-16T16:41:22+09:00",
-        "language": "other",
-        "status": "ok",
-        "cacheReason": null
-      },
-      {
-        "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
-        "description": "BBC 경제 | 12-16 14:55 KST | 원문 제목",
-        "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
-        "source": "BBC 경제",
-        "owner": "BBC",
-        "publishedAt": "2026-12-16T14:55:59+09:00",
         "language": "other",
         "status": "ok",
         "cacheReason": null
@@ -2609,8 +2655,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-16T00:06:25+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Car finance compensation scheme axed - how does it affect you?",
@@ -2620,8 +2666,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-15T23:30:22+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Tesla's self-driving system approved for whole of EU",
@@ -2631,8 +2677,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-15T23:06:38+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Water firms to cut bills by £209m over poor performance, Ofwat says",
@@ -2642,8 +2688,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-15T22:46:54+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "UK electric vehicle sales target to be cut by government",
@@ -2653,8 +2699,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-15T22:31:51+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
@@ -2664,8 +2710,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-15T22:07:23+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Pay growth fails to outstrip price rises for first time in more than three years",
@@ -3168,6 +3214,39 @@
       }
     ],
     "연합뉴스 경제": [
+      {
+        "title": "금양그린파워 \"강동그린에너지 주식 108억원에 취득\"",
+        "description": "연합뉴스 경제 | 12-16 21:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261216170500008",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-16T21:00:28+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "HD현대마린솔루션 \"싱가포르 주식 3천379억원에 추가취득\"",
+        "description": "연합뉴스 경제 | 12-16 21:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261216169100008",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-16T21:00:02+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "박홍근 \"당 분열 매우 우려…국민 삶 개선 관점서 평가 받아야\"",
+        "description": "연합뉴스 경제 | 12-16 20:51 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261216183900002",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-16T20:51:16+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "부실징후기업 1년 새 40% 급증…금융위기후 17년만 최다(종합)",
         "description": "연합뉴스 경제 | 12-16 20:03 KST | 원문 제목",
@@ -4784,42 +4863,64 @@
         "language": "ko",
         "status": "ok",
         "cacheReason": null
-      },
-      {
-        "title": "[코인프리즘] \"비트코인 개인키 해독에 GPU 100만대로도 279조년\"",
-        "description": "연합뉴스 경제 | 12-16 10:00 KST | 원문 제목",
-        "url": "https://www.yna.co.kr/view/AKR20261216054900002",
-        "source": "연합뉴스 경제",
-        "owner": "Yonhap",
-        "publishedAt": "2026-12-16T10:00:12+09:00",
-        "language": "ko",
-        "status": "ok",
-        "cacheReason": null
-      },
-      {
-        "title": "\"매출 안 오르면 전액 환불\"…광고대행업체 6곳 수사의뢰",
-        "description": "연합뉴스 경제 | 12-16 10:00 KST | 원문 제목",
-        "url": "https://www.yna.co.kr/view/AKR20261216036700002",
-        "source": "연합뉴스 경제",
-        "owner": "Yonhap",
-        "publishedAt": "2026-12-16T10:00:01+09:00",
-        "language": "ko",
-        "status": "ok",
-        "cacheReason": null
-      },
-      {
-        "title": "원화 약세에 정부 공사 국제입찰 기준 88억→97억원",
-        "description": "연합뉴스 경제 | 12-16 10:00 KST | 원문 제목",
-        "url": "https://www.yna.co.kr/view/AKR20261216045900002",
-        "source": "연합뉴스 경제",
-        "owner": "Yonhap",
-        "publishedAt": "2026-12-16T10:00:00+09:00",
-        "language": "ko",
-        "status": "ok",
-        "cacheReason": null
       }
     ],
     "한국경제": [
+      {
+        "title": "앨리스 황만이 아니었다…젠슨 황, 美 의회서 추가 불륜 시인",
+        "description": "한국경제 | 12-16 22:16 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612164895i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-16T22:16:36+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "美 의회는 빗장 더 잠그자는데…트럼프 \"中에 반도체수출 늘릴 용의\"",
+        "description": "한국경제 | 12-16 21:16 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612164862i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-16T21:16:23+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "소비층 230만명 떠났지만 이건 '불티'…확 달라진 와인 지도 [현장+]",
+        "description": "한국경제 | 12-16 21:00 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612163761g",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-16T21:00:46+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "젠슨 황 '불륜 스캔들' 후폭풍…뉴욕주도 엔비디아 조사 착수",
+        "description": "한국경제 | 12-16 20:56 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/2026121648517",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-16T20:56:44+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "TSMC, 텍사스 삼성공장 옆에 30조원 투자…삼성에 남은 \"5년의 승부\"",
+        "description": "한국경제 | 12-16 20:26 KST | 원문 제목",
+        "url": "https://www.hankyung.com/article/202612164842i",
+        "source": "한국경제",
+        "owner": "Hankyung",
+        "publishedAt": "2026-12-16T20:26:07+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "또 '초대박 신화' 쓰나…다이소 '연매출 5조' 눈앞",
         "description": "한국경제 | 12-16 18:34 KST | 원문 제목",
@@ -4887,7 +4988,7 @@
         "cacheReason": null
       },
       {
-        "title": "최태원 \"한·일 경제공동체는 미래의 보험 … 전력망 연결·의료부터 협력 필요\"",
+        "title": "최태원 \"한·일 경제공동체는 미래의 보험…전력망 연결·의료부터 협력 필요\"",
         "description": "한국경제 | 12-16 18:19 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121646821",
         "source": "한국경제",
@@ -5074,7 +5175,7 @@
         "cacheReason": null
       },
       {
-        "title": "최태원 \"이젠 AI 네이티브…기업 존재방식 싹 바뀔 것\"",
+        "title": "최태원 \"이젠 AI 네이티브 기업 존재방식 싹 바뀔 것\"",
         "description": "한국경제 | 12-16 17:49 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121646471",
         "source": "한국경제",
@@ -5250,7 +5351,7 @@
         "cacheReason": null
       },
       {
-        "title": "패딩 안 팔린다더니…따뜻한 12월에 불티나게 팔린 러닝화",
+        "title": "겨울되면 인기 시들했는데…12월에도 '러닝화' 불티 난 까닭",
         "description": "한국경제 | 12-16 17:30 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026121645621",
         "source": "한국경제",
@@ -6071,8 +6172,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-15T23:21:05+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[속보] 美 11월 생산자물가 전년대비 5.7%↑…시장 예상치 하회",
@@ -6082,8 +6183,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-15T22:53:15+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "테슬라, EU서 자율주행 돌파구…27개 회원국서 핸즈프리 승인",
@@ -6093,8 +6194,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-15T22:21:54+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"中기업, 美데이터센터도 못쓰게 해야\"…對中 통제수위 높이는 美의회",
@@ -6104,8 +6205,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-15T22:07:39+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "너도나도 '유니클로' 입더니 해냈다…한국서 세운 '대기록'",
@@ -6115,8 +6216,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-15T21:00:02+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"나보다 세금 더 낸다\"던 비서에게 40억 유산…주변 챙기고 떠난 버핏",
@@ -6126,8 +6227,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-15T20:20:21+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "엔비디아, 결국 中시장 포기하나…수출허용 AI칩도 출하 중단",
@@ -6414,64 +6515,75 @@
         "language": "ko",
         "status": "previous",
         "cacheReason": "older"
-      },
-      {
-        "title": "해외 D램·낸드 팹 건설…韓 정부 설득이 관건",
-        "description": "한국경제 | 12-15 17:45 KST | 원문 제목",
-        "url": "https://www.hankyung.com/article/2026121519631",
-        "source": "한국경제",
-        "owner": "Hankyung",
-        "publishedAt": "2026-12-15T17:45:50+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "모두가 말릴 때 하이닉스 인수…\"회사 아닌 미래를 샀다\"",
-        "description": "한국경제 | 12-15 17:45 KST | 원문 제목",
-        "url": "https://www.hankyung.com/article/2026121519411",
-        "source": "한국경제",
-        "owner": "Hankyung",
-        "publishedAt": "2026-12-15T17:45:31+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "'집밥'에 꽂힌 2030…백화점 식품관에 돈 몰린다",
-        "description": "한국경제 | 12-15 17:43 KST | 원문 제목",
-        "url": "https://www.hankyung.com/article/2026121519231",
-        "source": "한국경제",
-        "owner": "Hankyung",
-        "publishedAt": "2026-12-15T17:43:40+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "강남은 의료, 한남은 패션, 북촌은 미식",
-        "description": "한국경제 | 12-15 17:43 KST | 원문 제목",
-        "url": "https://www.hankyung.com/article/2026121519211",
-        "source": "한국경제",
-        "owner": "Hankyung",
-        "publishedAt": "2026-12-15T17:43:09+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "사업보국의 길 걸으며 韓 미래 먹거리 찾아",
-        "description": "한국경제 | 12-15 17:43 KST | 원문 제목",
-        "url": "https://www.hankyung.com/article/2026121519421",
-        "source": "한국경제",
-        "owner": "Hankyung",
-        "publishedAt": "2026-12-15T17:43:05+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
       }
     ],
     "뉴시스 경제": [
+      {
+        "title": "\"삼전 2배·하닉 4배 오를 때 삼성전기는 8~9배\"…대형주 1픽 꼽힌 이유는",
+        "description": "뉴시스 경제 | 12-17 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003911398",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-17T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "원빈·이나영 청담동 빌딩 '8년 만에 287억 대박'…3가지 성공 공식",
+        "description": "뉴시스 경제 | 12-17 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003910725",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-17T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+        "description": "뉴시스 경제 | 12-16 23:32 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003912269",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-16T23:32:04+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "美 4개 주, 美·中 AI 기업 제소…\"안전성 입증 전 첨단 AI 멈춰야\"",
+        "description": "뉴시스 경제 | 12-16 22:54 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003912243",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-16T22:54:45+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "유로존 10월까지 상품 교역 90조원 적자…지난해 140조원 흑자",
+        "description": "뉴시스 경제 | 12-16 22:25 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003912239",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-16T22:25:53+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "[올댓차이나] 홍콩 증시, 美 기술주 약세에 속락 마감…H주 0.63%↓",
+        "description": "뉴시스 경제 | 12-16 20:46 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003912221",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-16T20:46:18+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
       {
         "title": "\"러트닉 미 상무, 지난해 8월 '한국 삼성 지분 15%를 미국 정부에 넘겨라' 요구\"",
         "description": "뉴시스 경제 | 12-16 19:51 KST | 원문 제목",
@@ -6583,7 +6695,7 @@
         "cacheReason": null
       },
       {
-        "title": "직원 둔 자영업 가구 사업소득 6.1%↓…코로나 때보다 더 줄었다",
+        "title": "직원 둔 자영업자 소득, 코로나 때보다 더 줄었다",
         "description": "뉴시스 경제 | 12-16 17:17 KST | 원문 제목",
         "url": "https://www.newsis.com/view/NISX20261216_0003911953",
         "source": "뉴시스 경제",
@@ -6891,7 +7003,7 @@
         "cacheReason": null
       },
       {
-        "title": "\"우리는 투기꾼이 아니다\"…조합장들 청와대 앞 빗속 삭발 시위",
+        "title": "재초환 첫 부과 2주 앞…반포현대 1인당 2.2억 '빗속 삭발'",
         "description": "뉴시스 경제 | 12-16 13:39 KST | 원문 제목",
         "url": "https://www.newsis.com/view/NISX20261216_0003911396",
         "source": "뉴시스 경제",
@@ -7646,8 +7758,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-16T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "'연개소문' 장혁, 논현동 빌딩 286억 대박…비결은 '용적률'",
@@ -7657,8 +7769,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-16T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "'400억 공제' 보고 미국행 저울질?…\"한국에 남긴 월세·금융자산도 美 신고 대상\"",
@@ -7668,8 +7780,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-16T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"베이비붐 은퇴에 AI 충격까지…사두면 오르던 부동산 시대 끝났다\"",
@@ -7679,8 +7791,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-16T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "송혜교가 195억에 산 한남동 빌딩 5년 만에 71억 껑충?",
@@ -7690,8 +7802,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-16T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[속보] 뉴욕증시, AI 투자심리 회복에 상승 출발…나스닥 0.9%↑",
@@ -7701,8 +7813,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-15T23:38:54+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "美 11월 생산자물가지수 전월비 0.1% ↓…에너지 가격 하락 영향",
@@ -7712,8 +7824,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-15T23:20:56+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "EU, 27개 회원국서 테슬라 주행보조 시스템 사용 승인안 가결",
@@ -7723,8 +7835,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-15T22:22:54+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[속보]EU, 27개 회원국서 테슬라 주행보조 시스템 사용 승인안 가결",
@@ -7734,8 +7846,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-15T21:53:49+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "농식품부, 식품기업에 대학·연구기관 기술 183건 이전…기술료 97억원",
@@ -8055,72 +8167,6 @@
         "language": "ko",
         "status": "previous",
         "cacheReason": "older"
-      },
-      {
-        "title": "수출로 버티는 中 경제…산업생산·소비·투자 모두 전망치 하회",
-        "description": "뉴시스 경제 | 12-15 14:43 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261215_0003909615",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-15T14:43:05+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "석유 최고가격 인하 틈탄 불법유통 잡는다…정부, 2주간 특별점검",
-        "description": "뉴시스 경제 | 12-15 14:33 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261215_0003909731",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-15T14:33:31+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "공공기관 자산매각도 담합 감시 대상…공정위, 17개 기관과 논의",
-        "description": "뉴시스 경제 | 12-15 14:30 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261215_0003909630",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-15T14:30:00+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "빌 애크먼 \"엔비디아, 투자 기준 안 맞아…低PER은 경고 신호\"",
-        "description": "뉴시스 경제 | 12-15 14:18 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261215_0003909681",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-15T14:18:23+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "자본시장대전환위, 재경부와 '주가 누르기' 방지 실효성 강화 논의",
-        "description": "뉴시스 경제 | 12-15 14:16 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261215_0003909699",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-15T14:16:13+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "공정위, 고려아연 현장조사…영풍 '황산 대행 계약' 갱신 거절 의혹",
-        "description": "뉴시스 경제 | 12-15 14:12 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261215_0003909666",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-15T14:12:52+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
       }
     ],
     "한국은행 경제통계": [
@@ -8176,42 +8222,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 20,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "count": 17,
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     }
   },
   "glossary": [
@@ -9707,6 +9753,47 @@
   "selectionMethod": "최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
   "briefingHistory": [
     {
+      "day": "2026-12-17",
+      "updatedAt": "2026-12-17 00:11 KST",
+      "news": [
+        {
+          "title": "영 11월 소비자 인플레 3.6% 유지…내일 잉글랜드은행 금리인상 유력",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912121",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-16T18:30:59+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "관세청, 가족·지인 명의로 숨긴 체납자 가상자산도 추적",
+          "url": "https://www.yna.co.kr/view/AKR20261216150900002",
+          "source": "연합뉴스 경제",
+          "publishedAt": "2026-12-16T16:39:17+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+          "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC 경제",
+          "publishedAt": "2026-12-16T18:11:30+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "수출업체 弗 매도 줄자 이틀 새 30원 오른 환율",
+          "url": "https://www.hankyung.com/article/2026121646031",
+          "source": "한국경제",
+          "publishedAt": "2026-12-16T18:05:24+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912269",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-16T23:32:04+09:00",
+          "status": "ok"
+        }
+      ]
+    },
+    {
       "day": "2026-12-16",
       "updatedAt": "2026-12-16 20:12 KST",
       "news": [
@@ -9922,7 +10009,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -9935,7 +10022,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": true,
@@ -10050,6 +10137,594 @@
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
+      "id": "b0d7600604cb66bf0c5b",
+      "title": "원빈·이나영 청담동 빌딩 '8년 만에 287억 대박'…3가지 성공 공식",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-17T00:00:00+09:00",
+      "lastAt": "2026-12-17T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "원빈·이나영 청담동 빌딩 '8년 만에 287억 대박'…3가지 성공 공식",
+          "url": "https://www.newsis.com/view/NISX20261216_0003910725",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-17T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "915d3e9dc3e61207626c",
+      "title": "\"삼전 2배·하닉 4배 오를 때 삼성전기는 8~9배\"…대형주 1픽 꼽힌 이유는",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-17T00:00:00+09:00",
+      "lastAt": "2026-12-17T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"삼전 2배·하닉 4배 오를 때 삼성전기는 8~9배\"…대형주 1픽 꼽힌 이유는",
+          "url": "https://www.newsis.com/view/NISX20261216_0003911398",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-17T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "e65df095a4758cdc86d8",
+      "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+      "topic": "금융시장",
+      "firstAt": "2026-12-16T23:32:04+09:00",
+      "lastAt": "2026-12-16T23:32:04+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912269",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-16T23:32:04+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "금융시장",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "9ae32b7be82033a1a01c",
+      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T23:30:12+09:00",
+      "lastAt": "2026-12-16T23:30:12+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+          "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T23:30:12+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "c0daff69f37eedcc3f26",
+      "title": "Travelodge criticised for ending bookings for rough sleepers",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T23:12:01+09:00",
+      "lastAt": "2026-12-16T23:12:01+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "Travelodge criticised for ending bookings for rough sleepers",
+          "url": "https://www.bbc.co.uk/news/articles/c91436106dleo?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T23:12:01+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "127dab797ef5b31d3805",
+      "title": "美 4개 주, 美·中 AI 기업 제소…\"안전성 입증 전 첨단 AI 멈춰야\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T22:54:45+09:00",
+      "lastAt": "2026-12-16T22:54:45+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "美 4개 주, 美·中 AI 기업 제소…\"안전성 입증 전 첨단 AI 멈춰야\"",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912243",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-16T22:54:45+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "58888478c4f50a10349e",
+      "title": "유로존 10월까지 상품 교역 90조원 적자…지난해 140조원 흑자",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T22:25:53+09:00",
+      "lastAt": "2026-12-16T22:25:53+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "유로존 10월까지 상품 교역 90조원 적자…지난해 140조원 흑자",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912239",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-16T22:25:53+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "296a08a3b66975bf4d59",
+      "title": "앨리스 황만이 아니었다…젠슨 황, 美 의회서 추가 불륜 시인",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T22:16:36+09:00",
+      "lastAt": "2026-12-16T22:16:36+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "앨리스 황만이 아니었다…젠슨 황, 美 의회서 추가 불륜 시인",
+          "url": "https://www.hankyung.com/article/202612164895i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-16T22:16:36+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "1135b0a296173087911e",
+      "title": "'December is our harvest' - the traders making hay at the busiest time of year",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:59:23+09:00",
+      "lastAt": "2026-12-16T21:59:23+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "'December is our harvest' - the traders making hay at the busiest time of year",
+          "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T21:59:23+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "d8911365c6b44bf5c930",
+      "title": "Why cyber hacking is helping revive technology many thought obsolete",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:39:36+09:00",
+      "lastAt": "2026-12-16T21:39:36+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "Why cyber hacking is helping revive technology many thought obsolete",
+          "url": "https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T21:39:36+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "9b0a3783c65ac3df12cb",
+      "title": "What is happening to UK prices?",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:28:25+09:00",
+      "lastAt": "2026-12-16T21:28:25+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "What is happening to UK prices?",
+          "url": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T21:28:25+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "2eea8bd1b64bf50d43e5",
+      "title": "美 의회는 빗장 더 잠그자는데…트럼프 \"中에 반도체수출 늘릴 용의\"",
+      "topic": "산업·기술",
+      "firstAt": "2026-12-16T21:16:23+09:00",
+      "lastAt": "2026-12-16T21:16:23+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "美 의회는 빗장 더 잠그자는데…트럼프 \"中에 반도체수출 늘릴 용의\"",
+          "url": "https://www.hankyung.com/article/202612164862i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-16T21:16:23+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "산업·기술",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "0edc815c63cabb585e07",
+      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:01:59+09:00",
+      "lastAt": "2026-12-16T21:01:59+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 0,
+      "flags": [],
+      "articles": [
+        {
+          "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+          "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T21:01:59+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": false
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "66d5621b261d08fe07eb",
+      "title": "소비층 230만명 떠났지만 이건 '불티'…확 달라진 와인 지도 [현장+]",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:00:46+09:00",
+      "lastAt": "2026-12-16T21:00:46+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "소비층 230만명 떠났지만 이건 '불티'…확 달라진 와인 지도 [현장+]",
+          "url": "https://www.hankyung.com/article/202612163761g",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-16T21:00:46+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "564e32aceff0b6661e32",
+      "title": "금양그린파워 \"강동그린에너지 주식 108억원에 취득\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:00:28+09:00",
+      "lastAt": "2026-12-16T21:00:28+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "금양그린파워 \"강동그린에너지 주식 108억원에 취득\"",
+          "url": "https://www.yna.co.kr/view/AKR20261216170500008",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-16T21:00:28+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "e1d86ed3168d661d25ad",
+      "title": "HD현대마린솔루션 \"싱가포르 주식 3천379억원에 추가취득\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T21:00:02+09:00",
+      "lastAt": "2026-12-16T21:00:02+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "HD현대마린솔루션 \"싱가포르 주식 3천379억원에 추가취득\"",
+          "url": "https://www.yna.co.kr/view/AKR20261216169100008",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-16T21:00:02+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "b3602d023234c62e3ee8",
+      "title": "젠슨 황 '불륜 스캔들' 후폭풍…뉴욕주도 엔비디아 조사 착수",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T20:56:44+09:00",
+      "lastAt": "2026-12-16T20:56:44+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "젠슨 황 '불륜 스캔들' 후폭풍…뉴욕주도 엔비디아 조사 착수",
+          "url": "https://www.hankyung.com/article/2026121648517",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-16T20:56:44+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "83c4b01cad1d04664b83",
+      "title": "박홍근 \"당 분열 매우 우려…국민 삶 개선 관점서 평가 받아야\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T20:51:16+09:00",
+      "lastAt": "2026-12-16T20:51:16+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "박홍근 \"당 분열 매우 우려…국민 삶 개선 관점서 평가 받아야\"",
+          "url": "https://www.yna.co.kr/view/AKR20261216183900002",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-16T20:51:16+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "f80d8689c6c6201b8e01",
+      "title": "Is Christmas more expensive this year?",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T20:50:47+09:00",
+      "lastAt": "2026-12-16T20:50:47+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "Is Christmas more expensive this year?",
+          "url": "https://www.bbc.co.uk/news/videos/ckregy49d7nzo?at_campaign=rss&at_medium=RSS",
+          "source": "BBC 경제",
+          "owner": "BBC",
+          "language": "other",
+          "publishedAt": "2026-12-16T20:50:47+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "934aa85d1c2aac0e25b2",
+      "title": "[올댓차이나] 홍콩 증시, 美 기술주 약세에 속락 마감…H주 0.63%↓",
+      "topic": "금융시장",
+      "firstAt": "2026-12-16T20:46:18+09:00",
+      "lastAt": "2026-12-16T20:46:18+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "[올댓차이나] 홍콩 증시, 美 기술주 약세에 속락 마감…H주 0.63%↓",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912221",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-16T20:46:18+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "금융시장",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "d3e1642b14ee2577576e",
+      "title": "TSMC, 텍사스 삼성공장 옆에 30조원 투자…삼성에 남은 \"5년의 승부\"",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-16T20:26:07+09:00",
+      "lastAt": "2026-12-16T20:26:07+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "TSMC, 텍사스 삼성공장 옆에 30조원 투자…삼성에 남은 \"5년의 승부\"",
+          "url": "https://www.hankyung.com/article/202612164842i",
+          "source": "한국경제",
+          "owner": "Hankyung",
+          "language": "ko",
+          "publishedAt": "2026-12-16T20:26:07+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
       "id": "8ad59e9ea12cdaf2a8c6",
       "title": "부실징후기업 1년 새 40% 급증…금융위기후 17년만 최다(종합)",
       "topic": "기타 경제",
@@ -10058,7 +10733,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10071,7 +10746,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10086,7 +10761,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10099,35 +10774,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "0edc815c63cabb585e07",
-      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T19:44:59+09:00",
-      "lastAt": "2026-12-16T19:44:59+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
-          "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_campaign=rss&at_medium=RSS",
-          "source": "BBC 경제",
-          "owner": "BBC",
-          "language": "other",
-          "publishedAt": "2026-12-16T19:44:59+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10142,7 +10789,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10155,7 +10802,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10170,7 +10817,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10183,7 +10830,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10198,7 +10845,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10211,7 +10858,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10226,7 +10873,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10239,7 +10886,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10254,7 +10901,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10267,7 +10914,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10282,7 +10929,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10295,7 +10942,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10310,7 +10957,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10323,7 +10970,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10338,7 +10985,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10351,7 +10998,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10366,7 +11013,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10379,7 +11026,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10394,7 +11041,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10407,7 +11054,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "금리·통화정책",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10422,7 +11069,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10435,7 +11082,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10450,7 +11097,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10463,7 +11110,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10478,7 +11125,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10491,7 +11138,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10506,7 +11153,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10519,7 +11166,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10534,7 +11181,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10547,7 +11194,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "산업·기술",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10555,18 +11202,18 @@
     },
     {
       "id": "2add36f71fcf996b77b0",
-      "title": "최태원 \"한·일 경제공동체는 미래의 보험 … 전력망 연결·의료부터 협력 필요\"",
+      "title": "최태원 \"한·일 경제공동체는 미래의 보험…전력망 연결·의료부터 협력 필요\"",
       "topic": "기타 경제",
       "firstAt": "2026-12-16T18:19:27+09:00",
       "lastAt": "2026-12-16T18:19:27+09:00",
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
-          "title": "최태원 \"한·일 경제공동체는 미래의 보험 … 전력망 연결·의료부터 협력 필요\"",
+          "title": "최태원 \"한·일 경제공동체는 미래의 보험…전력망 연결·의료부터 협력 필요\"",
           "url": "https://www.hankyung.com/article/2026121646821",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -10575,7 +11222,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10590,7 +11237,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10603,7 +11250,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10618,7 +11265,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10631,7 +11278,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10646,7 +11293,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10659,7 +11306,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10667,7 +11314,7 @@
     },
     {
       "id": "ca43ca122b492094c1d4",
-      "title": "UK inflation rate remains at 3.6% as cheaper fuel offsets higher food costs",
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
       "topic": "물가·고용",
       "firstAt": "2026-12-16T18:11:30+09:00",
       "lastAt": "2026-12-16T18:11:30+09:00",
@@ -10678,7 +11325,7 @@
       "flags": [],
       "articles": [
         {
-          "title": "UK inflation rate remains at 3.6% as cheaper fuel offsets higher food costs",
+          "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
           "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_campaign=rss&at_medium=RSS",
           "source": "BBC 경제",
           "owner": "BBC",
@@ -10702,7 +11349,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10715,7 +11362,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10730,7 +11377,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10743,7 +11390,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10758,7 +11405,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10771,7 +11418,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10786,7 +11433,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10799,7 +11446,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10814,7 +11461,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10827,7 +11474,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "환율·외환",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10842,7 +11489,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10855,7 +11502,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10870,7 +11517,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10883,7 +11530,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10898,7 +11545,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10911,7 +11558,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10926,7 +11573,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10939,7 +11586,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10954,7 +11601,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10967,7 +11614,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10982,7 +11629,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10995,7 +11642,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11010,7 +11657,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11023,7 +11670,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11038,7 +11685,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11051,567 +11698,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "1a30bb1ba3986acaa7ff",
-      "title": "'2040 탈석탄' 간판은 그대로…1년 새 세 번 바뀐 폐지 일정",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:58:27+09:00",
-      "lastAt": "2026-12-16T17:58:27+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'2040 탈석탄' 간판은 그대로…1년 새 세 번 바뀐 폐지 일정",
-          "url": "https://www.newsis.com/view/NISX20261216_0003911707",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:58:27+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "7bd91f7ae340de6e764b",
-      "title": "호암재단, 청소년 대상 강연회 개최",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:57:44+09:00",
-      "lastAt": "2026-12-16T17:57:44+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "호암재단, 청소년 대상 강연회 개최",
-          "url": "https://www.hankyung.com/article/2026121644661",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:57:44+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "b0b12e389dacd586f9f9",
-      "title": "한국공학한림원 회장에 오세철 삼성물산 고문",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:57:14+09:00",
-      "lastAt": "2026-12-16T17:57:14+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "한국공학한림원 회장에 오세철 삼성물산 고문",
-          "url": "https://www.hankyung.com/article/2026121644671",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:57:14+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "cef8a4aa56099ee45a6e",
-      "title": "대출 옥죄기에 '마통 한도'까지 긁어쓴다",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:52:54+09:00",
-      "lastAt": "2026-12-16T17:52:54+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "대출 옥죄기에 '마통 한도'까지 긁어쓴다",
-          "url": "https://www.hankyung.com/article/2026121645471",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:52:54+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "efdc2e0a6a9408d1fa20",
-      "title": "역사박물관·우리銀, 근현대 금융사 연구 협력",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:52:18+09:00",
-      "lastAt": "2026-12-16T17:52:18+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "역사박물관·우리銀, 근현대 금융사 연구 협력",
-          "url": "https://www.hankyung.com/article/2026121644711",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:52:18+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "c879e4b48c00e34282dc",
-      "title": "'실탄이 없으면 채우면 되지'…빚투 개미들 자신만만한 이유",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:52:17+09:00",
-      "lastAt": "2026-12-16T17:52:17+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'실탄이 없으면 채우면 되지'…빚투 개미들 자신만만한 이유",
-          "url": "https://www.hankyung.com/article/2026121646511",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:52:17+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "5d0514dca9ce90eb9248",
-      "title": "최태원 \"이젠 AI 네이티브…기업 존재방식 싹 바뀔 것\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:49:30+09:00",
-      "lastAt": "2026-12-16T17:49:30+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "최태원 \"이젠 AI 네이티브…기업 존재방식 싹 바뀔 것\"",
-          "url": "https://www.hankyung.com/article/2026121646471",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:49:30+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "427414b9482d2f2bb215",
-      "title": "죽을 때까지 일하는 아빠, 취업 포기한 아들…한국 '심각한 상황'",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:46:06+09:00",
-      "lastAt": "2026-12-16T17:46:06+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "죽을 때까지 일하는 아빠, 취업 포기한 아들…한국 '심각한 상황'",
-          "url": "https://www.hankyung.com/article/2026121645901",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:46:06+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "3f5da90c2fcfe452b190",
-      "title": "노인은 은퇴포기, 청년은 구직포기",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:43:30+09:00",
-      "lastAt": "2026-12-16T17:43:30+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "노인은 은퇴포기, 청년은 구직포기",
-          "url": "https://www.hankyung.com/article/2026121646531",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:43:30+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "7bacdae51634c77ab07d",
-      "title": "1원짜리 동전보다 작은 뇌 칩…韓 연구진, 7년 만에 해냈다",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:41:37+09:00",
-      "lastAt": "2026-12-16T17:41:37+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "1원짜리 동전보다 작은 뇌 칩…韓 연구진, 7년 만에 해냈다",
-          "url": "https://www.hankyung.com/article/2026121645511",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:41:37+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "928b2f0a4c578cf6e01e",
-      "title": "골드만삭스 \"美금리인상 사이클 내년 3월→1월 마무리 전망\"",
-      "topic": "금리·통화정책",
-      "firstAt": "2026-12-16T17:41:10+09:00",
-      "lastAt": "2026-12-16T17:41:10+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "골드만삭스 \"美금리인상 사이클 내년 3월→1월 마무리 전망\"",
-          "url": "https://www.newsis.com/view/NISX20261216_0003911967",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:41:10+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "금리·통화정책",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "7a4efbbdb7d0399a5653",
-      "title": "이소영 중기장관 \"中企도 호남 반도체 산단 추진 준비 시작해야\"",
-      "topic": "산업·기술",
-      "firstAt": "2026-12-16T17:40:53+09:00",
-      "lastAt": "2026-12-16T17:40:53+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "이소영 중기장관 \"中企도 호남 반도체 산단 추진 준비 시작해야\"",
-          "url": "https://www.yna.co.kr/view/AKR20261216144200030",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:40:53+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "산업·기술",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "66d49f6369b004c60fe2",
-      "title": "[바이오스냅] JW, AI 기반 사업 본격화…엑스탈파이와 국내 독점 계약",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:40:28+09:00",
-      "lastAt": "2026-12-16T17:40:28+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[바이오스냅] JW, AI 기반 사업 본격화…엑스탈파이와 국내 독점 계약",
-          "url": "https://www.yna.co.kr/view/AKR20261216167100017",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:40:28+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "dcff798e59989249d95c",
-      "title": "\"범용 D램 가격, 2028년 12% 하락할 것\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:35:48+09:00",
-      "lastAt": "2026-12-16T17:35:48+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "\"범용 D램 가격, 2028년 12% 하락할 것\"",
-          "url": "https://www.hankyung.com/article/2026121645531",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:35:48+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "13c55de0593e35a19d7d",
-      "title": "젠슨 황, 공식활동 재개…내년 1월 CES 오른다",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:34:38+09:00",
-      "lastAt": "2026-12-16T17:34:38+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "젠슨 황, 공식활동 재개…내년 1월 CES 오른다",
-          "url": "https://www.hankyung.com/article/2026121645541",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:34:38+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "bbf997cc1cda233ec20d",
-      "title": "[포토] iM뱅크- KEIT 주거래은행 협약",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:34:33+09:00",
-      "lastAt": "2026-12-16T17:34:33+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "[포토] iM뱅크- KEIT 주거래은행 협약",
-          "url": "https://www.hankyung.com/article/2026121645421",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:34:33+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "b1e10d909fa25d3b7dd8",
-      "title": "저축銀 주식투자 규제 완화…'빅5' 투자 한도 2배로 늘려",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:33:59+09:00",
-      "lastAt": "2026-12-16T17:33:59+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "저축銀 주식투자 규제 완화…'빅5' 투자 한도 2배로 늘려",
-          "url": "https://www.hankyung.com/article/2026121645441",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:33:59+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "48ee92db3d2042c962b9",
-      "title": "부실기업 글로벌 금융위기 이후 최다",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:33:10+09:00",
-      "lastAt": "2026-12-16T17:33:10+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "부실기업 글로벌 금융위기 이후 최다",
-          "url": "https://www.hankyung.com/article/2026121645461",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:33:10+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "fe5ba2d26d10cf56ffea",
-      "title": "송치영 \"노동 제도 불균형 심각…소상공인도 정책 참여해야\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:32:55+09:00",
-      "lastAt": "2026-12-16T17:32:55+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "송치영 \"노동 제도 불균형 심각…소상공인도 정책 참여해야\"",
-          "url": "https://www.hankyung.com/article/2026121644811",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:32:55+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "e6eed6c7d862607d8c55",
-      "title": "신한은행도 희망퇴직 시행",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-16T17:32:15+09:00",
-      "lastAt": "2026-12-16T17:32:15+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "신한은행도 희망퇴직 시행",
-          "url": "https://www.hankyung.com/article/2026121645411",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-16T17:32:15+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11646,38 +11733,6 @@
       "method": "동일 경제 주제의 최근 보도 · 서로 다른 사건일 수 있음"
     },
     {
-      "topic": "물가·고용",
-      "articleCount": 4,
-      "articles": [
-        {
-          "title": "UK inflation rate remains at 3.6% as cheaper fuel offsets higher food costs",
-          "source": "BBC 경제",
-          "publishedAt": "2026-12-16T18:11:30+09:00",
-          "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_campaign=rss&at_medium=RSS"
-        },
-        {
-          "title": "\"유가 내려도 인플레 안 잡히네\"…11월 美근원생산자물가 4.9%↑",
-          "source": "한국경제",
-          "publishedAt": "2026-12-15T23:21:05+09:00",
-          "url": "https://www.hankyung.com/article/202612152230i"
-        },
-        {
-          "title": "美 11월 생산자물가지수 전월비 0.1% ↓…에너지 가격 하락 영향",
-          "source": "뉴시스 경제",
-          "publishedAt": "2026-12-15T23:20:56+09:00",
-          "url": "https://www.newsis.com/view/NISX20261215_0003910439"
-        },
-        {
-          "title": "[속보] 美 11월 생산자물가 전년대비 5.7%↑…시장 예상치 하회",
-          "source": "한국경제",
-          "publishedAt": "2026-12-15T22:53:15+09:00",
-          "url": "https://www.hankyung.com/article/2026121522257"
-        }
-      ],
-      "score": 8,
-      "method": "동일 경제 주제의 최근 보도 · 서로 다른 사건일 수 있음"
-    },
-    {
       "topic": "무역·통상",
       "articleCount": 2,
       "articles": [
@@ -11698,8 +11753,22 @@
       "method": "동일 경제 주제의 최근 보도 · 서로 다른 사건일 수 있음"
     },
     {
+      "topic": "물가·고용",
+      "articleCount": 1,
+      "articles": [
+        {
+          "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+          "source": "BBC 경제",
+          "publishedAt": "2026-12-16T18:11:30+09:00",
+          "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_campaign=rss&at_medium=RSS"
+        }
+      ],
+      "score": 8,
+      "method": "동일 경제 주제의 최근 보도 · 서로 다른 사건일 수 있음"
+    },
+    {
       "topic": "환율·외환",
-      "articleCount": 5,
+      "articleCount": 4,
       "articles": [
         {
           "title": "수출업체 弗 매도 줄자 이틀 새 30원 오른 환율",
@@ -11720,12 +11789,6 @@
           "url": "https://www.yna.co.kr/view/AKR20261216137700002"
         },
         {
-          "title": "원화 약세에 정부 공사 국제입찰 기준 88억→97억원",
-          "source": "연합뉴스 경제",
-          "publishedAt": "2026-12-16T10:00:00+09:00",
-          "url": "https://www.yna.co.kr/view/AKR20261216045900002"
-        },
-        {
           "title": "저가 매수·달러 약세에 국제 금값 1.3% 반등",
           "source": "한국경제",
           "publishedAt": "2026-12-16T07:41:36+09:00",
@@ -11737,8 +11800,20 @@
     },
     {
       "topic": "금융시장",
-      "articleCount": 19,
+      "articleCount": 20,
       "articles": [
+        {
+          "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-16T23:32:04+09:00",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912269"
+        },
+        {
+          "title": "[올댓차이나] 홍콩 증시, 美 기술주 약세에 속락 마감…H주 0.63%↓",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-16T20:46:18+09:00",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912221"
+        },
         {
           "title": "증시 반등에 국고채 금리 혼조…3년물 8개월만 최저(종합)",
           "source": "연합뉴스 경제",
@@ -11756,18 +11831,6 @@
           "source": "뉴시스 경제",
           "publishedAt": "2026-12-16T16:30:17+09:00",
           "url": "https://www.newsis.com/view/NISX20261216_0003911860"
-        },
-        {
-          "title": "코스피, 간신히 반등해 5,000선 사수…코스닥 1% 하락(종합)",
-          "source": "연합뉴스 경제",
-          "publishedAt": "2026-12-16T16:02:00+09:00",
-          "url": "https://www.yna.co.kr/view/AKR20261216139551008"
-        },
-        {
-          "title": "국민성장펀드 넘어 '코스닥펀드'…K딥테크 불씨를 키워라",
-          "source": "한국경제",
-          "publishedAt": "2026-12-16T15:38:57+09:00",
-          "url": "https://www.hankyung.com/article/2026121627801"
         }
       ],
       "score": 6,
@@ -11777,6 +11840,12 @@
       "topic": "산업·기술",
       "articleCount": 14,
       "articles": [
+        {
+          "title": "美 의회는 빗장 더 잠그자는데…트럼프 \"中에 반도체수출 늘릴 용의\"",
+          "source": "한국경제",
+          "publishedAt": "2026-12-16T21:16:23+09:00",
+          "url": "https://www.hankyung.com/article/202612164862i"
+        },
         {
           "title": "TSMC, '삼성 안방' 텍사스에 반도체공장 짓는다",
           "source": "한국경제",
@@ -11800,12 +11869,6 @@
           "source": "연합뉴스 경제",
           "publishedAt": "2026-12-16T16:10:16+09:00",
           "url": "https://www.yna.co.kr/view/AKR20261216146700054"
-        },
-        {
-          "title": "권대영 \"내년 민생 중심 경제정책 추진…반도체 호황 온기 확산\"",
-          "source": "뉴시스 경제",
-          "publishedAt": "2026-12-16T15:00:00+09:00",
-          "url": "https://www.newsis.com/view/NISX20261216_0003911526"
         }
       ],
       "score": 5,
@@ -11935,8 +11998,8 @@
     {
       "code": "005380",
       "topic": "물가·고용",
-      "title": "\"유가 내려도 인플레 안 잡히네\"…11월 美근원생산자물가 4.9%↑",
-      "url": "https://www.hankyung.com/article/202612152230i",
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+      "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
       "positiveIf": "실질소득 개선 시 소비 여력 증가 가능",
       "negativeIf": "물가·금융비용 증가 시 소비 여력 감소 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -11944,8 +12007,8 @@
     {
       "code": "105560",
       "topic": "물가·고용",
-      "title": "\"유가 내려도 인플레 안 잡히네\"…11월 美근원생산자물가 4.9%↑",
-      "url": "https://www.hankyung.com/article/202612152230i",
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
+      "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_medium=RSS&at_campaign=rss",
       "positiveIf": "고용 개선 시 차주의 상환능력 개선 가능",
       "negativeIf": "고용 악화 시 연체·신용비용 증가 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
@@ -11978,15 +12041,7 @@
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
     }
   ],
-  "attentionCandidates": [
-    {
-      "title": "'비상용'으로 남겨둔 석탄발전, LNG로 바꿔 수도권·호남 배치",
-      "url": "https://www.hankyung.com/article/2026121646191",
-      "source": "한국경제",
-      "publishedAt": "2026-12-16T18:03:08+09:00",
-      "method": "최근 4시간 제목 표현 감지 · 긴급 사실 및 영향 미확인"
-    }
-  ],
+  "attentionCandidates": [],
   "calendarBySource": {
     "BLS": [
       {
@@ -12094,6 +12149,20 @@
         "label": "생산자물가 (PPI)",
         "importance": "높음",
         "scheduledAt": "2027-01-14T22:30:00+09:00",
+        "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+        "actual": null,
+        "previousValue": null,
+        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
+        "manualAsOf": "2026-12-13",
+        "status": "previous"
+      },
+      {
+        "id": "af8524dd1c1092e7f56bc12d",
+        "source": "BLS",
+        "title": "미국 수출입물가지수 (2026년 12월)",
+        "label": "무역·대외거래",
+        "importance": "중간",
+        "scheduledAt": "2027-01-15T22:30:00+09:00",
         "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
         "actual": null,
         "previousValue": null,
@@ -12279,20 +12348,20 @@
   "calendarHealth": {
     "BLS": {
       "status": "error",
-      "count": 8,
+      "count": 9,
       "lastSuccess": null,
       "error": "HTTPError"
     },
     "BEA": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00",
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00",
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00",
       "error": null
     }
   },
@@ -12577,6 +12646,20 @@
       "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
       "manualAsOf": "2026-12-13",
       "status": "previous"
+    },
+    {
+      "id": "af8524dd1c1092e7f56bc12d",
+      "source": "BLS",
+      "title": "미국 수출입물가지수 (2026년 12월)",
+      "label": "무역·대외거래",
+      "importance": "중간",
+      "scheduledAt": "2027-01-15T22:30:00+09:00",
+      "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+      "actual": null,
+      "previousValue": null,
+      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
+      "manualAsOf": "2026-12-13",
+      "status": "previous"
     }
   ],
   "calendarChanges": [],
@@ -12631,11 +12714,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-16T20:12:25.286505+09:00",
+    "lastSuccess": "2026-12-17T00:11:08.253883+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-16T20:12:25.286505+09:00",
+    "checkedAt": "2026-12-17T00:11:08.253883+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -12679,7 +12762,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 68,
+        "consecutiveFailures": 69,
         "recovered": false
       },
       "일정 · BEA": {
@@ -12769,12 +12852,12 @@
       },
       "시장 · WTI": {
         "status": "delayed",
-        "consecutiveFailures": 18,
+        "consecutiveFailures": 19,
         "recovered": false
       },
       "시장 · 브렌트유": {
         "status": "delayed",
-        "consecutiveFailures": 18,
+        "consecutiveFailures": 19,
         "recovered": false
       },
       "시장 · 금": {
@@ -12798,13 +12881,13 @@
         "recovered": false
       },
       "DART · 공시 제목": {
-        "status": "ok",
-        "consecutiveFailures": 0,
-        "recovered": true
+        "status": "error",
+        "consecutiveFailures": 1,
+        "recovered": false
       },
       "지역 부동산 · 아파트": {
-        "status": "ok",
-        "consecutiveFailures": 0,
+        "status": "partial",
+        "consecutiveFailures": 1,
         "recovered": false
       },
       "지역 부동산 · 토지": {
@@ -12858,7 +12941,7 @@
         "recovered": false
       }
     },
-    "degraded": 3,
+    "degraded": 5,
     "unconfigured": 6,
     "pending": 0,
     "method": "출처·분석 단위별 수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"
@@ -13081,17 +13164,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     }
   },
   "koreaIndicators": [
@@ -13153,7 +13236,7 @@
           "value": 1.01
         }
       ],
-      "accessedOn": "2026-12-16",
+      "accessedOn": "2026-12-17",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     },
@@ -13215,7 +13298,7 @@
           "value": 2.12
         }
       ],
-      "accessedOn": "2026-12-16",
+      "accessedOn": "2026-12-17",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     },
@@ -13277,7 +13360,7 @@
           "value": 45.76
         }
       ],
-      "accessedOn": "2026-12-16",
+      "accessedOn": "2026-12-17",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     }
@@ -13286,20 +13369,293 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-16T20:12:25.286505+09:00"
+      "lastSuccess": "2026-12-17T00:11:08.253883+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "915d3e9dc3e61207626cf590",
+      "url": "https://www.newsis.com/view/NISX20261216_0003911398",
+      "title": "\"삼전 2배·하닉 4배 오를 때 삼성전기는 8~9배\"…대형주 1픽 꼽힌 이유는",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "b0d7600604cb66bf0c5b333c",
+      "url": "https://www.newsis.com/view/NISX20261216_0003910725",
+      "title": "원빈·이나영 청담동 빌딩 '8년 만에 287억 대박'…3가지 성공 공식",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-17T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "e65df095a4758cdc86d8824d",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912269",
+      "title": "[속보] 뉴욕증시, 혼조 출발…나스닥 1%↑·다우 0.3%↓",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-16T23:32:04+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "금융시장",
+      "regions": [
+        "미국"
+      ]
+    },
+    {
+      "id": "9ae32b7be82033a1a01cf21e",
+      "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_campaign=rss&at_medium=RSS",
+      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T23:30:12+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "c0daff69f37eedcc3f268a02",
+      "url": "https://www.bbc.co.uk/news/articles/c91436106dleo?at_campaign=rss&at_medium=RSS",
+      "title": "Travelodge criticised for ending bookings for rough sleepers",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T23:12:01+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "127dab797ef5b31d38051d66",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912243",
+      "title": "美 4개 주, 美·中 AI 기업 제소…\"안전성 입증 전 첨단 AI 멈춰야\"",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-16T22:54:45+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "58888478c4f50a10349ead84",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912239",
+      "title": "유로존 10월까지 상품 교역 90조원 적자…지난해 140조원 흑자",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-16T22:25:53+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "유럽"
+      ]
+    },
+    {
+      "id": "296a08a3b66975bf4d595c7a",
+      "url": "https://www.hankyung.com/article/202612164895i",
+      "title": "앨리스 황만이 아니었다…젠슨 황, 美 의회서 추가 불륜 시인",
+      "source": "한국경제",
+      "publishedAt": "2026-12-16T22:16:36+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "1135b0a296173087911e77ee",
+      "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_campaign=rss&at_medium=RSS",
+      "title": "'December is our harvest' - the traders making hay at the busiest time of year",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T21:59:23+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "d8911365c6b44bf5c930c525",
+      "url": "https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_campaign=rss&at_medium=RSS",
+      "title": "Why cyber hacking is helping revive technology many thought obsolete",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T21:39:36+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "9b0a3783c65ac3df12cb549b",
+      "url": "https://www.bbc.co.uk/news/articles/c17rgd8e9gjo?at_campaign=rss&at_medium=RSS",
+      "title": "What is happening to UK prices?",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T21:28:25+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "유럽"
+      ]
+    },
+    {
+      "id": "2eea8bd1b64bf50d43e55748",
+      "url": "https://www.hankyung.com/article/202612164862i",
+      "title": "美 의회는 빗장 더 잠그자는데…트럼프 \"中에 반도체수출 늘릴 용의\"",
+      "source": "한국경제",
+      "publishedAt": "2026-12-16T21:16:23+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "산업·기술",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "0edc815c63cabb585e072057",
+      "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_campaign=rss&at_medium=RSS",
+      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T21:01:59+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "66d5621b261d08fe07ebe196",
+      "url": "https://www.hankyung.com/article/202612163761g",
+      "title": "소비층 230만명 떠났지만 이건 '불티'…확 달라진 와인 지도 [현장+]",
+      "source": "한국경제",
+      "publishedAt": "2026-12-16T21:00:46+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "564e32aceff0b6661e325146",
+      "url": "https://www.yna.co.kr/view/AKR20261216170500008",
+      "title": "금양그린파워 \"강동그린에너지 주식 108억원에 취득\"",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-16T21:00:28+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "e1d86ed3168d661d25ad8f63",
+      "url": "https://www.yna.co.kr/view/AKR20261216169100008",
+      "title": "HD현대마린솔루션 \"싱가포르 주식 3천379억원에 추가취득\"",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-16T21:00:02+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "b3602d023234c62e3ee83cad",
+      "url": "https://www.hankyung.com/article/2026121648517",
+      "title": "젠슨 황 '불륜 스캔들' 후폭풍…뉴욕주도 엔비디아 조사 착수",
+      "source": "한국경제",
+      "publishedAt": "2026-12-16T20:56:44+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미국"
+      ]
+    },
+    {
+      "id": "83c4b01cad1d04664b835175",
+      "url": "https://www.yna.co.kr/view/AKR20261216183900002",
+      "title": "박홍근 \"당 분열 매우 우려…국민 삶 개선 관점서 평가 받아야\"",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-16T20:51:16+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "f80d8689c6c6201b8e012d90",
+      "url": "https://www.bbc.co.uk/news/videos/ckregy49d7nzo?at_campaign=rss&at_medium=RSS",
+      "title": "Is Christmas more expensive this year?",
+      "source": "BBC 경제",
+      "publishedAt": "2026-12-16T20:50:47+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "934aa85d1c2aac0e25b22aff",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912221",
+      "title": "[올댓차이나] 홍콩 증시, 美 기술주 약세에 속락 마감…H주 0.63%↓",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-16T20:46:18+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "금융시장",
+      "regions": [
+        "중국"
+      ]
+    },
+    {
+      "id": "d3e1642b14ee2577576efd2b",
+      "url": "https://www.hankyung.com/article/202612164842i",
+      "title": "TSMC, 텍사스 삼성공장 옆에 30조원 투자…삼성에 남은 \"5년의 승부\"",
+      "source": "한국경제",
+      "publishedAt": "2026-12-16T20:26:07+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "8ad59e9ea12cdaf2a8c6e076",
       "url": "https://www.yna.co.kr/view/AKR20261216070651002",
@@ -13325,19 +13681,6 @@
       "regions": [
         "한국",
         "미국"
-      ]
-    },
-    {
-      "id": "0edc815c63cabb585e072057",
-      "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_campaign=rss&at_medium=RSS",
-      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-16T19:44:59+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
       ]
     },
     {
@@ -13538,7 +13881,7 @@
     {
       "id": "2add36f71fcf996b77b04772",
       "url": "https://www.hankyung.com/article/2026121646821",
-      "title": "최태원 \"한·일 경제공동체는 미래의 보험 … 전력망 연결·의료부터 협력 필요\"",
+      "title": "최태원 \"한·일 경제공동체는 미래의 보험…전력망 연결·의료부터 협력 필요\"",
       "source": "한국경제",
       "publishedAt": "2026-12-16T18:19:27+09:00",
       "status": "ok",
@@ -13590,7 +13933,7 @@
     {
       "id": "ca43ca122b492094c1d49d4b",
       "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo?at_campaign=rss&at_medium=RSS",
-      "title": "UK inflation rate remains at 3.6% as cheaper fuel offsets higher food costs",
+      "title": "UK inflation rate holds steady as cheaper fuel offsets higher food costs",
       "source": "BBC 경제",
       "publishedAt": "2026-12-16T18:11:30+09:00",
       "status": "ok",
@@ -13863,7 +14206,7 @@
     {
       "id": "5d0514dca9ce90eb924882fc",
       "url": "https://www.hankyung.com/article/2026121646471",
-      "title": "최태원 \"이젠 AI 네이티브…기업 존재방식 싹 바뀔 것\"",
+      "title": "최태원 \"이젠 AI 네이티브 기업 존재방식 싹 바뀔 것\"",
       "source": "한국경제",
       "publishedAt": "2026-12-16T17:49:30+09:00",
       "status": "ok",
@@ -14110,7 +14453,7 @@
     {
       "id": "6b2887d0df2a6354bd2e9e43",
       "url": "https://www.hankyung.com/article/2026121645621",
-      "title": "패딩 안 팔린다더니…따뜻한 12월에 불티나게 팔린 러닝화",
+      "title": "겨울되면 인기 시들했는데…12월에도 '러닝화' 불티 난 까닭",
       "source": "한국경제",
       "publishedAt": "2026-12-16T17:30:46+09:00",
       "status": "ok",
@@ -14214,7 +14557,7 @@
     {
       "id": "4bc77958ccd54ae0dfe5478f",
       "url": "https://www.newsis.com/view/NISX20261216_0003911953",
-      "title": "직원 둔 자영업 가구 사업소득 6.1%↓…코로나 때보다 더 줄었다",
+      "title": "직원 둔 자영업자 소득, 코로나 때보다 더 줄었다",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T17:17:28+09:00",
       "status": "ok",
@@ -14438,19 +14781,6 @@
       "title": "원래 '배민' 아니었어? 배달의민족 16년 만에 바뀐 이름",
       "source": "한국경제",
       "publishedAt": "2026-12-16T16:42:16+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "1135b0a296173087911e77ee",
-      "url": "https://www.bbc.co.uk/news/articles/cmjrewnzlnd5o?at_campaign=rss&at_medium=RSS",
-      "title": "'December is our harvest' - the traders making hay at the busiest time of year",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-16T16:41:22+09:00",
       "status": "ok",
       "cacheReason": null,
       "topic": "기타 경제",
@@ -15343,19 +15673,6 @@
       ]
     },
     {
-      "id": "9ae32b7be82033a1a01cf21e",
-      "url": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_campaign=rss&at_medium=RSS",
-      "title": "The key questions US Commerce Secretary Lutnick could face over Nvidia scandal",
-      "source": "BBC 경제",
-      "publishedAt": "2026-12-16T14:55:59+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
       "id": "c9bda64fe3ea8ad9a5ef14d3",
       "url": "https://www.yna.co.kr/view/AKR20261216116300055",
       "title": "전북대, 민주당 지도부에 '서울대 10개 만들기' 지원 요청",
@@ -15787,7 +16104,7 @@
     {
       "id": "0a65b7513d13826c46fe4849",
       "url": "https://www.newsis.com/view/NISX20261216_0003911396",
-      "title": "\"우리는 투기꾼이 아니다\"…조합장들 청와대 앞 빗속 삭발 시위",
+      "title": "재초환 첫 부과 2주 앞…반포현대 1인당 2.2억 '빗속 삭발'",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T13:39:32+09:00",
       "status": "ok",
@@ -17398,19 +17715,6 @@
       ]
     },
     {
-      "id": "8e0a3a66a431b4e9d16c9dee",
-      "url": "https://www.yna.co.kr/view/AKR20261216054900002",
-      "title": "[코인프리즘] \"비트코인 개인키 해독에 GPU 100만대로도 279조년\"",
-      "source": "연합뉴스 경제",
-      "publishedAt": "2026-12-16T10:00:12+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
       "id": "6ea9b743e71582cb44aa1274",
       "url": "https://www.hankyung.com/article/202612162820i",
       "title": "\"반도체 공장 짓는다고 공급망이 저절로 생기진 않아\"",
@@ -17434,32 +17738,6 @@
       "topic": "기타 경제",
       "regions": [
         "한국"
-      ]
-    },
-    {
-      "id": "d2ceb5626f242716733baca0",
-      "url": "https://www.yna.co.kr/view/AKR20261216036700002",
-      "title": "\"매출 안 오르면 전액 환불\"…광고대행업체 6곳 수사의뢰",
-      "source": "연합뉴스 경제",
-      "publishedAt": "2026-12-16T10:00:01+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "7e72085b03faf64eaf42b71c",
-      "url": "https://www.yna.co.kr/view/AKR20261216045900002",
-      "title": "원화 약세에 정부 공사 국제입찰 기준 88억→97억원",
-      "source": "연합뉴스 경제",
-      "publishedAt": "2026-12-16T10:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "환율·외환",
-      "regions": [
-        "미분류"
       ]
     },
     {
@@ -18275,8 +18553,8 @@
       "title": "Billionaire Warren Buffett leaves millions for longtime employees",
       "source": "BBC 경제",
       "publishedAt": "2026-12-16T00:06:25+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18288,8 +18566,8 @@
       "title": "무주택자 '내 집 마련' 기회 온다?…전문가가 내년 상반기 매물 주목한 이유",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18301,8 +18579,8 @@
       "title": "'연개소문' 장혁, 논현동 빌딩 286억 대박…비결은 '용적률'",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18314,8 +18592,8 @@
       "title": "'400억 공제' 보고 미국행 저울질?…\"한국에 남긴 월세·금융자산도 美 신고 대상\"",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "한국",
@@ -18328,8 +18606,8 @@
       "title": "\"베이비붐 은퇴에 AI 충격까지…사두면 오르던 부동산 시대 끝났다\"",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18341,8 +18619,8 @@
       "title": "송혜교가 195억에 산 한남동 빌딩 5년 만에 71억 껑충?",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-16T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18354,8 +18632,8 @@
       "title": "[속보] 뉴욕증시, AI 투자심리 회복에 상승 출발…나스닥 0.9%↑",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-15T23:38:54+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "금융시장",
       "regions": [
         "미국"
@@ -18367,8 +18645,8 @@
       "title": "Car finance compensation scheme axed - how does it affect you?",
       "source": "BBC 경제",
       "publishedAt": "2026-12-15T23:30:22+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18380,8 +18658,8 @@
       "title": "\"유가 내려도 인플레 안 잡히네\"…11월 美근원생산자물가 4.9%↑",
       "source": "한국경제",
       "publishedAt": "2026-12-15T23:21:05+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "물가·고용",
       "regions": [
         "미분류"
@@ -18393,8 +18671,8 @@
       "title": "美 11월 생산자물가지수 전월비 0.1% ↓…에너지 가격 하락 영향",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-15T23:20:56+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "물가·고용",
       "regions": [
         "미분류"
@@ -18406,8 +18684,8 @@
       "title": "Tesla's self-driving system approved for whole of EU",
       "source": "BBC 경제",
       "publishedAt": "2026-12-15T23:06:38+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18419,8 +18697,8 @@
       "title": "[속보] 美 11월 생산자물가 전년대비 5.7%↑…시장 예상치 하회",
       "source": "한국경제",
       "publishedAt": "2026-12-15T22:53:15+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "물가·고용",
       "regions": [
         "미분류"
@@ -18432,8 +18710,8 @@
       "title": "Water firms to cut bills by £209m over poor performance, Ofwat says",
       "source": "BBC 경제",
       "publishedAt": "2026-12-15T22:46:54+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18445,8 +18723,8 @@
       "title": "UK electric vehicle sales target to be cut by government",
       "source": "BBC 경제",
       "publishedAt": "2026-12-15T22:31:51+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "산업·기술",
       "regions": [
         "유럽"
@@ -18458,8 +18736,8 @@
       "title": "EU, 27개 회원국서 테슬라 주행보조 시스템 사용 승인안 가결",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-15T22:22:54+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18471,8 +18749,8 @@
       "title": "테슬라, EU서 자율주행 돌파구…27개 회원국서 핸즈프리 승인",
       "source": "한국경제",
       "publishedAt": "2026-12-15T22:21:54+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18484,8 +18762,8 @@
       "title": "\"中기업, 美데이터센터도 못쓰게 해야\"…對中 통제수위 높이는 美의회",
       "source": "한국경제",
       "publishedAt": "2026-12-15T22:07:39+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18497,8 +18775,8 @@
       "title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
       "source": "BBC 경제",
       "publishedAt": "2026-12-15T22:07:23+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18510,8 +18788,8 @@
       "title": "[속보]EU, 27개 회원국서 테슬라 주행보조 시스템 사용 승인안 가결",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-15T21:53:49+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18523,8 +18801,8 @@
       "title": "너도나도 '유니클로' 입더니 해냈다…한국서 세운 '대기록'",
       "source": "한국경제",
       "publishedAt": "2026-12-15T21:00:02+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "한국"
@@ -18536,8 +18814,8 @@
       "title": "\"나보다 세금 더 낸다\"던 비서에게 40억 유산…주변 챙기고 떠난 버핏",
       "source": "한국경제",
       "publishedAt": "2026-12-15T20:20:21+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18923,76 +19201,11 @@
       ]
     },
     {
-      "id": "6bfd872d14d0cb985cd65471",
-      "url": "https://www.hankyung.com/article/2026121519631",
-      "title": "해외 D램·낸드 팹 건설…韓 정부 설득이 관건",
-      "source": "한국경제",
-      "publishedAt": "2026-12-15T17:45:50+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "21ccac40b6438860ae1133ae",
-      "url": "https://www.hankyung.com/article/2026121519411",
-      "title": "모두가 말릴 때 하이닉스 인수…\"회사 아닌 미래를 샀다\"",
-      "source": "한국경제",
-      "publishedAt": "2026-12-15T17:45:31+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
       "id": "cb5707148406438e7aed3bc6",
       "url": "https://www.bbc.co.uk/news/articles/c65y150d1n3go?at_campaign=rss&at_medium=RSS",
       "title": "Pay growth fails to outstrip price rises for first time in more than three years",
       "source": "BBC 경제",
       "publishedAt": "2026-12-15T17:44:20+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "2614c21148f8a072dea71e35",
-      "url": "https://www.hankyung.com/article/2026121519231",
-      "title": "'집밥'에 꽂힌 2030…백화점 식품관에 돈 몰린다",
-      "source": "한국경제",
-      "publishedAt": "2026-12-15T17:43:40+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "955d14be5bc35f28eb2862b5",
-      "url": "https://www.hankyung.com/article/2026121519211",
-      "title": "강남은 의료, 한남은 패션, 북촌은 미식",
-      "source": "한국경제",
-      "publishedAt": "2026-12-15T17:43:09+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "8c535911314e5df20c3ceae1",
-      "url": "https://www.hankyung.com/article/2026121519421",
-      "title": "사업보국의 길 걸으며 韓 미래 먹거리 찾아",
-      "source": "한국경제",
-      "publishedAt": "2026-12-15T17:43:05+09:00",
       "status": "previous",
       "cacheReason": "older",
       "topic": "기타 경제",
@@ -19344,84 +19557,6 @@
       "title": "KIEP \"美 AI기업 재무 여건 우려 커져…해외 투자 위험 점검해야\"",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-15T15:13:32+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "b6a1bf6157013d85594d6a30",
-      "url": "https://www.newsis.com/view/NISX20261215_0003909615",
-      "title": "수출로 버티는 中 경제…산업생산·소비·투자 모두 전망치 하회",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-15T14:43:05+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "a20ad7bdc5ee496e9d947883",
-      "url": "https://www.newsis.com/view/NISX20261215_0003909731",
-      "title": "석유 최고가격 인하 틈탄 불법유통 잡는다…정부, 2주간 특별점검",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-15T14:33:31+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "757563438c597c938c0f1a1c",
-      "url": "https://www.newsis.com/view/NISX20261215_0003909630",
-      "title": "공공기관 자산매각도 담합 감시 대상…공정위, 17개 기관과 논의",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-15T14:30:00+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "e6ecdd93edf80c65c0855f48",
-      "url": "https://www.newsis.com/view/NISX20261215_0003909681",
-      "title": "빌 애크먼 \"엔비디아, 투자 기준 안 맞아…低PER은 경고 신호\"",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-15T14:18:23+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "6d4fb94d7d9129206e53be42",
-      "url": "https://www.newsis.com/view/NISX20261215_0003909699",
-      "title": "자본시장대전환위, 재경부와 '주가 누르기' 방지 실효성 강화 논의",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-15T14:16:13+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "e6a0a902a8611d61dba46249",
-      "url": "https://www.newsis.com/view/NISX20261215_0003909666",
-      "title": "공정위, 고려아연 현장조사…영풍 '황산 대행 계약' 갱신 거절 의혹",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-15T14:12:52+09:00",
       "status": "previous",
       "cacheReason": "older",
       "topic": "기타 경제",
@@ -20037,8 +20172,8 @@
     "version": 1,
     "collectionRevision": 3,
     "scope": "울산 5개 구·군 시범",
-    "attemptDay": "2026-12-16",
-    "attemptAt": "2026-12-16T04:53:51.689549+09:00",
+    "attemptDay": "2026-12-17",
+    "attemptAt": "2026-12-17T00:11:08.253883+09:00",
     "rows": [
       {
         "regionCode": "31110",
@@ -20049,7 +20184,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 122,
         "cancelledCount": 5,
         "sampleCount": 122,
@@ -21043,7 +21178,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 162,
         "cancelledCount": 4,
         "sampleCount": 162,
@@ -22217,7 +22352,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 19,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -22236,7 +22371,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 19,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -22255,7 +22390,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -22274,7 +22409,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -22293,7 +22428,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 243,
         "cancelledCount": 22,
         "sampleCount": 243,
@@ -24167,9 +24302,9 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 297,
-        "cancelledCount": 16,
+        "cancelledCount": 17,
         "sampleCount": 297,
         "invalidPriceCount": 0,
         "amountSampleCount": 297,
@@ -26391,7 +26526,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 19,
         "cancelledCount": 1,
         "sampleCount": 0,
@@ -26410,7 +26545,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 17,
         "cancelledCount": 2,
         "sampleCount": 0,
@@ -26429,7 +26564,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -26448,7 +26583,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -26467,7 +26602,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 91,
         "cancelledCount": 5,
         "sampleCount": 91,
@@ -27181,7 +27316,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 106,
         "cancelledCount": 3,
         "sampleCount": 106,
@@ -27865,7 +28000,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27884,7 +28019,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 4,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27903,7 +28038,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27922,7 +28057,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27941,7 +28076,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 189,
         "cancelledCount": 15,
         "sampleCount": 189,
@@ -29205,7 +29340,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 215,
         "cancelledCount": 9,
         "sampleCount": 215,
@@ -30609,7 +30744,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 31,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -30628,7 +30763,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 30,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -30647,7 +30782,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -30666,7 +30801,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -30685,7 +30820,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T04:53:51.689549+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 154,
         "cancelledCount": 4,
         "sampleCount": 154,
@@ -31748,7 +31883,7 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "ok",
+        "status": "previous",
         "observedAt": "2026-12-16T00:58:24.275899+09:00",
         "reportedCount": 161,
         "cancelledCount": 5,
@@ -32942,7 +33077,9 @@
             }
           ],
           "unassignedCount": 0
-        }
+        },
+        "errorCategory": "network",
+        "errorDetail": null
       },
       {
         "regionCode": "31710",
@@ -32953,7 +33090,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T04:53:51.689549+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 265,
         "cancelledCount": 1,
         "sampleCount": 0,
@@ -32972,7 +33109,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T04:53:51.689549+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 199,
         "cancelledCount": 2,
         "sampleCount": 0,
@@ -32991,7 +33128,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T04:53:51.689549+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 4,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -33010,7 +33147,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 2,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -33027,7 +33164,7 @@
     "scope": "전국",
     "url": "https://www.reb.or.kr/r-one/portal/main/indexPage.do",
     "terms": "https://www.reb.or.kr/r-one/portal/intro/userAgreementPage.do",
-    "attemptDay": "2026-12-16",
+    "attemptDay": "2026-12-17",
     "rows": [
       {
         "id": "apt_sale_index",
@@ -33041,7 +33178,7 @@
         "period": "2026-11",
         "value": 0.27,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "apt_real_index",
@@ -33055,7 +33192,7 @@
         "period": "2026-10",
         "value": 0.62,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "officetel_index",
@@ -33069,7 +33206,7 @@
         "period": "2026-11",
         "value": -0.19,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "apt_sales",
@@ -33083,7 +33220,7 @@
         "period": "2026-10",
         "value": 41965,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "apt_jeonse",
@@ -33097,7 +33234,7 @@
         "period": "2026-11",
         "value": 0.4,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "land_index",
@@ -33111,7 +33248,7 @@
         "period": "2026-10",
         "value": 0.22,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "shop_rent",
@@ -33125,7 +33262,7 @@
         "period": "2026-Q3",
         "value": 0.01,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       },
       {
         "id": "land_sales",
@@ -33139,7 +33276,7 @@
         "period": "2026-10",
         "value": 89385,
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00"
+        "observedAt": "2026-12-17T00:11:08.253883+09:00"
       }
     ]
   },
@@ -40523,144 +40660,13 @@
       "493330",
       "499790"
     ],
-    "from": "2026-12-03",
-    "through": "2026-12-16",
+    "from": "2026-12-04",
+    "through": "2026-12-17",
     "sourceUrl": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019001",
     "version": 1,
-    "status": "ok",
-    "events": [
-      {
-        "code": "443060",
-        "receipt": "20261216801891",
-        "filed": "2026-12-16",
-        "title": "유상증자결정(종속회사의주요경영사항)              ",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "123890",
-        "receipt": "20261216801208",
-        "filed": "2026-12-16",
-        "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "027830",
-        "receipt": "20261215901551",
-        "filed": "2026-12-15",
-        "title": "기타시장안내              (주가 미달에 따른 상장폐지 우려 관련 안내)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "265520",
-        "receipt": "20261215000383",
-        "filed": "2026-12-15",
-        "title": "주요사항보고서(전환사채권발행결정)",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": ""
-      },
-      {
-        "code": "420770",
-        "receipt": "20261214900176",
-        "filed": "2026-12-14",
-        "title": "주권매매거래정지              (단일판매공급계약)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "123890",
-        "receipt": "20261214801049",
-        "filed": "2026-12-14",
-        "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "유정"
-      },
-      {
-        "code": "086960",
-        "receipt": "20261214000315",
-        "filed": "2026-12-14",
-        "title": "주요사항보고서(유상증자결정)",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": ""
-      },
-      {
-        "code": "005930",
-        "receipt": "20261209800011",
-        "filed": "2026-12-09",
-        "title": "유상증자결정(종속회사의주요경영사항)              ",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "079940",
-        "receipt": "20261207900647",
-        "filed": "2026-12-07",
-        "title": "자기교환사채만기전취득결정              (제1회차)",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "013990",
-        "receipt": "20261207900389",
-        "filed": "2026-12-07",
-        "title": "주권매매거래정지              (이익소각)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "094820",
-        "receipt": "20261204900871",
-        "filed": "2026-12-04",
-        "title": "소송등의판결ㆍ결정(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "118000",
-        "receipt": "20261203800684",
-        "filed": "2026-12-03",
-        "title": "투자유의안내              (관리종목지정 우려 예고)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "123890",
-        "receipt": "20261203800641",
-        "filed": "2026-12-03",
-        "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "유정"
-      }
-    ],
-    "checkedAt": "2026-12-16T20:12:25.286505+09:00"
+    "status": "error",
+    "events": [],
+    "checkedAt": "2026-12-17T00:11:08.253883+09:00"
   },
   "dartCashflow": {
     "version": 1,
@@ -57427,7 +57433,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 122,
         "cancelledCount": 5,
         "sampleCount": 122,
@@ -58421,7 +58427,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 162,
         "cancelledCount": 4,
         "sampleCount": 162,
@@ -84635,7 +84641,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 243,
         "cancelledCount": 22,
         "sampleCount": 243,
@@ -86509,9 +86515,9 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 297,
-        "cancelledCount": 16,
+        "cancelledCount": 17,
         "sampleCount": 297,
         "invalidPriceCount": 0,
         "amountSampleCount": 297,
@@ -98233,7 +98239,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 91,
         "cancelledCount": 5,
         "sampleCount": 91,
@@ -98947,7 +98953,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 106,
         "cancelledCount": 3,
         "sampleCount": 106,
@@ -114741,7 +114747,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 189,
         "cancelledCount": 15,
         "sampleCount": 189,
@@ -116005,7 +116011,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T00:58:24.275899+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 215,
         "cancelledCount": 9,
         "sampleCount": 215,
@@ -131079,7 +131085,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-16T04:53:51.689549+09:00",
+        "observedAt": "2026-12-17T00:11:08.253883+09:00",
         "reportedCount": 154,
         "cancelledCount": 4,
         "sampleCount": 154,
@@ -132142,7 +132148,7 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "ok",
+        "status": "previous",
         "observedAt": "2026-12-16T00:58:24.275899+09:00",
         "reportedCount": 161,
         "cancelledCount": 5,
@@ -133336,7 +133342,9 @@
             }
           ],
           "unassignedCount": 0
-        }
+        },
+        "errorCategory": "network",
+        "errorDetail": null
       }
     ]
   }
