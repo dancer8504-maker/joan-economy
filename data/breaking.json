@@ -1,62 +1,49 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-19T23:03:27.816167+09:00",
+  "checkedAt": "2026-12-19T23:31:44.142322+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 26,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 13,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 23,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "count": 22,
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:03:27.816167+09:00"
+      "lastSuccess": "2026-12-19T23:31:44.142322+09:00"
     }
   },
-  "items": [
-    {
-      "id": "bb60031a1dcac4e8b7e503d9",
-      "title": "[속보]뉴욕증시, AI·반도체주 약세 속 혼조 출발…나스닥 0.1%↓",
-      "url": "https://www.newsis.com/view/NISX20261218_0003915748",
-      "source": "뉴시스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-18T23:31:18+09:00",
-      "firstSeen": "2026-12-19T00:06:15.850906+09:00",
-      "status": "ok",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    }
-  ],
+  "items": [],
   "healthy": 8,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
@@ -64,39 +51,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "full",
-        "event": "push",
-        "runId": "48983668470",
-        "attempt": "1",
-        "schedule": null,
-        "startedAt": "2026-12-12T23:09:07.433207+09:00",
-        "finishedAt": "2026-12-12T23:09:08.981050+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "push",
-        "runId": "48985127342",
-        "attempt": "1",
-        "schedule": null,
-        "startedAt": "2026-12-12T23:23:53.717598+09:00",
-        "finishedAt": "2026-12-12T23:23:55.517134+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "push",
-        "runId": "48985719048",
-        "attempt": "1",
-        "schedule": null,
-        "startedAt": "2026-12-12T23:30:02.336384+09:00",
-        "finishedAt": "2026-12-12T23:30:04.269131+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "full",
         "event": "push",
@@ -2723,6 +2677,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-19T23:03:27.816167+09:00",
         "finishedAt": "2026-12-19T23:03:29.672165+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "50499280476",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-19T23:31:44.142322+09:00",
+        "finishedAt": "2026-12-19T23:31:45.495061+09:00",
         "healthy": 8,
         "total": 8
       }
