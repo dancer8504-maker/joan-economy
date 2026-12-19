@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19 23:55 KST",
+  "updatedAt": "2026-12-20 04:04 KST",
   "summary": "시장지표 정상 4/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-19T23:55:00.297305+09:00",
+      "fetchedAt": "2026-12-20T04:04:30.560403+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-19T23:55:00.297305+09:00",
+      "fetchedAt": "2026-12-20T04:04:30.560403+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-19T23:55:00.297305+09:00",
+      "fetchedAt": "2026-12-20T04:04:30.560403+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1660,7 +1660,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-19T23:55:00.297305+09:00",
+      "fetchedAt": "2026-12-20T04:04:30.560403+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -2248,96 +2248,35 @@
       ]
     },
     {
-      "title": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사",
-      "description": "뉴시스 경제 | 12-19 02:17 KST | 원문 제목",
-      "url": "https://www.newsis.com/view/NISX20261219_0003915773",
+      "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
+      "description": "뉴시스 경제 | 12-20 04:00 KST | 원문 제목",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912070",
       "source": "뉴시스 경제",
       "owner": "Newsis",
-      "publishedAt": "2026-12-19T02:17:00+09:00",
+      "publishedAt": "2026-12-20T04:00:00+09:00",
       "language": "ko",
       "status": "ok",
       "cacheReason": null,
       "related": [],
       "verification": "단일 출처 · 사실 검증 전",
       "context": {
-        "topic": "금리·통화정책",
-        "score": 9,
-        "term": "기준금리",
-        "definition": "중앙은행이 금융시장에 영향을 주는 정책금리입니다. 대출 이자와 저축 금리에도 영향을 줄 수 있습니다.",
-        "why": "금리가 달라지면 가계 이자 부담과 기업의 자금 조달 비용이 달라질 수 있습니다.",
-        "industry": "은행·보험·건설",
-        "industryContext": "금리 변동에 따라 이자 수익, 조달 비용, 주택 수요가 서로 다르게 반응할 수 있습니다.",
-        "method": "제목 키워드 분류 및 일반 경제원리 · 기사 요약·사실검증 아님"
+        "topic": "기타 경제",
+        "score": 0,
+        "why": "경제 전문 출처의 최근 기사입니다. 중요도와 구체적인 영향은 원문 확인이 필요합니다.",
+        "method": "제목 기반 분류 · 기사 본문 미검증"
       },
-      "headlineType": "전망·가능성 표현 포함",
-      "primaryReferences": [
-        {
-          "title": "미국 연준 FOMC 기준금리 결정",
-          "date": "2026-12-09",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-          "status": "ok"
-        },
-        {
-          "title": "미국 연준 FOMC 기준금리 결정",
-          "date": "2026-10-28",
-          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
-          "status": "ok"
-        }
-      ],
+      "storyId": "8d001851f87545ccb661",
+      "headlineType": "보도 제목 · 사실 여부 미검증",
+      "primaryReferences": [],
       "evidenceNotice": "주제 관련 공식 자료이며 기사 내용·발언을 검증한 것은 아님",
       "insight": {
         "method": "제목의 주제 기반 조건부 경제원리 · 기사 본문·원인·결과·사실관계 미검증",
         "verification": "제목 및 출처 연결만 확인 · 원인과 결과는 원문 확인 필요",
         "relatedNotice": "관련 경제지표는 별도 관측값이며 기사 속 숫자나 주장에 대한 사실검증이 아닙니다.",
-        "observations": [
-          {
-            "group": "macro",
-            "key": "CUUR0000SA0",
-            "name": "미국 소비자물가 상승률",
-            "value": 3.68,
-            "unit": "%",
-            "period": "2026-11",
-            "source": "미국 노동통계국(BLS)",
-            "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
-            "kind": "전년 동월 대비 · 계절조정 전",
-            "frequency": "월간"
-          },
-          {
-            "group": "macro",
-            "key": "LNS14000000",
-            "name": "미국 실업률",
-            "value": 4.0,
-            "unit": "%",
-            "period": "2026-11",
-            "source": "미국 노동통계국(BLS)",
-            "url": "https://data.bls.gov/timeseries/LNS14000000",
-            "kind": "계절조정 월간 실업률",
-            "frequency": "월간"
-          },
-          {
-            "group": "market",
-            "key": "미국 10년 국채금리",
-            "name": "미국 10년 국채금리",
-            "value": 4.98,
-            "unit": "%",
-            "period": "2026-12-18",
-            "source": "미국 재무부 / 일별 CMT",
-            "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
-            "kind": "일별 관측값 (실시간 아님)",
-            "frequency": "일별 관측"
-          }
-        ],
-        "condition": "정책금리가 실제로 인상되는 경우",
-        "chain": "금리 인상 → 신규 대출·차환 비용 상승 가능 → 소비·투자 둔화 가능",
-        "korea": "한국의 가계 대출이자와 기업 자금조달 비용도 영향을 받을 수 있습니다.",
-        "counter": "고정금리 대출은 즉시 변하지 않을 수 있고, 한국은행이 미국과 같은 결정을 내린다는 보장은 없습니다.",
-        "check": "공식 금리 결정, 실제 대출금리, 물가와 고용을 함께 확인하세요."
+        "observations": [],
+        "check": "기사 원문에서 사건, 발생 시점, 수치와 출처를 확인하세요."
       },
-      "learningTerms": [
-        "4b688cb57432921a19af058b",
-        "7c108a6b28c997dd09f9bd1a",
-        "ee872f50a9711510e2d67d7d"
-      ]
+      "learningTerms": []
     }
   ],
   "stocks": [],
@@ -2418,8 +2357,8 @@
       "owner": "BBC",
       "publishedAt": "2026-12-19T01:25:48+09:00",
       "language": "other",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "related": [],
       "verification": "단일 출처 · 사실 검증 전"
     },
@@ -2431,8 +2370,8 @@
       "owner": "BBC",
       "publishedAt": "2026-12-19T00:54:49+09:00",
       "language": "other",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "related": [],
       "verification": "단일 출처 · 사실 검증 전"
     },
@@ -2541,8 +2480,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-19T01:25:48+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Bee Network fares frozen for whole of 2027",
@@ -2552,8 +2491,8 @@
         "owner": "BBC",
         "publishedAt": "2026-12-19T00:54:49+09:00",
         "language": "other",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "Free activities for families over Christmas",
@@ -5376,8 +5315,8 @@
         "owner": "Hankyung",
         "publishedAt": "2026-12-19T01:33:21+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "연봉 8000만원 남편 두고…4000만원 버는 아내 카드 쓴 이유 [연말정산의 고수]",
@@ -6889,6 +6828,50 @@
     ],
     "뉴시스 경제": [
       {
+        "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
+        "description": "뉴시스 경제 | 12-20 04:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261216_0003912070",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-20T04:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+        "description": "뉴시스 경제 | 12-20 03:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261218_0003914767",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-20T03:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "\"왜 저런 노후주택을 사냐\" 비웃음 샀는데…임하룡, 5억에 산 땅 '130억' 됐다",
+        "description": "뉴시스 경제 | 12-20 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261219_0003915891",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-20T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
+        "title": "장나라, 일산 10억 아파트에 25년째 거주…수백억 수입의 행방은",
+        "description": "뉴시스 경제 | 12-20 00:00 KST | 원문 제목",
+        "url": "https://www.newsis.com/view/NISX20261219_0003916009",
+        "source": "뉴시스 경제",
+        "owner": "Newsis",
+        "publishedAt": "2026-12-20T00:00:00+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
         "title": "\"당장 부자가 되려는 것은 무모한 개념\"…전문가가 말한 부자의 투자 원칙",
         "description": "뉴시스 경제 | 12-19 22:12 KST | 원문 제목",
         "url": "https://www.newsis.com/view/NISX20261219_0003915994",
@@ -7050,8 +7033,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T04:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "이승엽 성수동 빌딩, 16년 만에 1100억 '역대급 홈런'",
@@ -7061,8 +7044,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T04:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "엔비디아, AI 클라우드 고객사 검증 강화…中 우회 접근 차단",
@@ -7072,8 +7055,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T02:56:45+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "美 소비자심리 10개월 만에 최고…물가 상승 우려는 여전",
@@ -7083,8 +7066,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T02:45:19+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사",
@@ -7094,8 +7077,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T02:17:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"日 31년 만의 최고 금리…美 고금리·동시 긴축에 엔캐리 청산 가능성 제한적\"",
@@ -7105,8 +7088,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T00:13:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "뉴욕증시, AI·반도체주 약세 속 혼조 출발…마이크론 실적 전망에 실망",
@@ -7116,8 +7099,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T00:06:40+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "노홍철, 152억 가로수길 빌딩에 '캡슐호텔' 띄우나",
@@ -7127,8 +7110,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-19T00:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "[속보]뉴욕증시, AI·반도체주 약세 속 혼조 출발…나스닥 0.1%↓",
@@ -8493,50 +8476,6 @@
         "language": "ko",
         "status": "previous",
         "cacheReason": "older"
-      },
-      {
-        "title": "日 국민 54% “식료품 소비세 인하, 효과 없다”…다카이치 지지율 정체",
-        "description": "뉴시스 경제 | 12-17 17:23 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261217_0003913781",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-17T17:23:17+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "서울 아파트값, 민간 통계서도 하락 전환…96주 연속 상승 끝",
-        "description": "뉴시스 경제 | 12-17 17:20 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261217_0003913764",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-17T17:20:00+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "농식품부, 충남 보령서 AI 방역 점검…\"대형 산란계 농장 관리 강화\"",
-        "description": "뉴시스 경제 | 12-17 17:00 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261217_0003913053",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-17T17:00:00+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "K푸드+ 수출 135억9000만弗…'불닭' 삼양식품 4년 연속 대상",
-        "description": "뉴시스 경제 | 12-17 17:00 KST | 원문 제목",
-        "url": "https://www.newsis.com/view/NISX20261217_0003913002",
-        "source": "뉴시스 경제",
-        "owner": "Newsis",
-        "publishedAt": "2026-12-17T17:00:00+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
       }
     ],
     "한국은행 경제통계": [
@@ -8603,42 +8542,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 7,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "count": 6,
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 26,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "한국경제": {
       "status": "ok",
-      "count": 13,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "count": 12,
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 22,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "count": 18,
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     }
   },
   "glossary": [
@@ -10134,6 +10073,47 @@
   "selectionMethod": "최근 24시간 우선 · 경제 주제와 다양성 기반 자동 선별 · 편집자 검증 없음",
   "briefingHistory": [
     {
+      "day": "2026-12-20",
+      "updatedAt": "2026-12-20 04:04 KST",
+      "news": [
+        {
+          "title": "BIS, 한은 이전 논란에 \"중앙은행 독립성이 통화정책 보호\"",
+          "url": "https://www.yna.co.kr/view/AKR20261219044600002",
+          "source": "연합뉴스 경제",
+          "publishedAt": "2026-12-19T14:45:30+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "국제 유가 주간 기준 5% 상승 마감",
+          "url": "https://www.newsis.com/view/NISX20261219_0003915800",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-19T06:25:04+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "뉴욕 증시 상승 마감 주요 지수 주간·연간 상승세 전환",
+          "url": "https://www.newsis.com/view/NISX20261219_0003915795",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-19T06:09:07+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "[인터뷰] \"반도체 초호황 '28년'까지\"…'韓르네상스' 모간스탠리 보고서 공동저자",
+          "url": "https://www.yna.co.kr/view/AKR20261218085900008",
+          "source": "연합뉴스 경제",
+          "publishedAt": "2026-12-19T07:00:07+09:00",
+          "status": "ok"
+        },
+        {
+          "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912070",
+          "source": "뉴시스 경제",
+          "publishedAt": "2026-12-20T04:00:00+09:00",
+          "status": "ok"
+        }
+      ]
+    },
+    {
       "day": "2026-12-19",
       "updatedAt": "2026-12-19 23:55 KST",
       "news": [
@@ -10608,6 +10588,118 @@
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
+      "id": "8d001851f87545ccb661",
+      "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-20T04:00:00+09:00",
+      "lastAt": "2026-12-20T04:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
+          "url": "https://www.newsis.com/view/NISX20261216_0003912070",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-20T04:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "bdcd3ba9246f6c8d89bd",
+      "title": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-20T03:00:00+09:00",
+      "lastAt": "2026-12-20T03:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+          "url": "https://www.newsis.com/view/NISX20261218_0003914767",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-20T03:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "ced3024feb15bf9432ea",
+      "title": "\"왜 저런 노후주택을 사냐\" 비웃음 샀는데…임하룡, 5억에 산 땅 '130억' 됐다",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-20T00:00:00+09:00",
+      "lastAt": "2026-12-20T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "\"왜 저런 노후주택을 사냐\" 비웃음 샀는데…임하룡, 5억에 산 땅 '130억' 됐다",
+          "url": "https://www.newsis.com/view/NISX20261219_0003915891",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-20T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
+      "id": "afa899f493ac6f8a1488",
+      "title": "장나라, 일산 10억 아파트에 25년째 거주…수백억 수입의 행방은",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-20T00:00:00+09:00",
+      "lastAt": "2026-12-20T00:00:00+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "장나라, 일산 10억 아파트에 25년째 거주…수백억 수입의 행방은",
+          "url": "https://www.newsis.com/view/NISX20261219_0003916009",
+          "source": "뉴시스 경제",
+          "owner": "Newsis",
+          "language": "ko",
+          "publishedAt": "2026-12-20T00:00:00+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
       "id": "e20ef280ae847cdb3b7a",
       "title": "\"당장 부자가 되려는 것은 무모한 개념\"…전문가가 말한 부자의 투자 원칙",
       "topic": "기타 경제",
@@ -10616,7 +10708,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10629,7 +10721,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10644,7 +10736,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10657,7 +10749,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10672,7 +10764,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10685,7 +10777,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10700,7 +10792,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10713,7 +10805,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -12090,136 +12182,18 @@
       ],
       "attention": false,
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "8fa4b945af44e2b8d215",
-      "title": "'목욕탕, 그게 돈이 됩니다'…30대 청년의 '10억 베팅' 승부수 [권용훈의 직업불만족(族)]",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-19T06:00:02+09:00",
-      "lastAt": "2026-12-19T06:00:02+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "'목욕탕, 그게 돈이 됩니다'…30대 청년의 '10억 베팅' 승부수 [권용훈의 직업불만족(族)]",
-          "url": "https://www.hankyung.com/article/202612040702i",
-          "source": "한국경제",
-          "owner": "Hankyung",
-          "language": "ko",
-          "publishedAt": "2026-12-19T06:00:02+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "bdcd56a597d26bcce14b",
-      "title": "\"이익 실현도 안 했는데 수억 내라니\"…재초환 반발 확산[재초환 부과 초읽기①]",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-19T06:00:00+09:00",
-      "lastAt": "2026-12-19T06:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "\"이익 실현도 안 했는데 수억 내라니\"…재초환 반발 확산[재초환 부과 초읽기①]",
-          "url": "https://www.newsis.com/view/NISX20261217_0003914105",
-          "source": "뉴시스 경제",
-          "owner": "Newsis",
-          "language": "ko",
-          "publishedAt": "2026-12-19T06:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "6330cb9e73e91f4adc82",
-      "title": "주유소 기름값 31주째 하락…서울 5주 연속 평균 1천800원대",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-19T06:00:00+09:00",
-      "lastAt": "2026-12-19T06:00:00+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "주유소 기름값 31주째 하락…서울 5주 연속 평균 1천800원대",
-          "url": "https://www.yna.co.kr/view/AKR20261218153700003",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-19T06:00:00+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "d69b55cbcd7a4d1e2617",
-      "title": "李대통령,한은에 \"지방이전 협조해야…정책독립, 예외근거 아냐\"",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-19T05:47:32+09:00",
-      "lastAt": "2026-12-19T05:47:32+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 0,
-      "flags": [],
-      "articles": [
-        {
-          "title": "李대통령,한은에 \"지방이전 협조해야…정책독립, 예외근거 아냐\"",
-          "url": "https://www.yna.co.kr/view/AKR20261219005200001",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-19T05:47:32+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": false
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     }
   ],
   "topicWatch": [
     {
       "topic": "금리·통화정책",
-      "articleCount": 2,
+      "articleCount": 1,
       "articles": [
         {
           "title": "BIS, 한은 이전 논란에 \"중앙은행 독립성이 통화정책 보호\"",
           "source": "연합뉴스 경제",
           "publishedAt": "2026-12-19T14:45:30+09:00",
           "url": "https://www.yna.co.kr/view/AKR20261219044600002"
-        },
-        {
-          "title": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사",
-          "source": "뉴시스 경제",
-          "publishedAt": "2026-12-19T02:17:00+09:00",
-          "url": "https://www.newsis.com/view/NISX20261219_0003915773"
         }
       ],
       "score": 9,
@@ -12241,19 +12215,13 @@
     },
     {
       "topic": "금융시장",
-      "articleCount": 2,
+      "articleCount": 1,
       "articles": [
         {
           "title": "뉴욕 증시 상승 마감 주요 지수 주간·연간 상승세 전환",
           "source": "뉴시스 경제",
           "publishedAt": "2026-12-19T06:09:07+09:00",
           "url": "https://www.newsis.com/view/NISX20261219_0003915795"
-        },
-        {
-          "title": "뉴욕증시, AI·반도체주 약세 속 혼조 출발…마이크론 실적 전망에 실망",
-          "source": "뉴시스 경제",
-          "publishedAt": "2026-12-19T00:06:40+09:00",
-          "url": "https://www.newsis.com/view/NISX20261219_0003915757"
         }
       ],
       "score": 6,
@@ -12402,142 +12370,11 @@
       "positiveIf": "메모리 수요 증가 시 사업 기회 확대 가능",
       "negativeIf": "공급 과잉·투자비용 증가 부담 가능",
       "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
-    },
-    {
-      "code": "105560",
-      "topic": "금리·통화정책",
-      "title": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사",
-      "url": "https://www.newsis.com/view/NISX20261219_0003915773",
-      "positiveIf": "예대마진 확대 또는 신용위험 완화 가능",
-      "negativeIf": "조달비용·대손비용 증가 또는 마진 축소 가능",
-      "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
-    },
-    {
-      "code": "005380",
-      "topic": "금리·통화정책",
-      "title": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사",
-      "url": "https://www.newsis.com/view/NISX20261219_0003915773",
-      "positiveIf": "금융비용 하락 시 할부 수요 개선 가능",
-      "negativeIf": "금융비용 상승 시 소비·할부 수요 약화 가능",
-      "method": "주제별 일반 사업 경로 · 기사에서 기업을 직접 언급했거나 영향이 확정된 것은 아님"
     }
   ],
   "attentionCandidates": [],
   "calendarBySource": {
-    "BLS": [
-      {
-        "id": "67eb32c6ec51d962e842fd07",
-        "source": "BLS",
-        "title": "생산자물가지수 (2026년 11월)",
-        "label": "생산자물가 (PPI)",
-        "importance": "높음",
-        "scheduledAt": "2026-12-15T22:30:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "9ba21aa39c04856559c046ca",
-        "source": "BLS",
-        "title": "고용주 보상 비용 (2026년 9월)",
-        "label": "기타 통계",
-        "importance": "일반",
-        "scheduledAt": "2026-12-17T00:00:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "933566ecd118b7dae127b1de",
-        "source": "BLS",
-        "title": "미국 수출입물가지수 (2026년 11월)",
-        "label": "무역·대외거래",
-        "importance": "중간",
-        "scheduledAt": "2026-12-17T22:30:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "974cf9107285fe94f1dac42e",
-        "source": "BLS",
-        "title": "구인·이직 통계 (2026년 11월)",
-        "label": "구인·이직 통계",
-        "importance": "중간",
-        "scheduledAt": "2027-01-06T00:00:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "9ead53e656a795c726b8de7d",
-        "source": "BLS",
-        "title": "미국 고용보고서 (2026년 12월)",
-        "label": "미국 고용보고서",
-        "importance": "높음",
-        "scheduledAt": "2027-01-08T22:30:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "09129ea5ded70addba8b4318",
-        "source": "BLS",
-        "title": "소비자물가지수 (2026년 12월)",
-        "label": "소비자물가 (CPI)",
-        "importance": "높음",
-        "scheduledAt": "2027-01-13T22:30:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "cfea0ec850f5b2f1b5cb085a",
-        "source": "BLS",
-        "title": "생산자물가지수 (2026년 12월)",
-        "label": "생산자물가 (PPI)",
-        "importance": "높음",
-        "scheduledAt": "2027-01-14T22:30:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      },
-      {
-        "id": "af8524dd1c1092e7f56bc12d",
-        "source": "BLS",
-        "title": "미국 수출입물가지수 (2026년 12월)",
-        "label": "무역·대외거래",
-        "importance": "중간",
-        "scheduledAt": "2027-01-15T22:30:00+09:00",
-        "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-        "actual": null,
-        "previousValue": null,
-        "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-        "manualAsOf": "2026-12-13",
-        "status": "previous"
-      }
-    ],
+    "BLS": [],
     "BEA": [
       {
         "id": "b9e691e768fa84bff2d9d088",
@@ -12702,20 +12539,20 @@
   "calendarHealth": {
     "BLS": {
       "status": "error",
-      "count": 8,
+      "count": 0,
       "lastSuccess": null,
       "error": "HTTPError"
     },
     "BEA": {
       "status": "ok",
       "count": 5,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00",
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00",
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00",
       "error": null
     }
   },
@@ -12747,20 +12584,6 @@
       "status": "elapsed"
     },
     {
-      "id": "67eb32c6ec51d962e842fd07",
-      "source": "BLS",
-      "title": "생산자물가지수 (2026년 11월)",
-      "label": "생산자물가 (PPI)",
-      "importance": "높음",
-      "scheduledAt": "2026-12-15T22:30:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
-    },
-    {
       "id": "29d4fdf6d92a0a2ccfbc5763",
       "source": "BOK",
       "title": "2026년 3/4분기 기업경영분석",
@@ -12772,34 +12595,6 @@
       "previousValue": null,
       "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
       "status": "elapsed"
-    },
-    {
-      "id": "9ba21aa39c04856559c046ca",
-      "source": "BLS",
-      "title": "고용주 보상 비용 (2026년 9월)",
-      "label": "기타 통계",
-      "importance": "일반",
-      "scheduledAt": "2026-12-17T00:00:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
-    },
-    {
-      "id": "933566ecd118b7dae127b1de",
-      "source": "BLS",
-      "title": "미국 수출입물가지수 (2026년 11월)",
-      "label": "무역·대외거래",
-      "importance": "중간",
-      "scheduledAt": "2026-12-17T22:30:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
     },
     {
       "id": "b9e691e768fa84bff2d9d088",
@@ -12906,20 +12701,6 @@
       "status": "scheduled"
     },
     {
-      "id": "974cf9107285fe94f1dac42e",
-      "source": "BLS",
-      "title": "구인·이직 통계 (2026년 11월)",
-      "label": "구인·이직 통계",
-      "importance": "중간",
-      "scheduledAt": "2027-01-06T00:00:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
-    },
-    {
       "id": "4867ea321fb6e7fea1183b31",
       "source": "BEA",
       "title": "U.S. International Trade in Goods and Services, November 2026",
@@ -12931,62 +12712,6 @@
       "previousValue": null,
       "method": "공식 공표 예정 시각 · 실제 발표 수치 미연결",
       "status": "scheduled"
-    },
-    {
-      "id": "9ead53e656a795c726b8de7d",
-      "source": "BLS",
-      "title": "미국 고용보고서 (2026년 12월)",
-      "label": "미국 고용보고서",
-      "importance": "높음",
-      "scheduledAt": "2027-01-08T22:30:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
-    },
-    {
-      "id": "09129ea5ded70addba8b4318",
-      "source": "BLS",
-      "title": "소비자물가지수 (2026년 12월)",
-      "label": "소비자물가 (CPI)",
-      "importance": "높음",
-      "scheduledAt": "2027-01-13T22:30:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
-    },
-    {
-      "id": "cfea0ec850f5b2f1b5cb085a",
-      "source": "BLS",
-      "title": "생산자물가지수 (2026년 12월)",
-      "label": "생산자물가 (PPI)",
-      "importance": "높음",
-      "scheduledAt": "2027-01-14T22:30:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
-    },
-    {
-      "id": "af8524dd1c1092e7f56bc12d",
-      "source": "BLS",
-      "title": "미국 수출입물가지수 (2026년 12월)",
-      "label": "무역·대외거래",
-      "importance": "중간",
-      "scheduledAt": "2027-01-15T22:30:00+09:00",
-      "sourceUrl": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
-      "actual": null,
-      "previousValue": null,
-      "method": "BLS 공식 일정 수동 확인 · 자동 갱신 실패 · 변경 가능",
-      "manualAsOf": "2026-12-13",
-      "status": "previous"
     }
   ],
   "calendarChanges": [],
@@ -13041,11 +12766,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-19T23:55:00.297305+09:00",
+    "lastSuccess": "2026-12-20T04:04:30.560403+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-19T23:55:00.297305+09:00",
+    "checkedAt": "2026-12-20T04:04:30.560403+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -13089,7 +12814,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 87,
+        "consecutiveFailures": 88,
         "recovered": false
       },
       "일정 · BEA": {
@@ -13120,17 +12845,17 @@
       "한국 연간통계 · NY.GDP.MKTP.KD.ZG": {
         "status": "ok",
         "consecutiveFailures": 0,
-        "recovered": true
+        "recovered": false
       },
       "한국 연간통계 · FP.CPI.TOTL.ZG": {
         "status": "ok",
         "consecutiveFailures": 0,
-        "recovered": true
+        "recovered": false
       },
       "한국 연간통계 · NE.EXP.GNFS.ZS": {
         "status": "ok",
         "consecutiveFailures": 0,
-        "recovered": true
+        "recovered": false
       },
       "시장 · 코스피": {
         "status": "unconfigured",
@@ -13179,12 +12904,12 @@
       },
       "시장 · WTI": {
         "status": "error",
-        "consecutiveFailures": 5,
+        "consecutiveFailures": 6,
         "recovered": false
       },
       "시장 · 브렌트유": {
         "status": "error",
-        "consecutiveFailures": 5,
+        "consecutiveFailures": 6,
         "recovered": false
       },
       "시장 · 금": {
@@ -13491,17 +13216,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     }
   },
   "koreaIndicators": [
@@ -13563,7 +13288,7 @@
           "value": 1.14
         }
       ],
-      "accessedOn": "2026-12-19",
+      "accessedOn": "2026-12-20",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     },
@@ -13625,7 +13350,7 @@
           "value": 2.12
         }
       ],
-      "accessedOn": "2026-12-19",
+      "accessedOn": "2026-12-20",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     },
@@ -13687,7 +13412,7 @@
           "value": 45.99
         }
       ],
-      "accessedOn": "2026-12-19",
+      "accessedOn": "2026-12-20",
       "status": "ok",
       "method": "연간 WDI 공개 관측값 · 소수 둘째 자리 표시 · 월간·실시간·전망 아님"
     }
@@ -13696,20 +13421,72 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-19T23:55:00.297305+09:00"
+      "lastSuccess": "2026-12-20T04:04:30.560403+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "8d001851f87545ccb66164bb",
+      "url": "https://www.newsis.com/view/NISX20261216_0003912070",
+      "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-20T04:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "bdcd3ba9246f6c8d89bdab5f",
+      "url": "https://www.newsis.com/view/NISX20261218_0003914767",
+      "title": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-20T03:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "ced3024feb15bf9432eac171",
+      "url": "https://www.newsis.com/view/NISX20261219_0003915891",
+      "title": "\"왜 저런 노후주택을 사냐\" 비웃음 샀는데…임하룡, 5억에 산 땅 '130억' 됐다",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-20T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "afa899f493ac6f8a14889b62",
+      "url": "https://www.newsis.com/view/NISX20261219_0003916009",
+      "title": "장나라, 일산 10억 아파트에 25년째 거주…수백억 수입의 행방은",
+      "source": "뉴시스 경제",
+      "publishedAt": "2026-12-20T00:00:00+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "e20ef280ae847cdb3b7a519a",
       "url": "https://www.newsis.com/view/NISX20261219_0003915994",
@@ -14458,8 +14235,8 @@
       "title": "온라인에 밀린 오프라인 유통…생존 키워드는 '집객력'",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T04:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14471,8 +14248,8 @@
       "title": "이승엽 성수동 빌딩, 16년 만에 1100억 '역대급 홈런'",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T04:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14484,8 +14261,8 @@
       "title": "엔비디아, AI 클라우드 고객사 검증 강화…中 우회 접근 차단",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T02:56:45+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14497,8 +14274,8 @@
       "title": "美 소비자심리 10개월 만에 최고…물가 상승 우려는 여전",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T02:45:19+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14510,8 +14287,8 @@
       "title": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T02:17:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "금리·통화정책",
       "regions": [
         "미분류"
@@ -14523,8 +14300,8 @@
       "title": "산타랠리 복병 마이크론…'네 마녀의 날' 운명은?[박신영의 개장전 요것만]",
       "source": "한국경제",
       "publishedAt": "2026-12-19T01:33:21+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14536,8 +14313,8 @@
       "title": "We have never seen this many cyber-attacks. This is why they're happening",
       "source": "BBC 경제",
       "publishedAt": "2026-12-19T01:25:48+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14549,8 +14326,8 @@
       "title": "Bee Network fares frozen for whole of 2027",
       "source": "BBC 경제",
       "publishedAt": "2026-12-19T00:54:49+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14562,8 +14339,8 @@
       "title": "\"日 31년 만의 최고 금리…美 고금리·동시 긴축에 엔캐리 청산 가능성 제한적\"",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T00:13:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -14575,8 +14352,8 @@
       "title": "뉴욕증시, AI·반도체주 약세 속 혼조 출발…마이크론 실적 전망에 실망",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T00:06:40+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "금융시장",
       "regions": [
         "미국"
@@ -14588,8 +14365,8 @@
       "title": "노홍철, 152억 가로수길 빌딩에 '캡슐호텔' 띄우나",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-19T00:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -19956,32 +19733,6 @@
       ]
     },
     {
-      "id": "b3253abbe3952bf0d832253f",
-      "url": "https://www.newsis.com/view/NISX20261217_0003913781",
-      "title": "日 국민 54% “식료품 소비세 인하, 효과 없다”…다카이치 지지율 정체",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-17T17:23:17+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "601b8a535cebc82552218331",
-      "url": "https://www.newsis.com/view/NISX20261217_0003913764",
-      "title": "서울 아파트값, 민간 통계서도 하락 전환…96주 연속 상승 끝",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-17T17:20:00+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
       "id": "d9dce697a2986b344f62d581",
       "url": "https://www.hankyung.com/article/202612176941i",
       "title": "SK하이닉스, AI 서비스별 맞춤형 HBM 설계 플랫폼 'STCO' 공개",
@@ -20013,32 +19764,6 @@
       "title": "'엔비디아'가 아니라고?…오라클 157억달러 대출자 미스터리 [김주완의 글로벌머니 X파일]",
       "source": "한국경제",
       "publishedAt": "2026-12-17T17:00:02+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "bc059574ea1a4f2343edafc1",
-      "url": "https://www.newsis.com/view/NISX20261217_0003913053",
-      "title": "농식품부, 충남 보령서 AI 방역 점검…\"대형 산란계 농장 관리 강화\"",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-17T17:00:00+09:00",
-      "status": "previous",
-      "cacheReason": "older",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "d0d1098b8b996f5a3a0f5e26",
-      "url": "https://www.newsis.com/view/NISX20261217_0003913002",
-      "title": "K푸드+ 수출 135억9000만弗…'불닭' 삼양식품 4년 연속 대상",
-      "source": "뉴시스 경제",
-      "publishedAt": "2026-12-17T17:00:00+09:00",
       "status": "previous",
       "cacheReason": "older",
       "topic": "기타 경제",
@@ -20940,8 +20665,8 @@
     "version": 1,
     "collectionRevision": 3,
     "scope": "울산 5개 구·군 시범",
-    "attemptDay": "2026-12-19",
-    "attemptAt": "2026-12-19T04:15:29.291826+09:00",
+    "attemptDay": "2026-12-20",
+    "attemptAt": "2026-12-20T04:04:30.560403+09:00",
     "rows": [
       {
         "regionCode": "31110",
@@ -20952,7 +20677,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 122,
         "cancelledCount": 5,
         "sampleCount": 122,
@@ -21946,14 +21671,14 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
-        "reportedCount": 162,
-        "cancelledCount": 4,
-        "sampleCount": 162,
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "reportedCount": 161,
+        "cancelledCount": 5,
+        "sampleCount": 161,
         "invalidPriceCount": 0,
-        "amountSampleCount": 162,
+        "amountSampleCount": 161,
         "invalidAmountCount": 0,
-        "medianDealManwon": 38500.0,
+        "medianDealManwon": 39000.0,
         "medianManwonM2": 502.18,
         "aptGroups": {
           "groups": [
@@ -22593,8 +22318,8 @@
               "name": "성안금호타운",
               "buildYear": 1998,
               "area": "74.69",
-              "count": 2,
-              "validCount": 2,
+              "count": 1,
+              "validCount": 1,
               "medianManwon": null
             },
             {
@@ -23120,7 +22845,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 19,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -23139,7 +22864,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 19,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -23158,7 +22883,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -23177,7 +22902,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -23196,15 +22921,15 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
-        "reportedCount": 242,
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "reportedCount": 243,
         "cancelledCount": 22,
-        "sampleCount": 242,
+        "sampleCount": 243,
         "invalidPriceCount": 0,
-        "amountSampleCount": 242,
+        "amountSampleCount": 243,
         "invalidAmountCount": 0,
-        "medianDealManwon": 39050.0,
-        "medianManwonM2": 503.23,
+        "medianDealManwon": 39000.0,
+        "medianManwonM2": 501.23,
         "aptGroups": {
           "groups": [
             {
@@ -23463,6 +23188,16 @@
               "name": "무거한라3차",
               "buildYear": 1996,
               "area": "59.95",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "1543",
+              "name": "무거한라3차",
+              "buildYear": 1996,
+              "area": "84.97",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -24252,16 +23987,6 @@
               "lot": "1911",
               "name": "신정지웰",
               "buildYear": 2018,
-              "area": "84.969",
-              "count": 1,
-              "validCount": 1,
-              "medianManwon": null
-            },
-            {
-              "dong": "신정동",
-              "lot": "1911",
-              "name": "신정지웰",
-              "buildYear": 2018,
               "area": "84.987",
               "count": 1,
               "validCount": 1,
@@ -24423,6 +24148,16 @@
               "name": "모란빌라",
               "buildYear": 1984,
               "area": "60.99",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "신정동",
+              "lot": "726-3",
+              "name": "공업탑하트랜드",
+              "buildYear": 2014,
+              "area": "21.95",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -25060,15 +24795,15 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
-        "reportedCount": 290,
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "reportedCount": 297,
         "cancelledCount": 18,
-        "sampleCount": 290,
+        "sampleCount": 297,
         "invalidPriceCount": 0,
-        "amountSampleCount": 290,
+        "amountSampleCount": 297,
         "invalidAmountCount": 0,
-        "medianDealManwon": 40000.0,
-        "medianManwonM2": 533.74,
+        "medianDealManwon": 38500.0,
+        "medianManwonM2": 531.93,
         "aptGroups": {
           "groups": [
             {
@@ -25157,6 +24892,16 @@
               "name": "달동현대1",
               "buildYear": 1990,
               "area": "84.99",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "달동",
+              "lot": "1378-3",
+              "name": "신한원룸",
+              "buildYear": 1996,
+              "area": "31.815",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -25327,6 +25072,26 @@
               "name": "동서그린맨션5",
               "buildYear": 1996,
               "area": "59.77",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "1551",
+              "name": "무거청구맨션",
+              "buildYear": 1997,
+              "area": "59.895",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "1551",
+              "name": "무거청구맨션",
+              "buildYear": 1997,
+              "area": "84.87",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -25506,6 +25271,16 @@
               "lot": "488-13",
               "name": "옥현으뜸마을주공3",
               "buildYear": 2001,
+              "area": "59.84",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "488-13",
+              "name": "옥현으뜸마을주공3",
+              "buildYear": 2001,
               "area": "75.5",
               "count": 1,
               "validCount": 1,
@@ -25537,6 +25312,16 @@
               "name": "협성벽산",
               "buildYear": 1990,
               "area": "70.86",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "823-1",
+              "name": "신복리치힐",
+              "buildYear": 2006,
+              "area": "84.48",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -25587,9 +25372,9 @@
               "name": "남운그린힐",
               "buildYear": 1988,
               "area": "59.4",
-              "count": 2,
-              "validCount": 2,
-              "medianManwon": null
+              "count": 3,
+              "validCount": 3,
+              "medianManwon": 9750.0
             },
             {
               "dong": "무거동",
@@ -26327,6 +26112,16 @@
               "name": "문수로드림파크",
               "buildYear": 2022,
               "area": "42.3899",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "신정동",
+              "lot": "569-2",
+              "name": "문수로드림파크",
+              "buildYear": 2022,
+              "area": "51.6947",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -27224,7 +27019,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 19,
         "cancelledCount": 1,
         "sampleCount": 0,
@@ -27243,7 +27038,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 17,
         "cancelledCount": 2,
         "sampleCount": 0,
@@ -27262,7 +27057,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27281,7 +27076,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -27300,7 +27095,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 91,
         "cancelledCount": 5,
         "sampleCount": 91,
@@ -28014,7 +27809,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 106,
         "cancelledCount": 4,
         "sampleCount": 106,
@@ -28698,7 +28493,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -28717,7 +28512,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 4,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -28736,7 +28531,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -28755,7 +28550,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -28774,7 +28569,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 189,
         "cancelledCount": 15,
         "sampleCount": 189,
@@ -30038,7 +29833,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 214,
         "cancelledCount": 10,
         "sampleCount": 214,
@@ -31432,7 +31227,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 31,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -31451,7 +31246,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 30,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -31470,7 +31265,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 0,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -31489,7 +31284,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 1,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -31508,7 +31303,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 154,
         "cancelledCount": 4,
         "sampleCount": 154,
@@ -32572,7 +32367,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 161,
         "cancelledCount": 5,
         "sampleCount": 161,
@@ -33776,7 +33571,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 265,
         "cancelledCount": 1,
         "sampleCount": 0,
@@ -33795,7 +33590,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 199,
         "cancelledCount": 2,
         "sampleCount": 0,
@@ -33814,7 +33609,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T04:15:29.291826+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 4,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -33833,7 +33628,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T04:15:29.291826+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 2,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -33850,7 +33645,7 @@
     "scope": "전국",
     "url": "https://www.reb.or.kr/r-one/portal/main/indexPage.do",
     "terms": "https://www.reb.or.kr/r-one/portal/intro/userAgreementPage.do",
-    "attemptDay": "2026-12-19",
+    "attemptDay": "2026-12-20",
     "rows": [
       {
         "id": "apt_sale_index",
@@ -33864,7 +33659,7 @@
         "period": "2026-11",
         "value": 0.27,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "apt_real_index",
@@ -33878,7 +33673,7 @@
         "period": "2026-10",
         "value": 0.62,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "officetel_index",
@@ -33892,7 +33687,7 @@
         "period": "2026-11",
         "value": -0.19,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "apt_sales",
@@ -33906,7 +33701,7 @@
         "period": "2026-10",
         "value": 41965,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "apt_jeonse",
@@ -33920,7 +33715,7 @@
         "period": "2026-11",
         "value": 0.4,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "land_index",
@@ -33934,7 +33729,7 @@
         "period": "2026-10",
         "value": 0.22,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "shop_rent",
@@ -33948,7 +33743,7 @@
         "period": "2026-Q3",
         "value": 0.01,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       },
       {
         "id": "land_sales",
@@ -33962,7 +33757,7 @@
         "period": "2026-10",
         "value": 89385,
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00"
+        "observedAt": "2026-12-20T04:04:30.560403+09:00"
       }
     ]
   },
@@ -41346,8 +41141,8 @@
       "493330",
       "499790"
     ],
-    "from": "2026-12-06",
-    "through": "2026-12-19",
+    "from": "2026-12-07",
+    "through": "2026-12-20",
     "sourceUrl": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019001",
     "version": 1,
     "status": "ok",
@@ -41503,7 +41298,7 @@
         "note": "코"
       }
     ],
-    "checkedAt": "2026-12-19T23:55:00.297305+09:00"
+    "checkedAt": "2026-12-20T04:04:30.560403+09:00"
   },
   "dartCashflow": {
     "version": 1,
@@ -58270,7 +58065,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 122,
         "cancelledCount": 5,
         "sampleCount": 122,
@@ -59264,14 +59059,14 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
-        "reportedCount": 162,
-        "cancelledCount": 4,
-        "sampleCount": 162,
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "reportedCount": 161,
+        "cancelledCount": 5,
+        "sampleCount": 161,
         "invalidPriceCount": 0,
-        "amountSampleCount": 162,
+        "amountSampleCount": 161,
         "invalidAmountCount": 0,
-        "medianDealManwon": 38500.0,
+        "medianDealManwon": 39000.0,
         "medianManwonM2": 502.18,
         "aptGroups": {
           "groups": [
@@ -59911,8 +59706,8 @@
               "name": "성안금호타운",
               "buildYear": 1998,
               "area": "74.69",
-              "count": 2,
-              "validCount": 2,
+              "count": 1,
+              "validCount": 1,
               "medianManwon": null
             },
             {
@@ -85478,15 +85273,15 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
-        "reportedCount": 242,
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "reportedCount": 243,
         "cancelledCount": 22,
-        "sampleCount": 242,
+        "sampleCount": 243,
         "invalidPriceCount": 0,
-        "amountSampleCount": 242,
+        "amountSampleCount": 243,
         "invalidAmountCount": 0,
-        "medianDealManwon": 39050.0,
-        "medianManwonM2": 503.23,
+        "medianDealManwon": 39000.0,
+        "medianManwonM2": 501.23,
         "aptGroups": {
           "groups": [
             {
@@ -85745,6 +85540,16 @@
               "name": "무거한라3차",
               "buildYear": 1996,
               "area": "59.95",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "1543",
+              "name": "무거한라3차",
+              "buildYear": 1996,
+              "area": "84.97",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -86534,16 +86339,6 @@
               "lot": "1911",
               "name": "신정지웰",
               "buildYear": 2018,
-              "area": "84.969",
-              "count": 1,
-              "validCount": 1,
-              "medianManwon": null
-            },
-            {
-              "dong": "신정동",
-              "lot": "1911",
-              "name": "신정지웰",
-              "buildYear": 2018,
               "area": "84.987",
               "count": 1,
               "validCount": 1,
@@ -86705,6 +86500,16 @@
               "name": "모란빌라",
               "buildYear": 1984,
               "area": "60.99",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "신정동",
+              "lot": "726-3",
+              "name": "공업탑하트랜드",
+              "buildYear": 2014,
+              "area": "21.95",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -87342,15 +87147,15 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
-        "reportedCount": 290,
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "reportedCount": 297,
         "cancelledCount": 18,
-        "sampleCount": 290,
+        "sampleCount": 297,
         "invalidPriceCount": 0,
-        "amountSampleCount": 290,
+        "amountSampleCount": 297,
         "invalidAmountCount": 0,
-        "medianDealManwon": 40000.0,
-        "medianManwonM2": 533.74,
+        "medianDealManwon": 38500.0,
+        "medianManwonM2": 531.93,
         "aptGroups": {
           "groups": [
             {
@@ -87439,6 +87244,16 @@
               "name": "달동현대1",
               "buildYear": 1990,
               "area": "84.99",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "달동",
+              "lot": "1378-3",
+              "name": "신한원룸",
+              "buildYear": 1996,
+              "area": "31.815",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -87609,6 +87424,26 @@
               "name": "동서그린맨션5",
               "buildYear": 1996,
               "area": "59.77",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "1551",
+              "name": "무거청구맨션",
+              "buildYear": 1997,
+              "area": "59.895",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "1551",
+              "name": "무거청구맨션",
+              "buildYear": 1997,
+              "area": "84.87",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -87788,6 +87623,16 @@
               "lot": "488-13",
               "name": "옥현으뜸마을주공3",
               "buildYear": 2001,
+              "area": "59.84",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "488-13",
+              "name": "옥현으뜸마을주공3",
+              "buildYear": 2001,
               "area": "75.5",
               "count": 1,
               "validCount": 1,
@@ -87819,6 +87664,16 @@
               "name": "협성벽산",
               "buildYear": 1990,
               "area": "70.86",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "무거동",
+              "lot": "823-1",
+              "name": "신복리치힐",
+              "buildYear": 2006,
+              "area": "84.48",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -87869,9 +87724,9 @@
               "name": "남운그린힐",
               "buildYear": 1988,
               "area": "59.4",
-              "count": 2,
-              "validCount": 2,
-              "medianManwon": null
+              "count": 3,
+              "validCount": 3,
+              "medianManwon": 9750.0
             },
             {
               "dong": "무거동",
@@ -88609,6 +88464,16 @@
               "name": "문수로드림파크",
               "buildYear": 2022,
               "area": "42.3899",
+              "count": 1,
+              "validCount": 1,
+              "medianManwon": null
+            },
+            {
+              "dong": "신정동",
+              "lot": "569-2",
+              "name": "문수로드림파크",
+              "buildYear": 2022,
+              "area": "51.6947",
               "count": 1,
               "validCount": 1,
               "medianManwon": null
@@ -99006,7 +98871,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 91,
         "cancelledCount": 5,
         "sampleCount": 91,
@@ -99720,7 +99585,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 106,
         "cancelledCount": 4,
         "sampleCount": 106,
@@ -115514,7 +115379,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 189,
         "cancelledCount": 15,
         "sampleCount": 189,
@@ -116778,7 +116643,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 214,
         "cancelledCount": 10,
         "sampleCount": 214,
@@ -131842,7 +131707,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 154,
         "cancelledCount": 4,
         "sampleCount": 154,
@@ -132906,7 +132771,7 @@
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
         "status": "ok",
-        "observedAt": "2026-12-19T00:04:59.680391+09:00",
+        "observedAt": "2026-12-20T04:04:30.560403+09:00",
         "reportedCount": 161,
         "cancelledCount": 5,
         "sampleCount": 161,
