@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21 00:05 KST",
+  "updatedAt": "2026-12-21 04:11 KST",
   "summary": "시장지표 정상 4/12 · 뉴스 출처 정상 8/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-21T00:05:39.402839+09:00",
+      "fetchedAt": "2026-12-21T04:11:05.854056+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -494,7 +494,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-21T00:05:39.402839+09:00",
+      "fetchedAt": "2026-12-21T04:11:05.854056+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -791,7 +791,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-21T00:05:39.402839+09:00",
+      "fetchedAt": "2026-12-21T04:11:05.854056+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1660,7 +1660,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-21T00:05:39.402839+09:00",
+      "fetchedAt": "2026-12-21T04:11:05.854056+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -5298,7 +5298,7 @@
         "cacheReason": null
       },
       {
-        "title": "글로벌 D램 시장 규모 내년 첫 1조弗 돌파하나",
+        "title": "글로벌 D램 시장 규모 내년 첫 1조달러 돌파하나",
         "description": "한국경제 | 12-20 18:20 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026122013171",
         "source": "한국경제",
@@ -5430,7 +5430,7 @@
         "cacheReason": null
       },
       {
-        "title": "[단독] LG전자, 메타 인스타그램 전용칩 개발",
+        "title": "[단독] LG, 인스타그램 전용칩 개발",
         "description": "한국경제 | 12-20 17:50 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026122012861",
         "source": "한국경제",
@@ -5507,7 +5507,7 @@
         "cacheReason": null
       },
       {
-        "title": "중앙 관리자 없는 비트코인 암호체계 바꿀 수 있을까",
+        "title": "중앙 관리자 없는 비트코인…암호체계 바꿀 수 있을까",
         "description": "한국경제 | 12-20 17:27 KST | 원문 제목",
         "url": "https://www.hankyung.com/article/2026122011891",
         "source": "한국경제",
@@ -7254,8 +7254,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-20T04:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
@@ -7265,8 +7265,8 @@
         "owner": "Newsis",
         "publishedAt": "2026-12-20T03:00:00+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "\"왜 저런 노후주택을 사냐\" 비웃음 샀는데…임하룡, 5억에 산 땅 '130억' 됐다",
@@ -8565,42 +8565,42 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 4,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 71,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 38,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "count": 36,
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     }
   },
   "glossary": [
@@ -10097,7 +10097,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-21",
-      "updatedAt": "2026-12-21 00:05 KST",
+      "updatedAt": "2026-12-21 04:11 KST",
       "news": [
         {
           "title": "고환율 수혜는 반도체·조선 등만…82개 업종 중 65개 '원가 부담'↑",
@@ -10596,7 +10596,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10609,7 +10609,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10624,7 +10624,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10637,7 +10637,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10652,7 +10652,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10665,7 +10665,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10680,7 +10680,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10693,7 +10693,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10708,7 +10708,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10721,7 +10721,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10736,7 +10736,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10749,7 +10749,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10764,7 +10764,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10777,7 +10777,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10792,7 +10792,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10805,7 +10805,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10960,7 +10960,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10973,7 +10973,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10988,7 +10988,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11001,7 +11001,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11016,7 +11016,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11029,7 +11029,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11044,7 +11044,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11057,7 +11057,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11072,7 +11072,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11085,7 +11085,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11100,7 +11100,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11113,7 +11113,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11128,7 +11128,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11141,7 +11141,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11149,18 +11149,18 @@
     },
     {
       "id": "84bfb9a5b6c8c8108881",
-      "title": "글로벌 D램 시장 규모 내년 첫 1조弗 돌파하나",
+      "title": "글로벌 D램 시장 규모 내년 첫 1조달러 돌파하나",
       "topic": "기타 경제",
       "firstAt": "2026-12-20T18:20:11+09:00",
       "lastAt": "2026-12-20T18:20:11+09:00",
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
-          "title": "글로벌 D램 시장 규모 내년 첫 1조弗 돌파하나",
+          "title": "글로벌 D램 시장 규모 내년 첫 1조달러 돌파하나",
           "url": "https://www.hankyung.com/article/2026122013171",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -11169,7 +11169,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11184,7 +11184,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11197,7 +11197,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11212,7 +11212,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11225,7 +11225,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11240,7 +11240,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11253,7 +11253,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11268,7 +11268,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11281,7 +11281,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11296,7 +11296,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11309,7 +11309,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11324,7 +11324,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11337,7 +11337,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11352,7 +11352,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11365,7 +11365,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11380,7 +11380,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11393,7 +11393,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11408,7 +11408,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11421,7 +11421,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11436,7 +11436,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11449,7 +11449,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11520,7 +11520,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11533,7 +11533,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "산업·기술",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11541,18 +11541,18 @@
     },
     {
       "id": "3c38763953645efcb642",
-      "title": "[단독] LG전자, 메타 인스타그램 전용칩 개발",
+      "title": "[단독] LG, 인스타그램 전용칩 개발",
       "topic": "기타 경제",
       "firstAt": "2026-12-20T17:50:13+09:00",
       "lastAt": "2026-12-20T17:50:13+09:00",
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
-          "title": "[단독] LG전자, 메타 인스타그램 전용칩 개발",
+          "title": "[단독] LG, 인스타그램 전용칩 개발",
           "url": "https://www.hankyung.com/article/2026122012861",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -11561,7 +11561,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11576,7 +11576,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11589,7 +11589,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11604,7 +11604,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11617,7 +11617,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11632,7 +11632,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11645,7 +11645,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11660,7 +11660,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11673,7 +11673,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11688,7 +11688,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11701,7 +11701,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11744,7 +11744,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11757,7 +11757,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11765,18 +11765,18 @@
     },
     {
       "id": "2bffb91667ca70a9a1d3",
-      "title": "중앙 관리자 없는 비트코인 암호체계 바꿀 수 있을까",
+      "title": "중앙 관리자 없는 비트코인…암호체계 바꿀 수 있을까",
       "topic": "기타 경제",
       "firstAt": "2026-12-20T17:27:54+09:00",
       "lastAt": "2026-12-20T17:27:54+09:00",
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
-          "title": "중앙 관리자 없는 비트코인 암호체계 바꿀 수 있을까",
+          "title": "중앙 관리자 없는 비트코인…암호체계 바꿀 수 있을까",
           "url": "https://www.hankyung.com/article/2026122011891",
           "source": "한국경제",
           "owner": "Hankyung",
@@ -11785,7 +11785,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11856,7 +11856,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11869,7 +11869,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "산업·기술",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11912,7 +11912,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11925,7 +11925,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "산업·기술",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11968,7 +11968,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11981,7 +11981,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -12578,13 +12578,13 @@
     "BEA": {
       "status": "ok",
       "count": 5,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00",
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 7,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00",
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00",
       "error": null
     }
   },
@@ -12798,11 +12798,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-21T00:05:39.402839+09:00",
+    "lastSuccess": "2026-12-21T04:11:05.854056+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-21T00:05:39.402839+09:00",
+    "checkedAt": "2026-12-21T04:11:05.854056+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -12827,7 +12827,7 @@
       "뉴스 · 한국경제": {
         "status": "ok",
         "consecutiveFailures": 0,
-        "recovered": true
+        "recovered": false
       },
       "뉴스 · 뉴시스 경제": {
         "status": "ok",
@@ -12846,7 +12846,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 93,
+        "consecutiveFailures": 94,
         "recovered": false
       },
       "일정 · BEA": {
@@ -12936,12 +12936,12 @@
       },
       "시장 · WTI": {
         "status": "error",
-        "consecutiveFailures": 11,
+        "consecutiveFailures": 12,
         "recovered": false
       },
       "시장 · 브렌트유": {
         "status": "error",
-        "consecutiveFailures": 11,
+        "consecutiveFailures": 12,
         "recovered": false
       },
       "시장 · 금": {
@@ -12965,8 +12965,8 @@
         "recovered": false
       },
       "DART · 공시 제목": {
-        "status": "ok",
-        "consecutiveFailures": 0,
+        "status": "error",
+        "consecutiveFailures": 1,
         "recovered": false
       },
       "지역 부동산 · 아파트": {
@@ -12975,13 +12975,13 @@
         "recovered": false
       },
       "지역 부동산 · 토지": {
-        "status": "partial",
-        "consecutiveFailures": 1,
+        "status": "ok",
+        "consecutiveFailures": 0,
         "recovered": false
       },
       "지역 부동산 · 공장·창고": {
-        "status": "partial",
-        "consecutiveFailures": 1,
+        "status": "ok",
+        "consecutiveFailures": 0,
         "recovered": false
       },
       "전국 부동산 · 아파트 매매가격지수 변동률": {
@@ -13025,7 +13025,7 @@
         "recovered": false
       }
     },
-    "degraded": 5,
+    "degraded": 4,
     "unconfigured": 6,
     "pending": 0,
     "method": "출처·분석 단위별 수집 상태 및 구조 검증 · 수치의 독립적 사실검증 아님"
@@ -13248,17 +13248,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     }
   },
   "koreaIndicators": [
@@ -13453,17 +13453,17 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-21T00:05:39.402839+09:00"
+      "lastSuccess": "2026-12-21T04:11:05.854056+09:00"
     }
   },
   "searchIndex": [
@@ -13731,7 +13731,7 @@
     {
       "id": "84bfb9a5b6c8c81088819dc5",
       "url": "https://www.hankyung.com/article/2026122013171",
-      "title": "글로벌 D램 시장 규모 내년 첫 1조弗 돌파하나",
+      "title": "글로벌 D램 시장 규모 내년 첫 1조달러 돌파하나",
       "source": "한국경제",
       "publishedAt": "2026-12-20T18:20:11+09:00",
       "status": "ok",
@@ -13913,7 +13913,7 @@
     {
       "id": "3c38763953645efcb642a96d",
       "url": "https://www.hankyung.com/article/2026122012861",
-      "title": "[단독] LG전자, 메타 인스타그램 전용칩 개발",
+      "title": "[단독] LG, 인스타그램 전용칩 개발",
       "source": "한국경제",
       "publishedAt": "2026-12-20T17:50:13+09:00",
       "status": "ok",
@@ -14017,7 +14017,7 @@
     {
       "id": "2bffb91667ca70a9a1d38de3",
       "url": "https://www.hankyung.com/article/2026122011891",
-      "title": "중앙 관리자 없는 비트코인 암호체계 바꿀 수 있을까",
+      "title": "중앙 관리자 없는 비트코인…암호체계 바꿀 수 있을까",
       "source": "한국경제",
       "publishedAt": "2026-12-20T17:27:54+09:00",
       "status": "ok",
@@ -15568,8 +15568,8 @@
       "title": "32억 찍었던 '올파포', 23억대 급매…서울 집값 하락 확산",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-20T04:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -15581,8 +15581,8 @@
       "title": "\"내년 부동산 결국 오른다\"…전문가가 꼽은 세 가지 이유",
       "source": "뉴시스 경제",
       "publishedAt": "2026-12-20T03:00:00+09:00",
-      "status": "ok",
-      "cacheReason": null,
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -20660,7 +20660,7 @@
     "collectionRevision": 3,
     "scope": "울산 5개 구·군 시범",
     "attemptDay": "2026-12-21",
-    "attemptAt": "2026-12-21T00:05:39.402839+09:00",
+    "attemptAt": "2026-12-21T04:11:05.854056+09:00",
     "rows": [
       {
         "regionCode": "31110",
@@ -33583,8 +33583,8 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126466/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 199,
         "cancelledCount": 2,
         "sampleCount": 0,
@@ -33592,9 +33592,7 @@
         "amountSampleCount": 199,
         "invalidAmountCount": 0,
         "medianDealManwon": 4752.0,
-        "medianManwonM2": null,
-        "errorCategory": "network",
-        "errorDetail": null
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -33604,8 +33602,8 @@
         "month": "202609",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 4,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -33613,9 +33611,7 @@
         "amountSampleCount": 4,
         "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "network",
-        "errorDetail": null
+        "medianManwonM2": null
       },
       {
         "regionCode": "31710",
@@ -33625,8 +33621,8 @@
         "month": "202610",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126470/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-20T04:04:30.560403+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 2,
         "cancelledCount": 0,
         "sampleCount": 0,
@@ -33634,9 +33630,7 @@
         "amountSampleCount": 2,
         "invalidAmountCount": 0,
         "medianDealManwon": null,
-        "medianManwonM2": null,
-        "errorCategory": "network",
-        "errorDetail": null
+        "medianManwonM2": null
       }
     ]
   },
@@ -41145,140 +41139,9 @@
     "through": "2026-12-21",
     "sourceUrl": "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS001&apiId=2019001",
     "version": 1,
-    "status": "ok",
-    "events": [
-      {
-        "code": "331520",
-        "receipt": "20261218900937",
-        "filed": "2026-12-18",
-        "title": "기타시장안내(관리종목지정우려종목)              (시가총액 200억원 미달)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "094820",
-        "receipt": "20261218900680",
-        "filed": "2026-12-18",
-        "title": "[기재정정]소송등의판결ㆍ결정(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "030530",
-        "receipt": "20261218900518",
-        "filed": "2026-12-18",
-        "title": "해산사유발생(자회사의 주요경영사항)              ",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "123890",
-        "receipt": "20261218800751",
-        "filed": "2026-12-18",
-        "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "036570",
-        "receipt": "20261217800566",
-        "filed": "2026-12-17",
-        "title": "유상증자결정(종속회사의주요경영사항)              ",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "443060",
-        "receipt": "20261216801891",
-        "filed": "2026-12-16",
-        "title": "유상증자결정(종속회사의주요경영사항)              ",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": "유"
-      },
-      {
-        "code": "123890",
-        "receipt": "20261216801208",
-        "filed": "2026-12-16",
-        "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "유정"
-      },
-      {
-        "code": "027830",
-        "receipt": "20261215901551",
-        "filed": "2026-12-15",
-        "title": "기타시장안내              (주가 미달에 따른 상장폐지 우려 관련 안내)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "265520",
-        "receipt": "20261215000383",
-        "filed": "2026-12-15",
-        "title": "주요사항보고서(전환사채권발행결정)",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": ""
-      },
-      {
-        "code": "420770",
-        "receipt": "20261214900176",
-        "filed": "2026-12-14",
-        "title": "주권매매거래정지              (단일판매공급계약)",
-        "flags": [
-          "사업·상장 위험 확인"
-        ],
-        "note": "코"
-      },
-      {
-        "code": "123890",
-        "receipt": "20261214801049",
-        "filed": "2026-12-14",
-        "title": "[기재정정]소송등의제기ㆍ신청(일정금액이상의청구)              ",
-        "flags": [
-          "법률·재무 위험 확인"
-        ],
-        "note": "유정"
-      },
-      {
-        "code": "086960",
-        "receipt": "20261214000315",
-        "filed": "2026-12-14",
-        "title": "주요사항보고서(유상증자결정)",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": ""
-      },
-      {
-        "code": "005930",
-        "receipt": "20261209800011",
-        "filed": "2026-12-09",
-        "title": "유상증자결정(종속회사의주요경영사항)              ",
-        "flags": [
-          "자금조달·희석 확인"
-        ],
-        "note": "유"
-      }
-    ],
-    "checkedAt": "2026-12-21T00:05:39.402839+09:00"
+    "status": "error",
+    "events": [],
+    "checkedAt": "2026-12-21T04:11:05.854056+09:00"
   },
   "dartCashflow": {
     "version": 1,
@@ -45144,7 +45007,7 @@
   "aptHistory": {
     "version": 1,
     "scope": "울산 아파트 12개 계약월",
-    "attemptAt": "2026-12-21T00:05:39.402839+09:00",
+    "attemptAt": "2026-12-21T04:11:05.854056+09:00",
     "rows": [
       {
         "regionCode": "31110",
@@ -45154,8 +45017,8 @@
         "month": "202511",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 229,
         "cancelledCount": 13,
         "sampleCount": 229,
@@ -46628,9 +46491,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31110",
@@ -49578,8 +49439,8 @@
         "month": "202602",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 260,
         "cancelledCount": 13,
         "sampleCount": 260,
@@ -50972,9 +50833,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31110",
@@ -54986,8 +54845,8 @@
         "month": "202606",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 149,
         "cancelledCount": 13,
         "sampleCount": 149,
@@ -56120,9 +55979,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31110",
@@ -63262,8 +63119,8 @@
         "month": "202512",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 382,
         "cancelledCount": 28,
         "sampleCount": 382,
@@ -65726,9 +65583,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -65738,8 +65593,8 @@
         "month": "202601",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 495,
         "cancelledCount": 33,
         "sampleCount": 495,
@@ -68772,9 +68627,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -68784,8 +68637,8 @@
         "month": "202602",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 357,
         "cancelledCount": 26,
         "sampleCount": 357,
@@ -71218,9 +71071,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -71230,8 +71081,8 @@
         "month": "202603",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 462,
         "cancelledCount": 27,
         "sampleCount": 462,
@@ -74144,9 +73995,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -74156,8 +74005,8 @@
         "month": "202604",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 358,
         "cancelledCount": 33,
         "sampleCount": 358,
@@ -76560,9 +76409,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -76572,8 +76419,8 @@
         "month": "202605",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 379,
         "cancelledCount": 22,
         "sampleCount": 379,
@@ -78956,9 +78803,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -78968,8 +78813,8 @@
         "month": "202606",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 382,
         "cancelledCount": 25,
         "sampleCount": 382,
@@ -81542,9 +81387,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31140",
@@ -90364,8 +90207,8 @@
         "month": "202512",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 132,
         "cancelledCount": 7,
         "sampleCount": 132,
@@ -91228,9 +91071,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31170",
@@ -93202,8 +93043,8 @@
         "month": "202603",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 190,
         "cancelledCount": 10,
         "sampleCount": 190,
@@ -94296,9 +94137,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31170",
@@ -95354,8 +95193,8 @@
         "month": "202605",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 158,
         "cancelledCount": 9,
         "sampleCount": 158,
@@ -96318,9 +96157,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31170",
@@ -103588,8 +103425,8 @@
         "month": "202601",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 331,
         "cancelledCount": 23,
         "sampleCount": 331,
@@ -105272,9 +105109,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31200",
@@ -106818,8 +106653,8 @@
         "month": "202603",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 294,
         "cancelledCount": 16,
         "sampleCount": 294,
@@ -108572,9 +108407,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31200",
@@ -108584,8 +108417,8 @@
         "month": "202604",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 240,
         "cancelledCount": 23,
         "sampleCount": 240,
@@ -110058,9 +109891,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31200",
@@ -110070,8 +109901,8 @@
         "month": "202605",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 244,
         "cancelledCount": 17,
         "sampleCount": 244,
@@ -111534,9 +111365,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31200",
@@ -111546,8 +111375,8 @@
         "month": "202606",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 217,
         "cancelledCount": 14,
         "sampleCount": 217,
@@ -112830,9 +112659,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31200",
@@ -112842,8 +112669,8 @@
         "month": "202607",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 362,
         "cancelledCount": 13,
         "sampleCount": 362,
@@ -114226,9 +114053,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31200",
@@ -120930,8 +120755,8 @@
         "month": "202601",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 232,
         "cancelledCount": 11,
         "sampleCount": 232,
@@ -122384,9 +122209,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31710",
@@ -122396,8 +122219,8 @@
         "month": "202602",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 217,
         "cancelledCount": 8,
         "sampleCount": 217,
@@ -123810,9 +123633,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31710",
@@ -123822,8 +123643,8 @@
         "month": "202603",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 249,
         "cancelledCount": 8,
         "sampleCount": 249,
@@ -125326,9 +125147,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31710",
@@ -125338,16 +125157,16 @@
         "month": "202604",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
-        "reportedCount": 203,
-        "cancelledCount": 8,
-        "sampleCount": 203,
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
+        "reportedCount": 202,
+        "cancelledCount": 9,
+        "sampleCount": 202,
         "invalidPriceCount": 0,
-        "amountSampleCount": 203,
+        "amountSampleCount": 202,
         "invalidAmountCount": 0,
-        "medianDealManwon": 20500.0,
-        "medianManwonM2": 268.14,
+        "medianDealManwon": 20350.0,
+        "medianManwonM2": 265.93,
         "aptGroups": {
           "groups": [
             {
@@ -126582,16 +126401,6 @@
             },
             {
               "dong": "청량읍 덕하리",
-              "lot": "1082-1",
-              "name": "울산뉴시티에일린의뜰1차",
-              "buildYear": 2024,
-              "area": "84.9882",
-              "count": 1,
-              "validCount": 1,
-              "medianManwon": null
-            },
-            {
-              "dong": "청량읍 덕하리",
               "lot": "1101",
               "name": "울산뉴시티에일린의뜰2차",
               "buildYear": 2024,
@@ -126732,9 +126541,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31710",
@@ -128080,8 +127887,8 @@
         "month": "202606",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 192,
         "cancelledCount": 13,
         "sampleCount": 192,
@@ -129334,9 +129141,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31710",
@@ -129346,8 +129151,8 @@
         "month": "202607",
         "source": "국토교통부 실거래 신고자료",
         "url": "https://www.data.go.kr/data/15126469/openapi.do",
-        "status": "previous",
-        "observedAt": "2026-12-13T19:39:27.189548+09:00",
+        "status": "ok",
+        "observedAt": "2026-12-21T04:11:05.854056+09:00",
         "reportedCount": 191,
         "cancelledCount": 8,
         "sampleCount": 191,
@@ -130630,9 +130435,7 @@
             }
           ],
           "unassignedCount": 0
-        },
-        "errorCategory": "network",
-        "errorDetail": null
+        }
       },
       {
         "regionCode": "31710",
