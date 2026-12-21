@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T17:59:48.415069+09:00",
+  "checkedAt": "2026-12-21T18:55:56.058123+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 6,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "count": 5,
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     },
     "한국경제": {
       "status": "error",
@@ -30,17 +30,17 @@
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T17:59:48.415069+09:00"
+      "lastSuccess": "2026-12-21T18:55:56.058123+09:00"
     }
   },
   "items": [
@@ -76,28 +76,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "49249599286",
-        "attempt": "1",
-        "schedule": "30 2,6,10,14,18 * * *",
-        "startedAt": "2026-12-14T18:02:14.560567+09:00",
-        "finishedAt": "2026-12-14T18:02:16.597207+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "49256745989",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-14T18:41:00.859951+09:00",
-        "finishedAt": "2026-12-14T18:41:02.995749+09:00",
-        "healthy": 7,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -2834,6 +2812,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-21T17:59:48.415069+09:00",
         "finishedAt": "2026-12-21T17:59:49.945031+09:00",
+        "healthy": 7,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "50774819642",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-21T18:55:56.058123+09:00",
+        "finishedAt": "2026-12-21T18:55:57.977890+09:00",
         "healthy": 7,
         "total": 8
       }
