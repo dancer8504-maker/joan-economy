@@ -1,49 +1,62 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-21T09:29:13.961305+09:00",
+  "checkedAt": "2026-12-21T10:57:08.611369+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 4,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "count": 3,
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 79,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "count": 113,
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "한국경제": {
       "status": "ok",
-      "count": 47,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "count": 50,
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 54,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "count": 62,
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-21T09:29:13.961305+09:00"
+      "lastSuccess": "2026-12-21T10:57:08.611369+09:00"
     }
   },
-  "items": [],
+  "items": [
+    {
+      "id": "143acd9bec498e4e351c647e",
+      "title": "[속보] 中, 기준금리 1년물 LPR 3.0% 5년물 3.5%…19개월 연속 동결",
+      "url": "https://www.newsis.com/view/NISX20261221_0003917095",
+      "source": "뉴시스 경제",
+      "category": "금리",
+      "publishedAt": "2026-12-21T10:02:27+09:00",
+      "firstSeen": "2026-12-21T10:57:08.611369+09:00",
+      "status": "ok",
+      "level": "언론 보도 후보",
+      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
+    }
+  ],
   "healthy": 8,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
@@ -51,17 +64,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "49192534569",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-14T10:34:05.041580+09:00",
-        "finishedAt": "2026-12-14T10:34:07.256325+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -2754,6 +2756,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-21T09:29:13.961305+09:00",
         "finishedAt": "2026-12-21T09:29:15.791014+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "50710835109",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-21T10:57:08.611369+09:00",
+        "finishedAt": "2026-12-21T10:57:10.818222+09:00",
         "healthy": 8,
         "total": 8
       }
