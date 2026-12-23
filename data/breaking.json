@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T15:19:44.033697+09:00",
+  "checkedAt": "2026-12-23T16:33:18.616974+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 10,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "count": 9,
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     },
     "한국경제": {
-      "status": "ok",
-      "count": 50,
+      "status": "error",
+      "count": null,
       "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-23T15:19:44.033697+09:00"
+      "lastSuccess": "2026-12-23T16:33:18.616974+09:00"
     }
   },
   "items": [
@@ -52,7 +52,7 @@
       "category": "기타 경제",
       "publishedAt": "2026-12-23T10:00:57+09:00",
       "firstSeen": "2026-12-23T10:57:41.435976+09:00",
-      "status": "ok",
+      "status": "previous",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     },
@@ -76,52 +76,18 @@
       "category": "통상",
       "publishedAt": "2026-12-23T06:00:00+09:00",
       "firstSeen": "2026-12-23T06:34:16.631265+09:00",
-      "status": "ok",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "68afa5b3c14c348cbcb33caf",
-      "title": "[속보] 코스피, 2.2% 하락해 5,173 마감…코스닥도 2.0%↓",
-      "url": "https://www.yna.co.kr/view/AKR20261222137300008",
-      "source": "연합뉴스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-22T15:33:52+09:00",
-      "firstSeen": "2026-12-22T16:40:46.316648+09:00",
       "status": "previous",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
-  "healthy": 8,
+  "healthy": 7,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
   "monitor": {
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "49742624041",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-16T16:19:14.498976+09:00",
-        "finishedAt": "2026-12-16T16:19:16.407990+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "49744156721",
-        "attempt": "1",
-        "schedule": "30 2,6,10,14,18 * * *",
-        "startedAt": "2026-12-16T16:30:53.218128+09:00",
-        "finishedAt": "2026-12-16T16:30:54.958181+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -3101,6 +3067,17 @@
         "startedAt": "2026-12-23T15:19:44.033697+09:00",
         "finishedAt": "2026-12-23T15:19:45.527835+09:00",
         "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "51277003758",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-23T16:33:18.616974+09:00",
+        "finishedAt": "2026-12-23T16:33:20.207645+09:00",
+        "healthy": 7,
         "total": 8
       }
     ],
