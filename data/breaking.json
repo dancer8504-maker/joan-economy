@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T08:53:33.233935+09:00",
+  "checkedAt": "2026-12-23T09:56:50.960504+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 11,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-23T08:53:33.233935+09:00"
+      "lastSuccess": "2026-12-23T09:56:50.960504+09:00"
     }
   },
   "items": [
@@ -79,18 +79,6 @@
       "status": "previous",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "37f5bac46158a18130910dca",
-      "title": "월가 은행들, AI 해킹에 비상…보안 비용 급증에 주가도 하락",
-      "url": "https://www.hankyung.com/article/202612224446i",
-      "source": "한국경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-22T09:18:07+09:00",
-      "firstSeen": "2026-12-22T10:29:44.258786+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
   "healthy": 8,
@@ -100,17 +88,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "49683457204",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-16T09:27:07.021357+09:00",
-        "finishedAt": "2026-12-16T09:27:08.828820+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -3111,6 +3088,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-23T08:53:33.233935+09:00",
         "finishedAt": "2026-12-23T08:53:34.727333+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "51213346704",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-23T09:56:50.960504+09:00",
+        "finishedAt": "2026-12-23T09:56:54.038687+09:00",
         "healthy": 8,
         "total": 8
       }
