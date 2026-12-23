@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-24T05:56:43.320259+09:00",
+  "checkedAt": "2026-12-24T06:36:31.442103+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 8,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
-      "count": 0,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "count": 1,
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-24T05:56:43.320259+09:00"
+      "lastSuccess": "2026-12-24T06:36:31.442103+09:00"
     }
   },
   "items": [
@@ -103,18 +103,6 @@
       "status": "previous",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "7e939499189b32da34e3e7f9",
-      "title": "닷새 사이 관세 두 번 낮춘다…한·에콰도르 SECA 28일 발효",
-      "url": "https://www.newsis.com/view/NISX20261222_0003919961",
-      "source": "뉴시스 경제",
-      "category": "통상",
-      "publishedAt": "2026-12-23T06:00:00+09:00",
-      "firstSeen": "2026-12-23T06:34:16.631265+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
   "healthy": 8,
@@ -124,17 +112,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "49908289354",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-17T06:23:31.018095+09:00",
-        "finishedAt": "2026-12-17T06:23:32.833077+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -3113,6 +3090,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-24T05:56:43.320259+09:00",
         "finishedAt": "2026-12-24T05:56:44.582278+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "51443757403",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-24T06:36:31.442103+09:00",
+        "finishedAt": "2026-12-24T06:36:35.492993+09:00",
         "healthy": 8,
         "total": 8
       }
