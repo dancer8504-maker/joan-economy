@@ -1,56 +1,56 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-24T12:15:22.675528+09:00",
+  "checkedAt": "2026-12-24T12:22:28.133892+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 6,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     },
     "한국경제": {
-      "status": "ok",
-      "count": 50,
+      "status": "error",
+      "count": null,
       "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-24T12:15:22.675528+09:00"
+      "lastSuccess": "2026-12-24T12:22:28.133892+09:00"
     }
   },
   "items": [
     {
       "id": "d37cfdc115355dfb7e1e3fe3",
       "title": "[속보] 강태영 NH농협은행장 1년 연임",
-      "url": "https://www.hankyung.com/article/2026122498807",
-      "source": "한국경제",
+      "url": "https://www.yna.co.kr/view/AKR20261224039100002",
+      "source": "연합뉴스 경제",
       "category": "기타 경제",
-      "publishedAt": "2026-12-24T09:29:09+09:00",
+      "publishedAt": "2026-12-24T09:26:40+09:00",
       "firstSeen": "2026-12-24T10:22:55.381194+09:00",
       "status": "ok",
       "level": "언론 보도 후보",
@@ -93,7 +93,7 @@
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
-  "healthy": 8,
+  "healthy": 7,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
   "monitor": {
@@ -3068,6 +3068,17 @@
         "startedAt": "2026-12-24T12:15:22.675528+09:00",
         "finishedAt": "2026-12-24T12:15:24.295647+09:00",
         "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "51499706491",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-24T12:22:28.133892+09:00",
+        "finishedAt": "2026-12-24T12:22:29.350420+09:00",
+        "healthy": 7,
         "total": 8
       }
     ],
