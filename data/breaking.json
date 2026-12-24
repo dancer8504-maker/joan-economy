@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T05:23:49.452150+09:00",
+  "checkedAt": "2026-12-25T06:11:40.758952+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 11,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 100,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "count": 92,
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
-      "count": 1,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "count": 0,
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-25T05:23:49.452150+09:00"
+      "lastSuccess": "2026-12-25T06:11:40.758952+09:00"
     }
   },
   "items": [
@@ -67,18 +67,6 @@
       "status": "previous",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "78fc90d06ea9595bf91f30b4",
-      "title": "국제유가, 트럼프 '당장 이란 공격 계획없다' 발언에 3%대 급락",
-      "url": "https://www.yna.co.kr/view/AKR20261224006000072",
-      "source": "연합뉴스 경제",
-      "category": "시장",
-      "publishedAt": "2026-12-24T05:42:32+09:00",
-      "firstSeen": "2026-12-24T05:56:43.320259+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
   "healthy": 8,
@@ -88,17 +76,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50155579200",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-18T05:55:50.353948+09:00",
-        "finishedAt": "2026-12-18T05:55:51.964408+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -3033,6 +3010,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-25T05:23:49.452150+09:00",
         "finishedAt": "2026-12-25T05:23:51.026771+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "51667737909",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-25T06:11:40.758952+09:00",
+        "finishedAt": "2026-12-25T06:11:42.718944+09:00",
         "healthy": 8,
         "total": 8
       }
