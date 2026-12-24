@@ -1,49 +1,61 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T02:26:27.326233+09:00",
+  "checkedAt": "2026-12-25T03:10:28.042323+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 10,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     },
     "한국경제": {
-      "status": "ok",
-      "count": 50,
+      "status": "error",
+      "count": null,
       "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 1,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-25T02:26:27.326233+09:00"
+      "lastSuccess": "2026-12-25T03:10:28.042323+09:00"
     }
   },
   "items": [
+    {
+      "id": "ed53f1623971b6872138b0d6",
+      "title": "[속보]뉴욕증시, 미중 무역 휴전 연장에 상승 마감…다우 0.86%↑",
+      "url": "https://www.newsis.com/view/NISX20261225_0003923833",
+      "source": "뉴시스 경제",
+      "category": "기타 경제",
+      "publishedAt": "2026-12-25T03:08:27+09:00",
+      "firstSeen": "2026-12-25T03:10:28.042323+09:00",
+      "status": "ok",
+      "level": "언론 보도 후보",
+      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
+    },
     {
       "id": "d37cfdc115355dfb7e1e3fe3",
       "title": "[속보] 강태영 NH농협은행장 1년 연임",
@@ -69,24 +81,13 @@
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
-  "healthy": 8,
+  "healthy": 7,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
   "monitor": {
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50118609950",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-18T02:50:34.356921+09:00",
-        "finishedAt": "2026-12-18T02:50:35.874574+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -3033,6 +3034,17 @@
         "startedAt": "2026-12-25T02:26:27.326233+09:00",
         "finishedAt": "2026-12-25T02:26:28.907138+09:00",
         "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "51641032439",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2026-12-25T03:10:28.042323+09:00",
+        "finishedAt": "2026-12-25T03:10:29.490315+09:00",
+        "healthy": 7,
         "total": 8
       }
     ],
