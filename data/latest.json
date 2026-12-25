@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26 08:03 KST",
+  "updatedAt": "2026-12-26 08:06 KST",
   "summary": "시장지표 정상 4/12 · 뉴스 출처 정상 7/8. 실시간 시세 및 사실 검증 완료 뉴스가 아닙니다.",
   "markets": [
     {
@@ -197,7 +197,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-26T08:03:01.186548+09:00",
+      "fetchedAt": "2026-12-26T08:06:30.432018+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -490,7 +490,7 @@
       "source": "ECB / 유로 기준환율로 교차 계산",
       "sourceUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "status": "ok",
-      "fetchedAt": "2026-12-26T08:03:01.186548+09:00",
+      "fetchedAt": "2026-12-26T08:06:30.432018+09:00",
       "kind": "ECB 기준환율로 계산 (실시간 아님)",
       "history": [
         {
@@ -783,7 +783,7 @@
       "source": "미국 재무부 / 일별 CMT",
       "sourceUrl": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "status": "ok",
-      "fetchedAt": "2026-12-26T08:03:01.186548+09:00",
+      "fetchedAt": "2026-12-26T08:06:30.432018+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -1648,7 +1648,7 @@
       "source": "Gold Data Reading / xaudaily.com (CC BY 4.0)",
       "sourceUrl": "https://xaudaily.com/en/data/",
       "status": "ok",
-      "fetchedAt": "2026-12-26T08:03:01.186548+09:00",
+      "fetchedAt": "2026-12-26T08:06:30.432018+09:00",
       "kind": "일별 관측값 (실시간 아님)",
       "history": [
         {
@@ -3083,6 +3083,17 @@
     ],
     "연합뉴스 경제": [
       {
+        "title": "기보·부산시, 중소기업 자금 지원 '버드 프로그램' 도입",
+        "description": "연합뉴스 경제 | 12-26 08:00 KST | 원문 제목",
+        "url": "https://www.yna.co.kr/view/AKR20261224028200051",
+        "source": "연합뉴스 경제",
+        "owner": "Yonhap",
+        "publishedAt": "2026-12-26T08:00:20+09:00",
+        "language": "ko",
+        "status": "ok",
+        "cacheReason": null
+      },
+      {
         "title": "호떡·핫도그·고구마 가격 일제히 상승…겨울 간식 줄줄이 들썩",
         "description": "연합뉴스 경제 | 12-26 07:19 KST | 원문 제목",
         "url": "https://www.yna.co.kr/view/AKR20261224109200030",
@@ -3299,8 +3310,8 @@
         "owner": "Yonhap",
         "publishedAt": "2026-12-25T08:05:45+09:00",
         "language": "ko",
-        "status": "ok",
-        "cacheReason": null
+        "status": "previous",
+        "cacheReason": "older"
       },
       {
         "title": "4대 금융지주 내년 조직개편 화두는…포용금융·AI 보안 강화",
@@ -4717,17 +4728,6 @@
         "source": "연합뉴스 경제",
         "owner": "Yonhap",
         "publishedAt": "2026-12-24T09:50:39+09:00",
-        "language": "ko",
-        "status": "previous",
-        "cacheReason": "older"
-      },
-      {
-        "title": "강원 고성군, 분산 에너지 특구 선정…에너지 자립 기반 마련",
-        "description": "연합뉴스 경제 | 12-24 09:45 KST | 원문 제목",
-        "url": "https://www.yna.co.kr/view/AKR20261224045800062",
-        "source": "연합뉴스 경제",
-        "owner": "Yonhap",
-        "publishedAt": "2026-12-24T09:45:50+09:00",
         "language": "ko",
         "status": "previous",
         "cacheReason": "older"
@@ -8079,22 +8079,22 @@
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 3,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 20,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "한국경제": {
       "status": "error",
@@ -8105,17 +8105,17 @@
     "뉴시스 경제": {
       "status": "ok",
       "count": 32,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     }
   },
   "glossary": [
@@ -9612,7 +9612,7 @@
   "briefingHistory": [
     {
       "day": "2026-12-26",
-      "updatedAt": "2026-12-26 08:03 KST",
+      "updatedAt": "2026-12-26 08:06 KST",
       "news": [
         {
           "title": "늘어난 무역흑자 96%는 메모리반도체…빼면 최근 5년 모두 적자",
@@ -10347,6 +10347,34 @@
       "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
     },
     {
+      "id": "c8765b90c5464e488cf2",
+      "title": "기보·부산시, 중소기업 자금 지원 '버드 프로그램' 도입",
+      "topic": "기타 경제",
+      "firstAt": "2026-12-26T08:00:20+09:00",
+      "lastAt": "2026-12-26T08:00:20+09:00",
+      "articleCount": 1,
+      "freshCount": 1,
+      "sourceCount": 1,
+      "newCount": 1,
+      "flags": [],
+      "articles": [
+        {
+          "title": "기보·부산시, 중소기업 자금 지원 '버드 프로그램' 도입",
+          "url": "https://www.yna.co.kr/view/AKR20261224028200051",
+          "source": "연합뉴스 경제",
+          "owner": "Yonhap",
+          "language": "ko",
+          "publishedAt": "2026-12-26T08:00:20+09:00",
+          "status": "ok",
+          "cacheReason": null,
+          "topic": "기타 경제",
+          "newlyObserved": true
+        }
+      ],
+      "attention": false,
+      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
+    },
+    {
       "id": "091d0c39f8e737f0d2bb",
       "title": "빚으로 버티는 사장님들…숙박·음식점 사업자대출 1억원 넘었다",
       "topic": "기타 경제",
@@ -10355,7 +10383,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10368,7 +10396,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10383,7 +10411,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10396,7 +10424,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10411,7 +10439,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10424,7 +10452,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10439,7 +10467,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10452,7 +10480,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10467,7 +10495,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10480,7 +10508,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10495,7 +10523,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10508,7 +10536,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10523,7 +10551,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10536,7 +10564,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10551,7 +10579,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10564,7 +10592,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10579,7 +10607,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10592,7 +10620,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10607,7 +10635,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10620,7 +10648,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10635,7 +10663,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10648,7 +10676,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10663,7 +10691,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10676,7 +10704,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10691,7 +10719,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10704,7 +10732,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "무역·통상",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10719,7 +10747,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10732,7 +10760,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10747,7 +10775,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10760,7 +10788,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10775,7 +10803,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10788,7 +10816,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -10859,7 +10887,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -10872,7 +10900,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11531,7 +11559,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11544,7 +11572,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11559,7 +11587,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11572,7 +11600,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11587,7 +11615,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11600,7 +11628,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11615,7 +11643,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11628,7 +11656,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "금융시장",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11643,7 +11671,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11656,7 +11684,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11671,7 +11699,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11684,7 +11712,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11699,7 +11727,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11712,7 +11740,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11727,7 +11755,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11740,7 +11768,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -11755,7 +11783,7 @@
       "articleCount": 1,
       "freshCount": 1,
       "sourceCount": 1,
-      "newCount": 1,
+      "newCount": 0,
       "flags": [],
       "articles": [
         {
@@ -11768,35 +11796,7 @@
           "status": "ok",
           "cacheReason": null,
           "topic": "기타 경제",
-          "newlyObserved": true
-        }
-      ],
-      "attention": false,
-      "method": "제목 유사성 기반 사건 후보 · 사실관계 및 독립취재 미확인"
-    },
-    {
-      "id": "9666cb07e0d0f540f4cd",
-      "title": "잇단 해킹에 달라진 기업들…사이버보험료 작년 연간 추월",
-      "topic": "기타 경제",
-      "firstAt": "2026-12-25T08:05:45+09:00",
-      "lastAt": "2026-12-25T08:05:45+09:00",
-      "articleCount": 1,
-      "freshCount": 1,
-      "sourceCount": 1,
-      "newCount": 1,
-      "flags": [],
-      "articles": [
-        {
-          "title": "잇단 해킹에 달라진 기업들…사이버보험료 작년 연간 추월",
-          "url": "https://www.yna.co.kr/view/AKR20261224157700002",
-          "source": "연합뉴스 경제",
-          "owner": "Yonhap",
-          "language": "ko",
-          "publishedAt": "2026-12-25T08:05:45+09:00",
-          "status": "ok",
-          "cacheReason": null,
-          "topic": "기타 경제",
-          "newlyObserved": true
+          "newlyObserved": false
         }
       ],
       "attention": false,
@@ -12292,13 +12292,13 @@
     "BEA": {
       "status": "ok",
       "count": 3,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00",
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00",
       "error": null
     },
     "BOK": {
       "status": "ok",
       "count": 4,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00",
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00",
       "error": null
     }
   },
@@ -12447,11 +12447,11 @@
   ],
   "evidenceHealth": {
     "status": "ok",
-    "lastSuccess": "2026-12-26T08:03:01.186548+09:00",
+    "lastSuccess": "2026-12-26T08:06:30.432018+09:00",
     "error": null
   },
   "systemHealth": {
-    "checkedAt": "2026-12-26T08:03:01.186548+09:00",
+    "checkedAt": "2026-12-26T08:06:30.432018+09:00",
     "sources": {
       "뉴스 · 미국 연방준비제도": {
         "status": "ok",
@@ -12475,7 +12475,7 @@
       },
       "뉴스 · 한국경제": {
         "status": "error",
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "recovered": false
       },
       "뉴스 · 뉴시스 경제": {
@@ -12495,7 +12495,7 @@
       },
       "일정 · BLS": {
         "status": "error",
-        "consecutiveFailures": 124,
+        "consecutiveFailures": 125,
         "recovered": false
       },
       "일정 · BEA": {
@@ -12585,12 +12585,12 @@
       },
       "시장 · WTI": {
         "status": "error",
-        "consecutiveFailures": 42,
+        "consecutiveFailures": 43,
         "recovered": false
       },
       "시장 · 브렌트유": {
         "status": "error",
-        "consecutiveFailures": 42,
+        "consecutiveFailures": 43,
         "recovered": false
       },
       "시장 · 금": {
@@ -12616,21 +12616,21 @@
       "DART · 공시 제목": {
         "status": "ok",
         "consecutiveFailures": 0,
-        "recovered": true
+        "recovered": false
       },
       "지역 부동산 · 아파트": {
         "status": "partial",
-        "consecutiveFailures": 2,
+        "consecutiveFailures": 3,
         "recovered": false
       },
       "지역 부동산 · 토지": {
         "status": "partial",
-        "consecutiveFailures": 2,
+        "consecutiveFailures": 3,
         "recovered": false
       },
       "지역 부동산 · 공장·창고": {
         "status": "partial",
-        "consecutiveFailures": 2,
+        "consecutiveFailures": 3,
         "recovered": false
       },
       "전국 부동산 · 아파트 매매가격지수 변동률": {
@@ -12897,17 +12897,17 @@
     "CUUR0000SA0": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "LNS14000000": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "CES0000000001": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     }
   },
   "koreaIndicators": [
@@ -13102,20 +13102,33 @@
     "NY.GDP.MKTP.KD.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "FP.CPI.TOTL.ZG": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     },
     "NE.EXP.GNFS.ZS": {
       "status": "ok",
       "error": null,
-      "lastSuccess": "2026-12-26T08:03:01.186548+09:00"
+      "lastSuccess": "2026-12-26T08:06:30.432018+09:00"
     }
   },
   "searchIndex": [
+    {
+      "id": "c8765b90c5464e488cf209cc",
+      "url": "https://www.yna.co.kr/view/AKR20261224028200051",
+      "title": "기보·부산시, 중소기업 자금 지원 '버드 프로그램' 도입",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-26T08:00:20+09:00",
+      "status": "ok",
+      "cacheReason": null,
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
     {
       "id": "091d0c39f8e737f0d2bb0dd8",
       "url": "https://www.newsis.com/view/NISX20261225_0003923990",
@@ -13819,19 +13832,6 @@
       ]
     },
     {
-      "id": "9666cb07e0d0f540f4cd6e33",
-      "url": "https://www.yna.co.kr/view/AKR20261224157700002",
-      "title": "잇단 해킹에 달라진 기업들…사이버보험료 작년 연간 추월",
-      "source": "연합뉴스 경제",
-      "publishedAt": "2026-12-25T08:05:45+09:00",
-      "status": "ok",
-      "cacheReason": null,
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
       "id": "ffe203de52664bcdec69ac57",
       "url": "https://www.hankyung.com/article/202612240658g",
       "title": "유연석도 조심히 접는다?…20대 '아이폰 사랑' 돌변한 이유 [뒤집힌 폰심②]",
@@ -14320,6 +14320,19 @@
       "publishedAt": "2026-12-25T08:30:02+09:00",
       "status": "previous",
       "cacheReason": "source_error",
+      "topic": "기타 경제",
+      "regions": [
+        "미분류"
+      ]
+    },
+    {
+      "id": "9666cb07e0d0f540f4cd6e33",
+      "url": "https://www.yna.co.kr/view/AKR20261224157700002",
+      "title": "잇단 해킹에 달라진 기업들…사이버보험료 작년 연간 추월",
+      "source": "연합뉴스 경제",
+      "publishedAt": "2026-12-25T08:05:45+09:00",
+      "status": "previous",
+      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
@@ -18350,19 +18363,6 @@
       "publishedAt": "2026-12-24T09:50:24+09:00",
       "status": "previous",
       "cacheReason": "source_error",
-      "topic": "기타 경제",
-      "regions": [
-        "미분류"
-      ]
-    },
-    {
-      "id": "efecb4c01f2bd5c9533bb885",
-      "url": "https://www.yna.co.kr/view/AKR20261224045800062",
-      "title": "강원 고성군, 분산 에너지 특구 선정…에너지 자립 기반 마련",
-      "source": "연합뉴스 경제",
-      "publishedAt": "2026-12-24T09:45:50+09:00",
-      "status": "previous",
-      "cacheReason": "older",
       "topic": "기타 경제",
       "regions": [
         "미분류"
