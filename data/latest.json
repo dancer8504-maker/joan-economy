@@ -32922,10 +32922,10 @@
     "version": 2,
     "period": "2026-09-30",
     "reportCode": "11014",
-    "attemptDay": "2026-12-19",
+    "attemptDay": "2026-12-26",
     "status": "ok",
-    "filings": 2537,
-    "evaluated": 2377,
+    "filings": 2536,
+    "evaluated": 2376,
     "qualified": 350,
     "marketCoverage": {
       "코스피": {
@@ -32934,8 +32934,8 @@
         "qualified": 111
       },
       "코스닥": {
-        "filings": 1744,
-        "evaluated": 1629,
+        "filings": 1743,
+        "evaluated": 1628,
         "qualified": 239
       }
     },
