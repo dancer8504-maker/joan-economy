@@ -1,49 +1,74 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-27T05:01:21.850663+09:00",
+  "checkedAt": "2026-12-27T07:15:38.757689+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 4,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 20,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "count": 42,
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "한국경제": {
       "status": "ok",
-      "count": 20,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "count": 19,
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 25,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "count": 26,
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-27T05:01:21.850663+09:00"
+      "lastSuccess": "2026-12-27T07:15:38.757689+09:00"
     }
   },
-  "items": [],
+  "items": [
+    {
+      "id": "dbbcbfa73849513f53b4f93a",
+      "title": "[2026 증시 결산] ⑤ '기준금리 인상·증시 급등락' 출렁였던 채권시장(끝)",
+      "url": "https://www.yna.co.kr/view/AKR20261225024700008",
+      "source": "연합뉴스 경제",
+      "category": "금리",
+      "publishedAt": "2026-12-27T07:02:10+09:00",
+      "firstSeen": "2026-12-27T07:15:38.757689+09:00",
+      "status": "ok",
+      "level": "언론 보도 후보",
+      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
+    },
+    {
+      "id": "b9a09bd682378e0d290edabd",
+      "title": "'불장'에 급증했던 자녀 주식계좌, 증시폭락으로 하반기 개설 둔화",
+      "url": "https://www.yna.co.kr/view/AKR20261225042200008",
+      "source": "연합뉴스 경제",
+      "category": "시장",
+      "publishedAt": "2026-12-27T06:05:01+09:00",
+      "firstSeen": "2026-12-27T07:15:38.757689+09:00",
+      "status": "ok",
+      "level": "언론 보도 후보",
+      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
+    }
+  ],
   "healthy": 8,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
@@ -51,61 +76,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50534254090",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-20T05:11:59.884819+09:00",
-        "finishedAt": "2026-12-20T05:12:01.457565+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50538002744",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-20T05:49:13.625004+09:00",
-        "finishedAt": "2026-12-20T05:49:15.529590+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50540495849",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-20T06:14:12.160986+09:00",
-        "finishedAt": "2026-12-20T06:14:14.147940+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50543681835",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-20T06:46:00.363098+09:00",
-        "finishedAt": "2026-12-20T06:46:02.476160+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50546280863",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-20T07:12:06.748407+09:00",
-        "finishedAt": "2026-12-20T07:12:08.677108+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -2435,6 +2405,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-27T05:01:21.850663+09:00",
         "finishedAt": "2026-12-27T05:01:23.756499+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "full",
+        "event": "schedule",
+        "runId": "52016239036",
+        "attempt": "1",
+        "schedule": "30 2,6,10,14,18 * * *",
+        "startedAt": "2026-12-27T07:15:38.757689+09:00",
+        "finishedAt": "2026-12-27T07:15:40.567553+09:00",
         "healthy": 8,
         "total": 8
       }
