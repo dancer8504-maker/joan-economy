@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-29T11:18:05.361050+09:00",
+  "checkedAt": "2026-12-29T13:23:13.069349+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 5,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "count": 4,
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     },
     "한국경제": {
       "status": "error",
@@ -30,17 +30,17 @@
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
-      "count": 1,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "count": 2,
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2026-12-29T11:18:05.361050+09:00"
+      "lastSuccess": "2026-12-29T13:23:13.069349+09:00"
     }
   },
   "items": [
@@ -64,50 +64,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50953625777",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-22T11:24:37.902258+09:00",
-        "finishedAt": "2026-12-22T11:24:39.889958+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "50961117329",
-        "attempt": "1",
-        "schedule": "30 2,6,10,14,18 * * *",
-        "startedAt": "2026-12-22T12:16:08.007126+09:00",
-        "finishedAt": "2026-12-22T12:16:10.216142+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50962215047",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-22T12:20:55.717924+09:00",
-        "finishedAt": "2026-12-22T12:20:57.551084+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "50969647054",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-22T13:10:54.839524+09:00",
-        "finishedAt": "2026-12-22T13:10:56.302110+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -1689,6 +1645,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2026-12-29T11:18:05.361050+09:00",
         "finishedAt": "2026-12-29T11:18:07.100654+09:00",
+        "healthy": 7,
+        "total": 8
+      },
+      {
+        "kind": "full",
+        "event": "schedule",
+        "runId": "52448006421",
+        "attempt": "1",
+        "schedule": "30 22 * * *",
+        "startedAt": "2026-12-29T13:23:13.069349+09:00",
+        "finishedAt": "2026-12-29T13:23:14.710954+09:00",
         "healthy": 7,
         "total": 8
       }
