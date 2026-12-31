@@ -1,49 +1,61 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T04:04:37.853322+09:00",
+  "checkedAt": "2027-01-01T08:49:23.169104+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "BBC 경제": {
       "status": "ok",
       "count": 8,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
       "count": 120,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "한국경제": {
       "status": "ok",
       "count": 50,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
       "count": 100,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T04:04:37.853322+09:00"
+      "lastSuccess": "2027-01-01T08:49:23.169104+09:00"
     }
   },
   "items": [
+    {
+      "id": "8f2f6a44fb955bdd6e66b770",
+      "title": "[속보] 뉴욕증시, 2026 마지막 거래일 하락 마감…나스닥 0.96%↓",
+      "url": "https://www.newsis.com/view/NISX20270101_0003932070",
+      "source": "뉴시스 경제",
+      "category": "기타 경제",
+      "publishedAt": "2027-01-01T06:05:56+09:00",
+      "firstSeen": "2027-01-01T08:49:23.169104+09:00",
+      "status": "ok",
+      "level": "언론 보도 후보",
+      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
+    },
     {
       "id": "3e05ee7d10f26bf4321f7d80",
       "title": "[속보]뉴욕증시, 올해 마지막 거래일 하락 출발…나스닥 0.18%↓",
@@ -103,78 +115,6 @@
       "status": "previous",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "733ef5acec5ddd8018b4b366",
-      "title": "[속보]올해 소비자물가 2.7% 올랐다…3년 만에 최고",
-      "url": "https://www.newsis.com/view/NISX20261231_0003930441",
-      "source": "뉴시스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T08:02:49+09:00",
-      "firstSeen": "2026-12-31T08:29:17.872292+09:00",
-      "status": "ok",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "40ffd84db6707c3e003316c4",
-      "title": "[속보] 12월 소비자물가 상승률 2.9%…넉 달 만에 반등",
-      "url": "https://www.hankyung.com/article/2026123125797",
-      "source": "한국경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T08:02:20+09:00",
-      "firstSeen": "2026-12-31T08:53:10.054545+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "f4173616e8de13c57c7d55b6",
-      "title": "[속보] 12월 소비자물가 상승률 2.9%…넉달 만에 반등",
-      "url": "https://www.yna.co.kr/view/AKR20261231017500002",
-      "source": "연합뉴스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T08:00:07+09:00",
-      "firstSeen": "2026-12-31T08:29:17.872292+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "0675be11bb816ddcf5f5ceec",
-      "title": "[속보]국제유가 하락에 석유류 물가 10.8%→7.8%",
-      "url": "https://www.newsis.com/view/NISX20261231_0003930430",
-      "source": "뉴시스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T08:00:00+09:00",
-      "firstSeen": "2026-12-31T08:29:17.872292+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "ac7d408e030b933c1ccf549b",
-      "title": "[속보]뉴욕증시, 기술주 약세에 하락…다우 0.98%↓",
-      "url": "https://www.newsis.com/view/NISX20261231_0003930364",
-      "source": "뉴시스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T06:05:00+09:00",
-      "firstSeen": "2026-12-31T08:29:17.872292+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "6460368a2e924f72654680b1",
-      "title": "국제유가, 중동긴장에도 美재고 급증에 3%안팎 급락",
-      "url": "https://www.yna.co.kr/view/AKR20261231008000072",
-      "source": "연합뉴스 경제",
-      "category": "시장",
-      "publishedAt": "2026-12-31T06:02:05+09:00",
-      "firstSeen": "2026-12-31T08:29:17.872292+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
   "healthy": 8,
@@ -184,94 +124,6 @@
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "51650963161",
-        "attempt": "1",
-        "schedule": "30 2,6,10,14,18 * * *",
-        "startedAt": "2026-12-25T04:18:00.775825+09:00",
-        "finishedAt": "2026-12-25T04:18:02.333557+09:00",
-        "healthy": 7,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51655128977",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T04:43:38.262541+09:00",
-        "finishedAt": "2026-12-25T04:43:40.022060+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51660960039",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T05:23:49.452150+09:00",
-        "finishedAt": "2026-12-25T05:23:51.026771+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51667737909",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T06:11:40.758952+09:00",
-        "finishedAt": "2026-12-25T06:11:42.718944+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51673468326",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T06:52:51.585246+09:00",
-        "finishedAt": "2026-12-25T06:52:53.485198+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51680195705",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T07:42:05.061799+09:00",
-        "finishedAt": "2026-12-25T07:42:06.740336+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "51684168492",
-        "attempt": "1",
-        "schedule": "30 22 * * *",
-        "startedAt": "2026-12-25T08:14:19.425013+09:00",
-        "finishedAt": "2026-12-25T08:14:21.330839+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51685857742",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T08:24:30.473215+09:00",
-        "finishedAt": "2026-12-25T08:24:32.632071+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -1006,6 +858,17 @@
         "schedule": "7,22,37,52 * * * *",
         "startedAt": "2027-01-01T04:04:37.853322+09:00",
         "finishedAt": "2027-01-01T04:04:39.604860+09:00",
+        "healthy": 8,
+        "total": 8
+      },
+      {
+        "kind": "full",
+        "event": "schedule",
+        "runId": "53057618764",
+        "attempt": "1",
+        "schedule": "30 2,6,10,14,18 * * *",
+        "startedAt": "2027-01-01T08:49:23.169104+09:00",
+        "finishedAt": "2027-01-01T08:49:25.070918+09:00",
         "healthy": 8,
         "total": 8
       }
