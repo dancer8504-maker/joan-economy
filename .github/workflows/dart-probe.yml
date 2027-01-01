@@ -1,0 +1,14 @@
+name: DART source verification
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/dart_source_probe.py']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/dart_source_probe.py
