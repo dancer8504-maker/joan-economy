@@ -174,7 +174,7 @@ def aggregate(items,code,kind,month):
             "amountSampleCount":len(amounts),"invalidAmountCount":invalid_amount,
             "medianDealManwon":round(float(median(amounts)),2) if len(amounts)>=MIN_SAMPLE and invalid_amount==0 else None,
             "medianManwonM2":round(float(median(prices)),2) if kind=="apt" and len(prices)>=MIN_SAMPLE and invalid_price==0 else None,**({"aptGroups":apt_groups(items)} if kind=="apt" else {})}
-def query(key,code,kind,month,fetch=fetch_page):
+def query_items(key,code,kind,month,fetch=fetch_page):
     total,items=parse_page(fetch(key,code,kind,month,1),1)
     # Repeated whole pages indicate an unstable or ignored pagination parameter.
     signatures={tuple(ET.tostring(x) for x in items)}
@@ -184,7 +184,10 @@ def query(key,code,kind,month,fetch=fetch_page):
         if n!=total or sig in signatures:raise ValueError("unstable pagination")
         signatures.add(sig);items+=part
     if len(items)!=total:raise ValueError("incomplete response")
-    return aggregate(items,code,kind,month)
+    return items
+
+def query(key,code,kind,month,fetch=fetch_page):
+    return aggregate(query_items(key,code,kind,month,fetch),code,kind,month)
 def valid_row(row,now,allowed=None):
     try:
         code,kind,month=(row[k] for k in ("regionCode","kind","month"))

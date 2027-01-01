@@ -7,6 +7,7 @@ if __package__:
     from .evidence import fetch_fomc, combine_evidence, classify
     from .quality import validate, diagnostics
     from .property_market import collect as collect_property, collect_history as collect_apt_history
+    from .apt_pooled import collect as collect_apt_pooled
     from .rone import collect as collect_rone
     from .dart_screen import snapshot_for_update as cached_dart
     from .dart_risk import collect as collect_dart_risk, validate as validate_dart_risk
@@ -25,6 +26,7 @@ else:
     from evidence import fetch_fomc, combine_evidence, classify
     from quality import validate, diagnostics
     from property_market import collect as collect_property, collect_history as collect_apt_history
+    from apt_pooled import collect as collect_apt_pooled
     from rone import collect as collect_rone
     from dart_screen import snapshot_for_update as cached_dart
     from dart_risk import collect as collect_dart_risk, validate as validate_dart_risk
@@ -507,6 +509,7 @@ def main(path=Path("data/latest.json")):
     result['searchIndex']=build_search(result['newsBySource'],now)
     result['propertyMarket']=collect_property(previous,now,os.environ.get('JOAN_MOLIT_KEY','').strip(),force_retry=os.environ.get('JOAN_MOLIT_FORCE_RETRY')=='true')
     result['aptHistory']=collect_apt_history(previous,result['propertyMarket'],now,os.environ.get('JOAN_MOLIT_KEY','').strip())
+    result['aptPooled']=collect_apt_pooled(previous,now,os.environ.get('JOAN_MOLIT_KEY','').strip())
     result['rone']=collect_rone(previous,now)
     result['dartScreen']=cached_dart(previous,now,os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
     result['dartRisk']=collect_dart_risk(result['dartScreen'],previous.get('dartRisk') or {},now,os.environ.get('JOAN_DART_KEY','').strip(),os.environ.get('JOAN_DART_ENABLED','').lower()=='true')
