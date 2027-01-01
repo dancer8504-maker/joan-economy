@@ -1,49 +1,61 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T18:58:50.996159+09:00",
+  "checkedAt": "2027-01-02T00:46:20.206033+09:00",
   "health": {
     "미국 연방준비제도": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "유럽중앙은행": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "BBC 경제": {
       "status": "ok",
-      "count": 11,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "count": 9,
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "연합뉴스 경제": {
       "status": "ok",
-      "count": 53,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "count": 48,
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "한국경제": {
-      "status": "error",
-      "count": null,
-      "lastSuccess": "2027-01-01T12:04:30.864198+09:00"
+      "status": "ok",
+      "count": 50,
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "뉴시스 경제": {
       "status": "ok",
-      "count": 43,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "count": 37,
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "한국은행 경제통계": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     },
     "한국은행 통화정책": {
       "status": "ok",
       "count": 0,
-      "lastSuccess": "2027-01-01T18:58:50.996159+09:00"
+      "lastSuccess": "2027-01-02T00:46:20.206033+09:00"
     }
   },
   "items": [
+    {
+      "id": "6df3fa2da255d0665c327fcc",
+      "title": "새해부터 유가·구리값·금리 급등…트럼프發 인플레 공포 확산",
+      "url": "https://www.hankyung.com/article/2027010152391",
+      "source": "한국경제",
+      "category": "시장",
+      "publishedAt": "2027-01-01T18:02:16+09:00",
+      "firstSeen": "2027-01-02T00:46:20.206033+09:00",
+      "status": "ok",
+      "level": "언론 보도 후보",
+      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
+    },
     {
       "id": "cb4c74882f3c4b54d3b078eb",
       "title": "트럼프, 캐나다산 자동차 관세 25→35% 예고…카니 \"시행 시 보복\"(종합)",
@@ -67,117 +79,15 @@
       "status": "ok",
       "level": "언론 보도 후보",
       "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "3e05ee7d10f26bf4321f7d80",
-      "title": "[속보]뉴욕증시, 올해 마지막 거래일 하락 출발…나스닥 0.18%↓",
-      "url": "https://www.newsis.com/view/NISX20261231_0003932019",
-      "source": "뉴시스 경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T23:31:21+09:00",
-      "firstSeen": "2027-01-01T03:02:00.743711+09:00",
-      "status": "ok",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "00ad7afdb73af2b4f0dbc5fe",
-      "title": "트럼프 구리관세 확정에 뉴욕구리 18% 폭등…세계 공급난 비상",
-      "url": "https://www.hankyung.com/article/202612314231i",
-      "source": "한국경제",
-      "category": "기타 경제",
-      "publishedAt": "2026-12-31T19:22:53+09:00",
-      "firstSeen": "2026-12-31T20:39:47.030469+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
-    },
-    {
-      "id": "74e94f1bcb322cc27e60c84b",
-      "title": "트럼프 이란 다시 때리나…유가 5% 폭등, 금리인상 공포",
-      "url": "https://www.hankyung.com/article/202612314221i",
-      "source": "한국경제",
-      "category": "시장",
-      "publishedAt": "2026-12-31T19:07:32+09:00",
-      "firstSeen": "2026-12-31T20:39:47.030469+09:00",
-      "status": "previous",
-      "level": "언론 보도 후보",
-      "method": "경제 사건 제목 규칙 · 실제 사실 및 시장 영향 미검증"
     }
   ],
-  "healthy": 7,
+  "healthy": 8,
   "total": 8,
   "method": "제목 기반 후보 · 독립적 사실확인 아님",
   "monitor": {
     "version": 1,
     "trackingSince": "2026-12-12T22:11:24.399503+09:00",
     "records": [
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51766934606",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T19:00:17.598090+09:00",
-        "finishedAt": "2026-12-25T19:00:19.361516+09:00",
-        "healthy": 7,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51772343896",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T19:43:27.954119+09:00",
-        "finishedAt": "2026-12-25T19:43:29.842613+09:00",
-        "healthy": 7,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "51775019351",
-        "attempt": "1",
-        "schedule": "30 2,6,10,14,18 * * *",
-        "startedAt": "2026-12-25T20:07:45.229926+09:00",
-        "finishedAt": "2026-12-25T20:07:46.958906+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51777429425",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T20:24:40.464979+09:00",
-        "finishedAt": "2026-12-25T20:24:42.070174+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "breaking",
-        "event": "schedule",
-        "runId": "51782749993",
-        "attempt": "1",
-        "schedule": "7,22,37,52 * * * *",
-        "startedAt": "2026-12-25T21:09:28.576505+09:00",
-        "finishedAt": "2026-12-25T21:09:30.173899+09:00",
-        "healthy": 8,
-        "total": 8
-      },
-      {
-        "kind": "full",
-        "event": "schedule",
-        "runId": "51804135936",
-        "attempt": "1",
-        "schedule": "30 2,6,10,14,18 * * *",
-        "startedAt": "2026-12-26T00:07:25.862517+09:00",
-        "finishedAt": "2026-12-26T00:07:27.387848+09:00",
-        "healthy": 8,
-        "total": 8
-      },
       {
         "kind": "breaking",
         "event": "schedule",
@@ -759,6 +669,17 @@
         "startedAt": "2027-01-01T18:58:50.996159+09:00",
         "finishedAt": "2027-01-01T18:58:52.441827+09:00",
         "healthy": 7,
+        "total": 8
+      },
+      {
+        "kind": "breaking",
+        "event": "schedule",
+        "runId": "53160924138",
+        "attempt": "1",
+        "schedule": "7,22,37,52 * * * *",
+        "startedAt": "2027-01-02T00:46:20.206033+09:00",
+        "finishedAt": "2027-01-02T00:46:22.147934+09:00",
+        "healthy": 8,
         "total": 8
       }
     ],
